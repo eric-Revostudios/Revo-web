@@ -19,50 +19,55 @@ window.NAVIDAD = {
   CABECERA: {
     rotulo: 'Christmas at REVO',
     titulo: 'What do you give someone who *has everything*?',
-    entrada: 'Some time to look after themselves. Six experiences at REVO, the longevity club in Turó Park.',
+    respuesta: 'Give them *their best self*.',
+    entrada: 'Circuits of next-generation therapies, until now within reach of very few, under medical direction. At REVO, the longevity club in Turó Park.',
     boton: 'Choose an experience',
-    test: 'Not sure which? Find their gift',
-    partner: 'For the {nombre} community.'
+    test: 'Find their gift in 2 minutes',
+    botonTest: 'Find their gift in 2 minutes',
+    botonVer: 'See all six experiences',
+    partner: 'For the {nombre} community.',
+    partnerSorteo: 'And, as a Christmas gift, we are drawing one experience among the {corto} community.',
+    partnerSorteoBoton: 'Sign up'
   },
 
   // the extra experience: only shown when the Platform says it is active (see the Spanish file)
+  // The extra experience is FOR THE PERSON WHO GIVES and cannot be passed on (María, co-founder, 30-nov-2026). Told as
+  // a gift from us, never as a promotion. «Valid for a year» goes ONLY in the conditions. Not shown to `leads`.
   OFERTA: {
-    franja: 'If you give two, there is one more from us. *Until {hasta}.*',
     hastaDefecto: '5 January',
-    para: 'for you or for whoever you like',
-    paraSocios: 'for someone you love',
     cuandoDefecto: 'from January to March 2027',
     cuando: 'from {mesDesde} to {mesHasta} {anio}',
     o: ' or ',
-    duda: 'How does the extra experience work?',
+    duda: 'How does the experience for you work?',
     dudaElegir: [
-      'Give two experiences by {hasta} and use the same email for both: that way we know they are yours. One you buy for yourself counts too.',
-      'After paying for the second, tap «Get it» to open your gift page: the extra one appears there. You choose which, of equal or lower value than the less expensive of the two, and who it is for.',
-      'If you used a different email for one of them, write to us and we will sort it out.'
+      'If you give two experiences by {hasta}, there is one for you, from us. Use the same email for both: that way we know they are yours.',
+      'After paying for the second, tap «Get it» to open your gift page: yours is there. You choose which, of equal or lower value than the less expensive of the two.',
+      'It is for you: it cannot be given to someone else. If you used a different email for one of them, write to us and we will sort it out.'
     ],
     dudaLista: [
-      'Give two experiences by {hasta} and use the same email for both: that way we know they are yours. One you buy for yourself counts too.',
-      'After paying for the second, tap «Get it» to open your gift page: the extra one appears there. It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value. You choose who it is for.',
-      'If you used a different email for one of them, write to us and we will sort it out.'
+      'If you give two experiences by {hasta}, there is one for you, from us. Use the same email for both: that way we know they are yours.',
+      'After paying for the second, tap «Get it» to open your gift page: yours is there. It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value.',
+      'It is for you: it cannot be given to someone else. If you used a different email for one of them, write to us and we will sort it out.'
     ],
     dudaBoton: 'Write to us on WhatsApp',
     dudaWa: 'Hello, I have given two experiences using different emails and would like them to count together. Could you help me?',
     bloque: {
-      titulo: 'If you give two, there is one more *from us*.',
+      titulo: 'If you give health, *we give it to you too*.',
+      entrada: 'For every two experiences you give, there is one for you, from us. It is not a promotion: it is our way of thanking you for giving health.',
       pasosElegir: [
         ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
-        ['You will see one more', 'After paying for the second, tap «Get it» to open your gift page. It appears there.'],
-        ['Choose which one and who for', '{Para}. Of equal or lower value than the less expensive of the two.']
+        ['Yours is waiting', 'After paying for the second, tap «Get it» to open your gift page. It is there.'],
+        ['Choose yours', 'Whichever you like, of equal or lower value than the less expensive of the two. It is just for you.']
       ],
       pasosLista: [
         ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
-        ['You will see one more', 'After paying for the second, tap «Get it» to open your gift page. It appears there.'],
-        ['Choose who for', '{Para}. It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value.']
+        ['Yours is waiting', 'After paying for the second, tap «Get it» to open your gift page. It is there.'],
+        ['It is for you', 'It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value. It is just for you.']
       ],
+      condiciones: 'Conditions (in Spanish)',
       boton: 'Choose the experiences'
     },
-    validez: '',
-    test: 'For every two experiences you give, there is one more from us, {para}.'
+    test: 'And if you give two, there is one for you, from us: our way of thanking you for giving health.'
   },
   MESES: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   FECHA: '{dia} {mes}',
@@ -70,25 +75,25 @@ window.NAVIDAD = {
   QUE_ES: {
     rotulo: 'What REVO is',
     titulo: 'REVO is a longevity club in Turó Park.',
-    texto: 'A moment to look after yourself, calmly and with care: advanced therapies, medical direction and a team attentive to every detail. To feel well today and still feel well *twenty years from now*.'
+    texto: 'We bring together next-generation therapies that until now were within reach of very few. Our medical team combines them into circuits, each designed for a wellbeing goal. The latest in health optimisation, *at cellular level*.'
   },
 
   EXPERIENCIAS_TITULO: 'Six experiences *to give*.',
-  EXPERIENCIAS_ENTRADA: 'Each one with a purpose. Choose by who it’s for.',
+  EXPERIENCIAS_ENTRADA: 'Each one is a circuit of next-generation therapies, designed for a wellbeing goal. Choose by who it’s for.',
   EXPERIENCIAS: [
     { id: 'glow', nombre: 'Glow', precio: 140, dur: '1 h 50 min', foto: 'nv-glow.webp', pos: '50% 30%',
-      corto: 'For someone who never takes time for themselves.',
-      lema: 'Looking after yourself, inside and out.',
+      corto: 'For someone who wants to look and feel better.',
+      lema: 'Light, cold and a draining massage, to look after yourself inside and out.',
       pasos: ['Electromagnetic field', 'Red light mask', 'Whole-body cryotherapy', 'Draining and sculpting massage'],
       url: 'https://momence.com/REVO-Studios/product/Glow-Experience/498606' },
     { id: 'sports', nombre: 'Sports Performance', precio: 140, dur: '1 h 30 min', foto: 'nv-sports.webp', pos: '50% 40%',
       corto: 'For someone who never stops training.',
-      lema: 'Oxygen, cold and compression, for people who train.',
+      lema: 'Oxygen, cold and compression, to perform and recover better.',
       pasos: ['Hyperbaric chamber', 'Whole-body cryotherapy', 'Pressotherapy'],
       url: 'https://momence.com/REVO-Studios/product/Sports-Performance-Experience/498608' },
     { id: 'sleep_stress', nombre: 'Sleep & Stress', precio: 140, dur: '1 h', foto: 'nv-sleep.webp', pos: '40% 45%',
       corto: 'For someone who never stops.',
-      lema: 'Slow down. Switch off.',
+      lema: 'Cold, light, electromagnetic fields and sound, designed for sleep and stress.',
       pasos: ['Whole-body cryotherapy', 'Red light bed', 'Electromagnetic field', 'Neurostimulation'],
       url: 'https://momence.com/REVO-Studios/product/Sleep-and-Stress-Experience/498614' },
     { id: 'longevity', nombre: 'Longevity', precio: 160, dur: '1 h 50 min', foto: 'nv-longevity.webp', pos: '50% 35%',
@@ -103,8 +108,8 @@ window.NAVIDAD = {
       url: 'https://momence.com/REVO-Studios/product/Performance-Cognitiva-Experience/498616' },
     { id: 'massage_plus', nombre: 'Massage +', precio: 110, dur: '1 h 30 min', foto: 'nv-massage.webp', pos: '50% 50%',
       corto: 'For someone who keeps putting off their massage.',
-      lema: 'Their massage, boosted.',
-      pasos: ['Massage of their choice', 'One more therapy of their choice'],
+      lema: 'Their massage, boosted with a next-generation therapy.',
+      pasos: ['Massage of their choice', 'Next-generation therapy of their choice'],
       url: 'https://momence.com/REVO-Studios/product/Massage-Experience/498613' }
   ],
   BOTON_REGALAR: 'Gift',
@@ -112,13 +117,13 @@ window.NAVIDAD = {
 
   TEST: {
     rotulo: 'Not sure which?',
-    titulo: 'Find *their gift*.',
-    entrada: 'Think of that person who has everything and answer four things. We tell you which experience fits that person, why, and show you how they receive it.',
+    titulo: 'We help you find *their gift*.',
+    entrada: 'Tell us what they are like and we tell you which experience suits them: the circuit of next-generation therapies designed for what they need. And we show you how they receive it.',
     empezar: 'Start',
-    duracion: 'About 30 seconds',
+    duracion: 'In 2 minutes',
     foto: 'gift-bag.webp',
     cerrar: 'Close', atras: 'Back', seguir: 'Continue',
-    intro: { foto: 'navidad-calma.webp', ojo: 'Find their gift', titulo: 'Think of that person *who has everything*.', texto: 'Four questions about who receives it. At the end we tell you which experience fits that person and show you how they receive it.', boton: 'Start' },
+    intro: { foto: 'navidad-calma.webp', ojo: 'Find their gift', titulo: 'Think of that person *who has everything*.', texto: 'Four questions about who receives it. At the end we tell you which experience suits them and show you how they receive it.', regalas: 'What you give is a circuit of next-generation therapies, designed for a wellbeing goal.', boton: 'Start' },
     nombre: {
       ojo: '01 · Who it is', titulo: 'What is their name?', placeholder: 'Their name', ayuda: 'We put it on their card. Only you see it.',
       relacion: 'And to you they are…',
@@ -126,25 +131,25 @@ window.NAVIDAD = {
       sinNombre: 'I would rather not say'
     },
     dia: {
-      ojo: '02 · Their day', ayuda: 'Choose all that apply.', y: ' and ', titulo: 'On an ordinary day, *{nombre}*…', sin: 'On an ordinary day, that person…',
+      ojo: '02 · Their day', ayuda: 'Choose all that apply.', falta: 'Tick at least one.', y: ' and ', titulo: 'On an ordinary day, *{nombre}*…', sin: 'On an ordinary day, that person…',
       opciones: [
-        { t: 'is always on the go and finds it hard to stop', foto: 'nv-cognitiva.webp', pos: '50% 30%', da: 'cognitiva', porque: 'is always on the go and finds it hard to stop' },
-        { t: 'trains or plays sport', foto: 'navidad-entrena.webp', pos: '50% 25%', da: 'sports', porque: 'trains and asks a lot of their body' },
-        { t: 'looks after everyone except themselves', foto: 'nv-longevity.webp', pos: '50% 35%', da: 'massage_plus', porque: 'looks after everyone except themselves' },
-        { t: 'measures everything: watch, blood tests, supplements', foto: 'nv-mide.webp', pos: '50% 50%', da: 'longevity', porque: 'takes care of themselves and likes to measure everything' },
-        { t: 'enjoys looking after themselves, on the outside too', foto: 'nv-glow.webp', pos: '50% 30%', da: 'glow', porque: 'enjoys looking after themselves, on the outside too' },
-        { t: 'finds it hard to switch off at the end of the day', foto: 'nv-sleep.webp', pos: '40% 45%', da: 'sleep_stress', porque: 'finds it hard to switch off at the end of the day' }
+        { t: 'is always on the go and finds it hard to stop', ico: 'mil', da: 'cognitiva', porque: 'is always on the go and finds it hard to stop' },
+        { t: 'trains or plays sport', ico: 'entrena', da: 'sports', porque: 'trains and asks a lot of their body' },
+        { t: 'looks after everyone except themselves', ico: 'cuida', da: 'massage_plus', porque: 'looks after everyone except themselves' },
+        { t: 'measures everything: watch, blood tests, supplements', ico: 'mide', da: 'longevity', porque: 'takes care of themselves and likes to measure everything' },
+        { t: 'enjoys looking after themselves, on the outside too', ico: 'brillo', da: 'glow', porque: 'enjoys looking after themselves, on the outside too' },
+        { t: 'finds it hard to switch off at the end of the day', ico: 'luna', da: 'sleep_stress', porque: 'finds it hard to switch off at the end of the day' }
       ]
     },
     deseo: {
       ojo: '03 · What you would give', titulo: 'If you could give *{nombre}* a feeling…', sin: 'If you could give them a feeling…',
       opciones: [
-        { t: 'Energy', d: 'a while to recharge', da: 'longevity' },
-        { t: 'Calm', d: 'stopping, slowing down and switching off', da: 'sleep_stress' },
-        { t: 'Clarity', d: 'a while to clear their head', da: 'cognitiva' },
-        { t: 'Strength', d: 'looking after the body they train with', da: 'sports' },
-        { t: 'Glow', d: 'looking after themselves, inside and out', da: 'glow' },
-        { t: 'Care', d: 'a while in which they only have to let themselves be looked after', da: 'massage_plus' }
+        { t: 'Energy', d: 'recharging body and mind', ico: 'energia', da: 'longevity' },
+        { t: 'Calm', d: 'slowing down and switching off', ico: 'calma', da: 'sleep_stress' },
+        { t: 'Clarity', d: 'a clear, ordered mind', ico: 'claridad', da: 'cognitiva' },
+        { t: 'Strength', d: 'looking after the body they train with', ico: 'fuerza', da: 'sports' },
+        { t: 'Glow', d: 'looking after themselves, inside and out', ico: 'luz', da: 'glow' },
+        { t: 'Care', d: 'truly letting themselves be looked after', ico: 'cuidado', da: 'massage_plus' }
       ]
     },
     como: {
@@ -182,6 +187,7 @@ window.NAVIDAD = {
   REGALO: {
     glow: {
       sensacion: 'glow',
+      circuito: 'A circuit of four next-generation therapies, designed to look and feel better, inside and out.',
       titular: 'Almost two hours to look after themselves, inside and out.',
       motivo: 'Glow links four therapies, with red light for the skin and a draining and sculpting massage.',
       dedicatoria: 'So the light you have shows.',
@@ -194,6 +200,7 @@ window.NAVIDAD = {
       otra: 'massage_plus' },
     sports: {
       sensacion: 'strength',
+      circuito: 'A circuit of three next-generation therapies, designed to perform and recover better.',
       titular: 'The circuit for people who train seriously.',
       motivo: 'Sports Performance links oxygen, cold and compression in an hour and a half.',
       dedicatoria: 'For you, who train seriously.',
@@ -205,33 +212,36 @@ window.NAVIDAD = {
       otra: 'longevity' },
     sleep_stress: {
       sensacion: 'calm',
+      circuito: 'A circuit of four next-generation therapies, designed for sleep and stress.',
       titular: 'One hour to slow down.',
-      motivo: 'Sleep & Stress is one hour to stop and switch off, with cold, light, electromagnetic fields and sound.',
-      dedicatoria: 'One hour to stop. No phone and no rush.',
+      motivo: 'Sleep & Stress is one hour to slow down and switch off, with cold, light, electromagnetic fields and sound.',
+      dedicatoria: 'One hour for you. No phone and no rush.',
       pasos: [
         ['Whole-body cryotherapy', '2 to 3 minutes at −130 °C: a brief stimulus the body responds to strongly.'],
         ['Red light bed', '10 minutes under 43,000 red and infrared LEDs, with nothing to do.'],
         ['Electromagnetic field', 'The magnetotherapy physiotherapists use, for the whole body.'],
-        ['Neurostimulation', 'Binaural sound and light: a while to keep the mind still.']
+        ['Neurostimulation', 'Binaural sound and light, to leave the mind at rest.']
       ],
       otra: 'massage_plus' },
     longevity: {
       sensacion: 'energy',
+      circuito: 'A circuit of four next-generation therapies, designed for longevity and energy.',
       titular: 'The most complete, for body and mind.',
       motivo: 'Longevity brings together electromagnetic fields, sound, oxygen and light in almost two hours.',
-      dedicatoria: 'A while to recharge, before another year begins.',
+      dedicatoria: 'To start the year as your best self.',
       pasos: [
         ['Electromagnetic field', 'Leaves cells more receptive to the stimuli that follow: that is why it opens the circuit.'],
-        ['Neurostimulation', 'Binaural sound and light: a while to keep the mind still.'],
+        ['Neurostimulation', 'Binaural sound and light, to leave the mind at rest.'],
         ['Hyperbaric chamber', '98 % oxygen at 1.5 atmospheres: up to ten times more oxygen in the tissues.'],
         ['Red light bed', '10 minutes under 43,000 LEDs. Activates the mitochondria, the energy centre of every cell.']
       ],
       otra: 'cognitiva' },
     cognitiva: {
       sensacion: 'clarity',
-      titular: 'A while for the mind.',
+      circuito: 'A circuit of three next-generation therapies, designed for cognitive performance.',
+      titular: 'Oxygen, light and sound, designed for the mind.',
       motivo: 'Cognitive Performance brings together oxygen, light and sound, designed for the mind.',
-      dedicatoria: 'A while for you and your mind.',
+      dedicatoria: 'For you, and for that mind that never stops.',
       pasos: [
         ['Hyperbaric chamber', '98 % oxygen at 1.5 atmospheres: up to ten times more oxygen in the tissues.'],
         ['Red light bed', '10 minutes under 43,000 red and infrared LEDs. Activates the mitochondria.'],
@@ -240,12 +250,13 @@ window.NAVIDAD = {
       otra: 'sleep_stress' },
     massage_plus: {
       sensacion: 'care',
+      circuito: 'A massage made to measure, boosted with a next-generation therapy.',
       titular: 'An hour and a half in which they only have to let themselves be looked after.',
-      motivo: 'Massage + is a massage made to measure, boosted with one more therapy.',
-      dedicatoria: 'Some time just for you. You deserve it.',
+      motivo: 'Massage + is a massage made to measure, boosted with a next-generation therapy.',
+      dedicatoria: 'This is just for you. You deserve it.',
       pasos: [
         ['A massage of their choice', 'Sports, relaxing, sculpting or facial.'],
-        ['One more therapy of their choice', 'Cryotherapy, red light, pressotherapy, electromagnetic field or neurostimulation.']
+        ['A next-generation therapy of their choice', 'Cryotherapy, red light, pressotherapy, electromagnetic field or neurostimulation.']
       ],
       otra: 'sleep_stress' }
   },
@@ -264,9 +275,9 @@ window.NAVIDAD = {
     titulo: 'This December, a REVO experience awaits someone from *{nombre}*.',
     titulo_canal: { vecinos: 'This Christmas, a REVO experience is for a neighbour of *Turó Park*.', socios: 'This December, a REVO experience awaits someone from *REVO*.' },
     entrada: 'Your entry is waiting for you. We only need your name and email.',
-    premio: 'The person chosen picks one of the six experiences at the studio, in Turó Park, and enjoys it for a year. You have until {hasta}; on {dia} we choose and write to them.',
+    premio: 'The person chosen picks one of the six experiences at the studio, in Turó Park. You have until {hasta}; on {dia} we choose and write to them.',
     tarjeta: 'Your gift from {quien}', tarjetaTexto: 'You have an entry in the draw for a REVO experience.', quienVecinos: 'your neighbours at REVO',
-    tarjetaOferta: 'If you give two experiences, there is one more from us.', tarjetaOfertaPie: 'From {precio} €',
+    tarjetaOferta: 'If you give two experiences, there is one for you, from us.', tarjetaOfertaPie: 'From {precio} €',
     hechoVecinos: 'You are in. Good luck, neighbour.', hechoOtros: 'You are in. Good luck.',
     mientras: 'And in the meantime…', pregunta: 'What do you give someone *who has everything*?',
     tresExp: ['sleep_stress', 'glow', 'massage_plus'], verTodas: 'See all six experiences',
@@ -285,14 +296,14 @@ window.NAVIDAD = {
       datos: 'Check your name and email: one of them is not written correctly.',
       canal: 'Sign-ups are no longer open.',
       fechas: 'Sign-ups are now closed. Thank you for your interest.',
-      demasiados: 'Too many attempts in a row. Please try again in a while.'
+      demasiados: 'Too many attempts in a row. Please try again in a few minutes.'
     },
     bases: 'terms (in Spanish)'
   },
 
   DUDAS_TITULO: 'Before you *give*',
   DUDAS: [
-    ['How long do they have to use it?', 'One year from purchase.'],
+    ['Is there a date to use it by?', 'Yes, and it is generous. It is in the gift conditions.', ['Read the conditions (in Spanish)', '/navidad-bases#condiciones']],
     ['How do they book their session?', 'By WhatsApp or phone, whenever suits them. We help them find the day.'],
     ['When does it reach them?', 'Whenever you like. After paying, their gift is ready and you send it yourself, on the day you choose.'],
     ['Can I give it by hand?', 'Yes. Choose «Printed» when you gift it and pick up the card at the studio, in Turó Park.']

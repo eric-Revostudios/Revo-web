@@ -14,6 +14,22 @@
   var PASOS = ['nombre', 'dia', 'deseo', 'como'];
 
   var el, escena, video, prog, btnAtras, abierto = false, empujado = false, pila = [], st = null, lastFocus = null;
+  // Dibujos de línea de cada opción (María, 30-nov: «más visual»; sin fotos, Eric 23-nov). `ico` en el contenido.
+  var ICONOS = {
+    mil: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5"/><circle cx="12" cy="17" r="1.2"/>',
+    entrena: '<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+    cuida: '<path d="M12 20s-7.5-4.6-7.5-10A4 4 0 0 1 12 7.6 4 4 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    mide: '<rect x="6.5" y="6.5" width="11" height="11" rx="3.5"/><path d="M9 6.5 10 3h4l1 3.5M9 17.5l1 3.5h4l1-3.5M12 9.5V12l1.6 1.2"/>',
+    brillo: '<path d="M12 3.5l1.7 5 5 1.7-5 1.7-1.7 5-1.7-5-5-1.7 5-1.7z"/><path d="M18.5 16.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/>',
+    luna: '<path d="M19 14.8A7.6 7.6 0 0 1 9.2 5a7.6 7.6 0 1 0 9.8 9.8z"/>',
+    energia: '<path d="M13 3 5.5 13H11l-1 8 7.5-10H12z"/>',
+    calma: '<path d="M3 10c2.2-2 3.8-2 6 0s3.8 2 6 0 3.8-2 6 0M3 15c2.2-2 3.8-2 6 0s3.8 2 6 0 3.8-2 6 0"/>',
+    claridad: '<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    fuerza: '<path d="M3 19.5 9 9l3.6 5.8L15.5 11l5.5 8.5z"/>',
+    luz: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/>',
+    cuidado: '<path d="M5 19c0-8.3 6-14 14.5-14C19.5 13.4 13.6 19 5 19z"/><path d="M5 19l8.5-8.5"/>'
+  };
+  function ico(k) { return ICONOS[k] ? '<span class="nt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + ICONOS[k] + '</svg></span>' : ''; }
   function nuevo() { return { nombre: '', rel: null, dia: [], deseo: null, como: null, ded: null }; }
 
   /* ---------- montaje ---------- */
@@ -124,6 +140,7 @@
         '<p class="ojo">' + fmt(T.intro.ojo) + '</p>' +
         '<h2 class="nt-t1" tabindex="-1">' + fmt(T.intro.titulo) + '</h2>' +
         '<p class="nt-texto">' + fmt(T.intro.texto) + '</p>' +
+        (T.intro.regalas ? '<p class="nt-regalas">' + fmt(T.intro.regalas) + '</p>' : '') +
         '<button class="boton boton--luz" type="button" data-foco>' + fmt(T.intro.boton) + '</button></div>';
       escena.querySelector('.boton').addEventListener('click', function () { ir('nombre'); });
     },
@@ -157,30 +174,35 @@
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); seguir(); } });
     },
 
-    // Selección múltiple (Eric, 23-nov-2026): se marcan todas las que encajen y «Continuar» aparece en cuanto hay
-    // una (sin botón apagado). st.dia guarda los índices en el orden en que se marcaron.
+    // Selección múltiple (Eric, 23-nov-2026): se marcan todas las que encajen. st.dia guarda los índices en el orden en
+    // que se marcaron. Desde el 30-nov (María: «no se ve el botón») «Continuar» está siempre a la vista, pegado abajo;
+    // si se pulsa sin marcar nada, la línea de debajo pide marcar una (sin botón apagado).
     dia: function () {
       var Q = T.dia;
       escena.innerHTML = '<div class="nt-p nt-dia">' +
         '<p class="ojo">' + fmt(Q.ojo) + '</p>' +
         '<h2 class="nt-t2" tabindex="-1">' + (st.nombre ? fmt(sub(Q.titulo, { nombre: st.nombre })) : fmt(Q.sin)) + '</h2>' +
         '<p class="nt-ayuda nt-varias">' + fmt(Q.ayuda) + '</p>' +
-        '<div class="nt-sens nt-sens--dia" role="group">' + Q.opciones.map(function (o, k) {
+        '<div class="nt-sens nt-sens--dia nt-sens--mosaico" role="group">' + Q.opciones.map(function (o, k) {
           var si = st.dia.indexOf(k) !== -1;
           return '<button class="nt-s nt-s--marca' + (si ? ' elegida' : '') + '" type="button" aria-pressed="' + si + '" data-k="' + k + '" style="--d:' + (k * 55) + 'ms">' +
-            '<span class="nt-s-t">' + fmt(o.t) + '</span><i aria-hidden="true"></i></button>';
+            ico(o.ico) + '<span class="nt-s-t">' + fmt(o.t) + '</span><i aria-hidden="true"></i></button>';
         }).join('') + '</div>' +
-        '<div class="nt-pie nt-pie--dia"><button class="boton boton--luz nt-seguir" type="button"' + (st.dia.length ? '' : ' hidden') + '>' + fmt(T.seguir) + '</button></div></div>';
-      var seguir = escena.querySelector('.nt-seguir');
+        '<div class="nt-pie nt-pie--dia nt-pie--fijo"><button class="boton boton--luz nt-seguir" type="button">' + fmt(T.seguir) + '</button>' +
+        '<p class="nt-falta" aria-live="polite"></p></div></div>';
+      var seguir = escena.querySelector('.nt-seguir'), falta = escena.querySelector('.nt-falta');
       escena.querySelectorAll('.nt-s').forEach(function (b) {
         b.addEventListener('click', function () {
           var k = Number(b.getAttribute('data-k')), i = st.dia.indexOf(k);
           if (i === -1) st.dia.push(k); else st.dia.splice(i, 1);
           b.classList.toggle('elegida', i === -1); b.setAttribute('aria-pressed', String(i === -1));
-          seguir.hidden = !st.dia.length;
+          if (st.dia.length) { falta.textContent = ''; falta.classList.remove('aviso'); }
         });
       });
-      seguir.addEventListener('click', function () { if (st.dia.length) ir('deseo'); });
+      seguir.addEventListener('click', function () {
+        if (st.dia.length) { ir('deseo'); return; }
+        falta.textContent = Q.falta || Q.ayuda; falta.classList.add('aviso');
+      });
     },
 
     deseo: function () {
@@ -188,9 +210,9 @@
       escena.innerHTML = '<div class="nt-p nt-deseo">' +
         '<p class="ojo">' + fmt(Q.ojo) + '</p>' +
         '<h2 class="nt-t2" tabindex="-1">' + (st.nombre ? fmt(sub(Q.titulo, { nombre: st.nombre })) : fmt(Q.sin)) + '</h2>' +
-        '<div class="nt-sens">' + Q.opciones.map(function (o, k) {
+        '<div class="nt-sens nt-sens--mosaico">' + Q.opciones.map(function (o, k) {
           return '<button class="nt-s' + (st.deseo === k ? ' elegida' : '') + '" type="button" data-k="' + k + '" style="--d:' + (k * 55) + 'ms">' +
-            '<span class="nt-s-t">' + fmt(o.t) + '</span><span class="nt-s-d">' + fmt(o.d) + '</span></button>';
+            ico(o.ico) + '<span class="nt-s-t">' + fmt(o.t) + '</span><span class="nt-s-d">' + fmt(o.d) + '</span></button>';
         }).join('') + '</div></div>';
       escena.querySelectorAll('.nt-s').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -269,6 +291,8 @@
         '<div class="nt-res-txt">' +
           '<p class="ojo">' + fmt(R0.ojo) + '</p>' +
           '<h2 class="nt-t1" tabindex="-1">' + esc(x.nombre) + '</h2>' +
+          // qué se regala (María, 30-nov): un circuito de terapias de última generación para un objetivo de bienestar
+          (R.circuito ? '<p class="nt-circuito">' + fmt(R.circuito) + '</p>' : '') +
           '<p class="nt-texto">' + fmt(R.titular) + '</p>' +
           '<p class="nt-meta"><span>' + esc(x.dur) + '</span><span>' + esc(x.precio) + ' €</span><span>' + fmt(formato === 'impreso' ? R0.formatoImpreso : R0.formatoDigital) + '</span></p>' +
           '<h3 class="nt-h">' + (n ? fmt(sub(R0.porQue, { nombre: n })) : fmt(R0.porQueSin)) + '</h3>' +

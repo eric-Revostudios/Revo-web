@@ -1,8 +1,13 @@
 /* Campaña de Navidad 2026 (/navidad) · TODO el texto de la página está aquí.
    Cambiar una frase = cambiarla aquí y en ningún otro sitio. Los textos son PROVISIONALES: los definitivos los
    escribe el equipo (María) y se pegan encima. Reglas: las de la skill revo-tono (de tú, sin exclamaciones, sin prometer
-   resultados) y la lista de palabras de María (23-nov-2026): sin «regalamos», «gratis», «sorteamos», «sorteo», «gana»,
-   «premio», «descuento», «oferta», «promo», «3×2», «2+1», «la tercera» ni «salud» en lo que se ve.
+   resultados) y la lista de palabras de María Venegas (23-nov-2026): sin «gratis», «gana», «premio», «descuento»,
+   «oferta», «promo», «3×2», «2+1» ni «la tercera» en lo que se ve.
+   Criterio de María (cofundadora, 30-nov-2026; manda sobre lo anterior): la respuesta de la campaña es «Regálale su
+   mejor versión»; SÍ se habla de salud, de terapias de última generación hasta ahora al alcance de muy pocos, de
+   dirección médica, de optimización de la salud y de circuitos pensados para un objetivo de bienestar. NUNCA «un rato»,
+   «parar», «una terapia más», «no hacer nada» ni nada que banalice. Sin prometer resultados médicos concretos.
+   La validez («vale un año») va SOLO en las condiciones (/navidad-bases#condiciones), nunca en los textos.
    Un poco de formato: *texto* → cursiva de la casa (Noto Serif). Nada más. */
 window.NAVIDAD = {
   IDIOMA: 'es',
@@ -29,11 +34,19 @@ window.NAVIDAD = {
   CABECERA: {
     rotulo: 'Navidad en REVO',
     titulo: '¿Qué le regalas a quien *lo tiene todo*?',
-    entrada: 'Un rato para cuidarse. Seis experiencias en REVO, el club de longevidad de Turó Park.',
+    // la respuesta de la campaña (Eric y María, 30-nov). Sustituye a «Un rato para cuidarse», que ya no va en ningún sitio
+    respuesta: 'Regálale *su mejor versión*.',
+    entrada: 'Circuitos de terapias de última generación, hasta ahora al alcance de muy pocos, con dirección médica. En REVO, el club de longevidad de Turó Park.',
     boton: 'Elegir una experiencia',
-    test: '¿No sabes cuál? Encuentra su regalo',
+    test: 'Encuentra su regalo en 2 minutos',
+    // en el estudio y en los centros el test va primero (María, 30-nov): estos dos son entonces los botones
+    botonTest: 'Encuentra su regalo en 2 minutos',
+    botonVer: 'Ver las seis experiencias',
     // con canal de partner: se añade debajo del titular. {nombre} = nombre del partner
-    partner: 'Para la comunidad de {nombre}.'
+    partner: 'Para la comunidad de {nombre}.',
+    // centros: el sorteo, como un detalle debajo de los botones (María, 30-nov). {corto} = nombre corto del centro
+    partnerSorteo: 'Y como regalo de Navidad, entre la comunidad de {corto} sorteamos una experiencia.',
+    partnerSorteoBoton: 'Apúntate'
   },
 
   /* ---- la oferta «dos y una de regalo»: la MANDA LA PLATFORM (20-nov-2026) ----
@@ -44,86 +57,85 @@ window.NAVIDAD = {
      Para revisarla sin encenderla: ?oferta=elegir o ?oferta=lista (solo en este navegador, no cambia nada para nadie).
      {cuando} = «de enero a marzo de 2027», sacado de valido_desde / valido_hasta; {exp} = la experiencia o
      experiencias de la lista. Nunca «3×2», «2+1», «oferta» ni «descuento». */
-  // Frases de María (25-nov-2026): «hay una más de nuestra parte». «Cortesía de la casa» es solo el nombre del interruptor
-  // y del vale en la Platform: no va de titular aquí. {para} = «para ti o para quien quieras» y, con el canal `socios`
-  // (miembros), «para alguien a quien quieras». {hasta}: la fecha de la campaña que manda la Platform.
+  // La experiencia de más es PARA QUIEN REGALA y no se puede regalar a otra persona (María, cofundadora, 30-nov-2026):
+  // «Queremos premiar a quien regala salud: no es una promoción, es un regalo nuestro, desde el corazón. Si tú regalas
+  // salud, te la regalamos a ti también». Se cuenta como un regalo nuestro, nunca como una promoción. «Vale un año» va
+  // SOLO en las condiciones (/navidad-bases#condiciones). No se enseña con el canal `leads`.
   // Cómo llega de verdad (Platform, docs/regalos.md): cuentan las compras pagadas de la misma persona (mismo email) y la
   // elige ella en su página, a la que llega al pagar. Nadie se la manda: no escribir «te llega sola».
-  // Palabras que no van en ningún texto visible: regalamos, gratis, sorteamos, sorteo, gana, premio, descuento, oferta,
-  // promo, 3×2, 2+1, la tercera, salud.
   OFERTA: {
-    franja: 'Si regalas dos, hay una más de nuestra parte. *Hasta el {hasta}.*',
     hastaDefecto: '5 de enero',
-    para: 'para ti o para quien quieras',
-    paraSocios: 'para alguien a quien quieras',
     cuandoDefecto: 'de enero a marzo de 2027',
     cuando: 'de {mesDesde} a {mesHasta} de {anio}',
     o: ' o ',
-    duda: '¿Cómo funciona la experiencia de más?',
+    duda: '¿Cómo funciona la experiencia para ti?',
     // respuesta en párrafos cortos; al final, el enlace de WhatsApp para quien usó otro email
     dudaElegir: [
-      'Regala dos experiencias hasta el {hasta} y usa el mismo email en las dos: así sabemos que son tuyas. Cuenta también la que compres para ti.',
-      'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo: ahí aparece la de más. Tú eliges cuál, de un valor igual o menor que la más económica de las dos, y a quién se la das.',
-      'Si en una compra pusiste otro email, escríbenos y lo resolvemos.'
+      'Si regalas dos experiencias hasta el {hasta}, hay una para ti, de nuestra parte. Usa el mismo email en las dos: así sabemos que son tuyas.',
+      'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo: ahí está la tuya. Eliges cuál, de un valor igual o menor que la más económica de las dos.',
+      'Es para ti: no se puede regalar a otra persona. Si en una compra pusiste otro email, escríbenos y lo resolvemos.'
     ],
     dudaLista: [
-      'Regala dos experiencias hasta el {hasta} y usa el mismo email en las dos: así sabemos que son tuyas. Cuenta también la que compres para ti.',
-      'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo: ahí aparece la de más. Es {exp} o, si cuesta más que la más económica de las dos, otra de un valor igual o menor. Tú eliges a quién se la das.',
-      'Si en una compra pusiste otro email, escríbenos y lo resolvemos.'
+      'Si regalas dos experiencias hasta el {hasta}, hay una para ti, de nuestra parte. Usa el mismo email en las dos: así sabemos que son tuyas.',
+      'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo: ahí está la tuya. Es {exp} o, si cuesta más que la más económica de las dos, otra de un valor igual o menor.',
+      'Es para ti: no se puede regalar a otra persona. Si en una compra pusiste otro email, escríbenos y lo resolvemos.'
     ],
     dudaBoton: 'Escríbenos por WhatsApp',
     dudaWa: 'Hola, he regalado dos experiencias con emails distintos y quería que contaran juntas. ¿Me ayudáis?',
-    // el bloque grande, después de las seis experiencias. {Para} = «Para ti o para quien quieras» (socios: su frase)
+    // el bloque grande, después de las seis experiencias
     bloque: {
-      titulo: 'Si regalas dos, hay una más *de nuestra parte*.',
+      titulo: 'Si regalas salud, *te la regalamos a ti*.',
+      entrada: 'Por cada dos experiencias que regales, hay una para ti, de nuestra parte. No es una promoción: es nuestra forma de darte las gracias por regalar salud.',
       pasosElegir: [
         ['Regala dos experiencias', 'El mismo día o en días distintos, hasta el {hasta}. Usa el mismo email en las dos.'],
-        ['Verás que hay una más', 'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo. Aparece ahí.'],
-        ['Elige cuál y para quién', '{Para}. De un valor igual o menor que la más económica de las dos.']
+        ['La tuya te espera', 'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo. Ahí está.'],
+        ['Elige la tuya', 'La que quieras, de un valor igual o menor que la más económica de las dos. Es solo para ti.']
       ],
       pasosLista: [
         ['Regala dos experiencias', 'El mismo día o en días distintos, hasta el {hasta}. Usa el mismo email en las dos.'],
-        ['Verás que hay una más', 'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo. Aparece ahí.'],
-        ['Elige para quién', '{Para}. Es {exp} o, si cuesta más que la más económica de las dos, otra de un valor igual o menor.']
+        ['La tuya te espera', 'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo. Ahí está.'],
+        ['Es para ti', 'Es {exp} o, si cuesta más que la más económica de las dos, otra de un valor igual o menor. Es solo para ti.']
       ],
+      condiciones: 'Condiciones',
       boton: 'Elegir las experiencias'
     },
-    // se añade a la respuesta de «¿Cuánto tiempo tiene para usarla?»
-    validez: '',   // (Eric, 26-nov: sin fechas de la de más en la web)
-    test: 'Por cada dos experiencias que regales, hay una más de nuestra parte, {para}.'
+    // la línea del resultado del test
+    test: 'Y si regalas dos, hay una para ti, de nuestra parte: nuestra forma de darte las gracias por regalar salud.'
   },
   MESES: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
   FECHA: '{dia} de {mes}',
 
-  /* ---- qué es REVO (frases de María, recortadas el 25-nov-2026 por la noche). Cambiarlo aquí y en ningún otro sitio.
-     *texto* → cursiva de la casa. ---- */
+  /* ---- qué es REVO. Reescrito con el criterio de María (cofundadora, 30-nov-2026): terapias de última generación hasta
+     ahora al alcance de muy pocos, dirección médica, optimización de la salud. No sale con el canal `studio` (quien está
+     en el estudio ya sabe qué es REVO). *texto* → cursiva de la casa. ---- */
   QUE_ES: {
     rotulo: 'Qué es REVO',
     titulo: 'REVO es un club de longevidad en Turó Park.',
-    texto: 'Un momento para cuidarse, con calma y con criterio: terapias avanzadas, dirección médica y un equipo pendiente de cada detalle. Para encontrarse bien hoy y seguir haciéndolo *dentro de veinte años*.'
+    texto: 'Reunimos terapias de última generación que hasta ahora estaban al alcance de muy pocos. Nuestro equipo médico las combina en circuitos, cada uno pensado para un objetivo de bienestar. Lo último en optimización de la salud, *a nivel celular*.'
   },
 
   /* ---- las seis experiencias ----
      Precio, enlace de Momence y textos: los mismos que experiencias.html (20-nov-2026). Si cambian allí, aquí también.
      `id` es el que usa la página del regalo de la Platform (/regalo/demo?e=…). */
   // María Venegas y Eric (27-nov): «Seis experiencias para regalar» y, en cada una, para quién es (`corto`, en cursiva;
-  // también en la pantalla tras apuntarse al sorteo)
+  // también en la pantalla tras apuntarse al sorteo). 30-nov (María, cofundadora): una experiencia es un circuito de
+  // terapias de última generación pensado para un objetivo de bienestar, y así se dice.
   EXPERIENCIAS_TITULO: 'Seis experiencias *para regalar*.',
-  EXPERIENCIAS_ENTRADA: 'Cada una con un propósito. Elige según a quién se la regalas.',
+  EXPERIENCIAS_ENTRADA: 'Cada una es un circuito de terapias de última generación, pensado para un objetivo de bienestar. Elige según a quién se la regalas.',
   EXPERIENCIAS: [
     { id: 'glow', nombre: 'Glow', precio: 140, dur: '1 h 50 min', foto: 'nv-glow.webp', pos: '50% 30%',
-      corto: 'Para quien nunca se dedica un rato.',
-      lema: 'Para cuidarse por dentro y por fuera.',
+      corto: 'Para quien quiere verse y sentirse mejor.',
+      lema: 'Luz, frío y un masaje drenante, para cuidarse por dentro y por fuera.',
       pasos: ['Campo electromagnético', 'Máscara de luz roja', 'Crioterapia de cuerpo entero', 'Masaje drenante y moldeador'],
       url: 'https://momence.com/REVO-Studios/product/Glow-Experience/498606' },
     { id: 'sports', nombre: 'Sports Performance', precio: 140, dur: '1 h 30 min', foto: 'nv-sports.webp', pos: '50% 40%',
       corto: 'Para quien no deja de entrenar.',
-      lema: 'Oxígeno, frío y compresión, para quien entrena.',
+      lema: 'Oxígeno, frío y compresión, para rendir y recuperarse mejor.',
       pasos: ['Cámara hiperbárica', 'Crioterapia de cuerpo entero', 'Presoterapia'],
       url: 'https://momence.com/REVO-Studios/product/Sports-Performance-Experience/498608' },
     { id: 'sleep_stress', nombre: 'Sleep & Stress', precio: 140, dur: '1 h', foto: 'nv-sleep.webp', pos: '40% 45%',
       corto: 'Para quien no para nunca.',
-      lema: 'Baja el ritmo. Desconecta.',
+      lema: 'Frío, luz, campos electromagnéticos y sonido, pensados para el sueño y el estrés.',
       pasos: ['Crioterapia de cuerpo entero', 'Cama de luz roja', 'Campo electromagnético', 'Neuroestimulación'],
       url: 'https://momence.com/REVO-Studios/product/Sleep-and-Stress-Experience/498614' },
     { id: 'longevity', nombre: 'Longevity', precio: 160, dur: '1 h 50 min', foto: 'nv-longevity.webp', pos: '50% 35%',
@@ -138,8 +150,8 @@ window.NAVIDAD = {
       url: 'https://momence.com/REVO-Studios/product/Performance-Cognitiva-Experience/498616' },
     { id: 'massage_plus', nombre: 'Massage +', precio: 110, dur: '1 h 30 min', foto: 'nv-massage.webp', pos: '50% 50%',
       corto: 'Para quien siempre aplaza su masaje.',
-      lema: 'Su masaje, potenciado.',
-      pasos: ['Masaje a elegir', 'Una terapia más, a elegir'],
+      lema: 'Su masaje, potenciado con una terapia de última generación.',
+      pasos: ['Masaje a elegir', 'Terapia de última generación, a elegir'],
       url: 'https://momence.com/REVO-Studios/product/Massage-Experience/498613' }
   ],
   BOTON_REGALAR: 'Regalar',
@@ -158,14 +170,15 @@ window.NAVIDAD = {
   TEST: {
     // el bloque en la página
     rotulo: '¿No sabes cuál?',
-    titulo: 'Encuentra *su regalo*.',
-    entrada: 'Piensa en esa persona que lo tiene todo y contesta cuatro cosas. Te decimos qué experiencia encaja con esa persona, por qué, y te enseñamos cómo lo recibe.',
+    titulo: 'Te ayudamos a encontrar *su regalo*.',
+    entrada: 'Dinos cómo es esa persona y te decimos qué experiencia le encaja: el circuito de terapias de última generación pensado para lo que necesita. Y te enseñamos cómo lo recibe.',
     empezar: 'Empezar',
-    duracion: 'Unos 30 segundos',
+    duracion: 'En 2 minutos',
     foto: 'gift-bag.webp',
     // dentro
     cerrar: 'Cerrar', atras: 'Atrás', seguir: 'Continuar',
-    intro: { foto: 'navidad-calma.webp', ojo: 'Encuentra su regalo', titulo: 'Piensa en esa persona *que lo tiene todo*.', texto: 'Cuatro preguntas sobre quien lo recibe. Al final te decimos qué experiencia encaja con esa persona y te enseñamos cómo lo recibe.', boton: 'Empezar' },
+    // María (30-nov): que se vea al principio o al final qué se regala. Aquí, y en el resultado (`circuito` de REGALO)
+    intro: { foto: 'navidad-calma.webp', ojo: 'Encuentra su regalo', titulo: 'Piensa en esa persona *que lo tiene todo*.', texto: 'Cuatro preguntas sobre quien lo recibe. Al final te decimos qué experiencia le encaja y te enseñamos cómo lo recibe.', regalas: 'Lo que regalas es un circuito de terapias de última generación, pensado para un objetivo de bienestar.', boton: 'Empezar' },
     nombre: {
       ojo: '01 · Quién es', titulo: '¿Cómo se llama?', placeholder: 'Su nombre', ayuda: 'Lo ponemos en su tarjeta. Solo lo ves tú.',
       relacion: 'Y para ti es…',
@@ -173,25 +186,26 @@ window.NAVIDAD = {
       sinNombre: 'Prefiero no ponerlo'
     },
     dia: {
-      ojo: '02 · Su día a día', ayuda: 'Elige todas las que encajen.', y: ' y ', titulo: 'Un día cualquiera, *{nombre}*…', sin: 'Un día cualquiera, esa persona…',
+      ojo: '02 · Su día a día', ayuda: 'Elige todas las que encajen.', falta: 'Marca al menos una.', y: ' y ', titulo: 'Un día cualquiera, *{nombre}*…', sin: 'Un día cualquiera, esa persona…',
       opciones: [
-        { t: 'va a mil y le cuesta parar', foto: 'nv-cognitiva.webp', pos: '50% 30%', da: 'cognitiva', porque: 'va a mil y le cuesta parar' },
-        { t: 'entrena o hace deporte', foto: 'navidad-entrena.webp', pos: '50% 25%', da: 'sports', porque: 'entrena y le pide mucho al cuerpo' },
-        { t: 'cuida de todos, menos de sí', foto: 'nv-longevity.webp', pos: '50% 35%', da: 'massage_plus', porque: 'cuida de todos, menos de sí' },
-        { t: 'lo mide todo: reloj, analíticas, suplementos', foto: 'nv-mide.webp', pos: '50% 50%', da: 'longevity', porque: 'se cuida y le gusta medirlo todo' },
-        { t: 'disfruta cuidándose, también por fuera', foto: 'nv-glow.webp', pos: '50% 30%', da: 'glow', porque: 'disfruta cuidándose, también por fuera' },
-        { t: 'no desconecta cuando acaba el día', foto: 'nv-sleep.webp', pos: '40% 45%', da: 'sleep_stress', porque: 'no desconecta cuando acaba el día' }
+        // `ico`: el dibujo de línea de cada opción (navidad-test.js, ICONOS). Sin fotos (Eric, 23-nov)
+        { t: 'va a mil y le cuesta parar', ico: 'mil', da: 'cognitiva', porque: 'va a mil y le cuesta parar' },
+        { t: 'entrena o hace deporte', ico: 'entrena', da: 'sports', porque: 'entrena y le pide mucho al cuerpo' },
+        { t: 'cuida de todos, menos de sí', ico: 'cuida', da: 'massage_plus', porque: 'cuida de todos, menos de sí' },
+        { t: 'lo mide todo: reloj, analíticas, suplementos', ico: 'mide', da: 'longevity', porque: 'se cuida y le gusta medirlo todo' },
+        { t: 'disfruta cuidándose, también por fuera', ico: 'brillo', da: 'glow', porque: 'disfruta cuidándose, también por fuera' },
+        { t: 'no desconecta cuando acaba el día', ico: 'luna', da: 'sleep_stress', porque: 'no desconecta cuando acaba el día' }
       ]
     },
     deseo: {
       ojo: '03 · Lo que le regalarías', titulo: 'Si pudieras regalarle a *{nombre}* una sensación…', sin: 'Si pudieras regalarle una sensación…',
       opciones: [
-        { t: 'Energía', d: 'un rato para recargar', da: 'longevity' },
-        { t: 'Calma', d: 'parar, bajar el ritmo y desconectar', da: 'sleep_stress' },
-        { t: 'Claridad', d: 'un rato para ordenar la cabeza', da: 'cognitiva' },
-        { t: 'Fuerza', d: 'cuidar el cuerpo con el que entrena', da: 'sports' },
-        { t: 'Luz', d: 'cuidarse por dentro y por fuera', da: 'glow' },
-        { t: 'Cuidado', d: 'un rato en el que solo tiene que dejarse cuidar', da: 'massage_plus' }
+        { t: 'Energía', d: 'recargar el cuerpo y la cabeza', ico: 'energia', da: 'longevity' },
+        { t: 'Calma', d: 'bajar revoluciones y desconectar', ico: 'calma', da: 'sleep_stress' },
+        { t: 'Claridad', d: 'la cabeza clara y en orden', ico: 'claridad', da: 'cognitiva' },
+        { t: 'Fuerza', d: 'cuidar el cuerpo con el que entrena', ico: 'fuerza', da: 'sports' },
+        { t: 'Luz', d: 'cuidarse por dentro y por fuera', ico: 'luz', da: 'glow' },
+        { t: 'Cuidado', d: 'dejarse cuidar de verdad', ico: 'cuidado', da: 'massage_plus' }
       ]
     },
     como: {
@@ -231,6 +245,7 @@ window.NAVIDAD = {
   REGALO: {
     glow: {
       sensacion: 'luz',
+      circuito: 'Un circuito de cuatro terapias de última generación, pensado para verse y sentirse mejor, por dentro y por fuera.',
       titular: 'Casi dos horas para cuidarse por dentro y por fuera.',
       motivo: 'Glow encadena cuatro terapias, con luz roja para la piel y un masaje drenante y moldeador.',
       dedicatoria: 'Para que se te vea la luz que tienes.',
@@ -243,6 +258,7 @@ window.NAVIDAD = {
       otra: 'massage_plus' },
     sports: {
       sensacion: 'fuerza',
+      circuito: 'Un circuito de tres terapias de última generación, pensado para rendir y recuperarse mejor.',
       titular: 'El circuito de quienes entrenan en serio.',
       motivo: 'Sports Performance encadena oxígeno, frío y compresión en una hora y media.',
       dedicatoria: 'Para ti, que entrenas en serio.',
@@ -254,33 +270,36 @@ window.NAVIDAD = {
       otra: 'longevity' },
     sleep_stress: {
       sensacion: 'calma',
-      titular: 'Una hora para bajar el ritmo.',
-      motivo: 'Sleep & Stress es una hora para parar y desconectar, con frío, luz, campos electromagnéticos y sonido.',
-      dedicatoria: 'Una hora para parar. Sin teléfono y sin prisa.',
+      circuito: 'Un circuito de cuatro terapias de última generación, pensado para el sueño y el estrés.',
+      titular: 'Una hora para bajar revoluciones.',
+      motivo: 'Sleep & Stress es una hora para bajar revoluciones y desconectar, con frío, luz, campos electromagnéticos y sonido.',
+      dedicatoria: 'Una hora para ti. Sin teléfono y sin prisa.',
       pasos: [
         ['Crioterapia de cuerpo entero', 'De 2 a 3 minutos a −130 °C: un estímulo breve al que el cuerpo responde con fuerza.'],
         ['Cama de luz roja', '10 minutos bajo 43.000 LEDs de luz roja e infrarroja, sin nada que hacer.'],
         ['Campos electromagnéticos', 'La magnetoterapia de los fisioterapeutas, en todo el cuerpo.'],
-        ['Neuroestimulación', 'Sonido binaural y luz: un rato para dejar la cabeza quieta.']
+        ['Neuroestimulación', 'Sonido binaural y luz, para dejar la cabeza en calma.']
       ],
       otra: 'massage_plus' },
     longevity: {
       sensacion: 'energía',
+      circuito: 'Un circuito de cuatro terapias de última generación, pensado para la longevidad y la energía.',
       titular: 'La más completa, para el cuerpo y la cabeza.',
       motivo: 'Longevity reúne campos electromagnéticos, sonido, oxígeno y luz en casi dos horas.',
-      dedicatoria: 'Un rato para recargar, antes de empezar otro año.',
+      dedicatoria: 'Para empezar el año en tu mejor versión.',
       pasos: [
         ['Campos electromagnéticos', 'Dejan las células más receptivas a los estímulos que vienen después: por eso abren el circuito.'],
-        ['Neuroestimulación', 'Sonido binaural y luz: un rato para dejar la cabeza quieta.'],
+        ['Neuroestimulación', 'Sonido binaural y luz, para dejar la cabeza en calma.'],
         ['Cámara hiperbárica', 'Oxígeno al 98 % a 1,5 atmósferas: hasta diez veces más oxígeno en los tejidos.'],
         ['Cama de luz roja', '10 minutos bajo 43.000 LEDs. Activa la mitocondria, la central de energía de cada célula.']
       ],
       otra: 'cognitiva' },
     cognitiva: {
       sensacion: 'claridad',
-      titular: 'Un rato para la cabeza.',
+      circuito: 'Un circuito de tres terapias de última generación, pensado para el rendimiento cognitivo.',
+      titular: 'Oxígeno, luz y sonido, pensados para la cabeza.',
       motivo: 'Performance Cognitiva junta oxígeno, luz y sonido, pensados para la cabeza.',
-      dedicatoria: 'Un rato para ti y para tu cabeza.',
+      dedicatoria: 'Para ti y para esa cabeza que va a mil.',
       pasos: [
         ['Cámara hiperbárica', 'Oxígeno al 98 % a 1,5 atmósferas: hasta diez veces más oxígeno en los tejidos.'],
         ['Cama de luz roja', '10 minutos bajo 43.000 LEDs de luz roja e infrarroja. Activa la mitocondria.'],
@@ -289,12 +308,13 @@ window.NAVIDAD = {
       otra: 'sleep_stress' },
     massage_plus: {
       sensacion: 'cuidado',
+      circuito: 'Un masaje a su medida, potenciado con una terapia de última generación.',
       titular: 'Una hora y media en la que solo tiene que dejarse cuidar.',
-      motivo: 'Massage + es un masaje a su medida, potenciado con una terapia más.',
-      dedicatoria: 'Un rato solo para ti. Te lo mereces.',
+      motivo: 'Massage + es un masaje a su medida, potenciado con una terapia de última generación.',
+      dedicatoria: 'Esto es solo para ti. Te lo mereces.',
       pasos: [
         ['Un masaje a elegir', 'Deportivo, relajante, moldeador o facial.'],
-        ['Una terapia más, a elegir', 'Crioterapia, luz roja, presoterapia, campos electromagnéticos o neuroestimulación.']
+        ['Una terapia de última generación, a elegir', 'Crioterapia, luz roja, presoterapia, campos electromagnéticos o neuroestimulación.']
       ],
       otra: 'sleep_stress' }
   },
@@ -324,10 +344,10 @@ window.NAVIDAD = {
     titulo_canal: { vecinos: 'Esta Navidad, una experiencia REVO es para un vecino o vecina de *Turó Park*.', socios: 'Este diciembre, una experiencia REVO espera a alguien de *REVO*.' },
     // textos de María Venegas (27-nov). {hasta} = «18 de diciembre»; {diaNum} = 19
     entrada: 'Tu participación te está esperando. Solo necesitamos tu nombre y tu correo.',
-    premio: 'La persona elegida escoge una de las seis experiencias del estudio, en Turó Park, y la disfruta durante un año. Tienes hasta el {hasta}; el {diaNum} elegimos y le escribimos.',
+    premio: 'La persona elegida escoge una de las seis experiencias del estudio, en Turó Park. Tienes hasta el {hasta}; el {diaNum} elegimos y le escribimos.',
     // las dos tarjetas de la portada (solo en los canales con sorteo). {quien}: «vecino» o el nombre corto del centro
     tarjeta: 'Tu regalo de {quien}', tarjetaTexto: 'Tienes una participación en el sorteo de una experiencia REVO.', quienVecinos: 'vecino',
-    tarjetaOferta: 'Si regalas dos experiencias, hay una más de nuestra parte.', tarjetaOfertaPie: 'Desde {precio} €',
+    tarjetaOferta: 'Si regalas dos experiencias, hay una para ti, de nuestra parte.', tarjetaOfertaPie: 'Desde {precio} €',
     // tras apuntarse
     hechoVecinos: 'Ya estás dentro. Suerte, vecino o vecina.', hechoOtros: 'Ya estás dentro. Suerte.',
     mientras: 'Y mientras tanto…', pregunta: '¿Qué le regalas a quien *lo tiene todo*?',
@@ -348,7 +368,7 @@ window.NAVIDAD = {
       datos: 'Revisa el nombre y el email: alguno no está bien escrito.',
       canal: 'Las inscripciones ya no están abiertas.',
       fechas: 'Las inscripciones ya se han cerrado. Gracias por tu interés.',
-      demasiados: 'Demasiados intentos seguidos. Prueba de nuevo dentro de un rato.'
+      demasiados: 'Demasiados intentos seguidos. Prueba de nuevo en unos minutos.'
     },
     bases: 'bases'
   },
@@ -356,7 +376,8 @@ window.NAVIDAD = {
   /* ---- preguntas frecuentes (solo lo que ya dice la web o la página del regalo) ---- */
   DUDAS_TITULO: 'Antes de *regalar*',
   DUDAS: [
-    ['¿Cuánto tiempo tiene para usarla?', 'Un año desde la compra.'],
+    // la validez va SOLO en las condiciones (María, 30-nov): aquí, el enlace (`enlace`: [texto, dirección])
+    ['¿Tiene fecha para usarla?', 'Sí, y es amplia. Está en las condiciones del regalo.', ['Leer las condiciones', '/navidad-bases#condiciones']],
     ['¿Cómo reserva su sesión?', 'Por WhatsApp o por teléfono, cuando le vaya bien. Le ayudamos a encontrar el día.'],
     ['¿Cuándo le llega?', 'Cuando tú quieras. Al pagar tienes su regalo listo y se lo envías tú, el día que elijas.'],
     ['¿Puedo darlo en mano?', 'Sí. Elige «Impreso» al regalar y recoge la tarjeta en el estudio, en Turó Park.']

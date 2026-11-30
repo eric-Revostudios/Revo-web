@@ -86,15 +86,38 @@
     a.hidden = false;
   })();
 
+  /* ---------- cómo se ordena la página según el canal (María, cofundadora, 30-nov-2026) ----------
+     · Estudio (`studio`): sin «Qué es REVO» (quien está en el estudio ya lo sabe) y el test va primero.
+     · Centros (partners): la campaña y el test arriba; el sorteo, debajo y como un detalle (una línea en la portada).
+     · Vecinos: como estaba (sus dos tarjetas y el formulario arriba).
+     · `leads`: sin la experiencia para quien regala. */
+  var esPartner = (N.PARTNERS || []).indexOf(canal) !== -1;
+  var testPrimero = canal === 'studio' || esPartner;
+  var sinQueEs = canal === 'studio';
+  var sinOferta = canal === 'leads';
+  var T = N.TEST;
+  var bloqueTest = '<div class="encuentra-txt"><p class="ojo">' + fmt(T.rotulo) + '</p><h3 class="t3">' + fmt(T.titulo) + '</h3>' +
+    '<p class="texto">' + fmt(T.entrada) + '</p></div>' +
+    '<div class="encuentra-cta"><button class="boton boton--luz" type="button" data-abrir-test>' + fmt(T.empezar) + '</button><p class="mini">' + fmt(T.duracion) + '</p></div>';
+  if (testPrimero) {
+    // en la portada, el test es el botón principal
+    var pb = document.querySelector('.portada-botones');
+    if (pb) pb.innerHTML = '<a class="boton boton--luz" href="#test" data-ev="test" data-abrir-test>' + fmt(N.CABECERA.botonTest) + '</a>' +
+      '<a class="boton boton--vidrio" href="#experiencias" data-ev="cabecera">' + fmt(N.CABECERA.botonVer) + '</a>';
+  }
+
   /* ---------- secciones ---------- */
   var h = '';
+
+  // el test, en grande y justo después de la portada (estudio y centros)
+  if (testPrimero) h += '<section class="noche test-arriba"><div class="w"><div class="encuentra encuentra--grande">' + bloqueTest + '</div></div></section>';
 
   // la oferta: hueco vacío; solo se rellena si la Platform dice que está activa (ver «la Platform» más abajo)
   h += '<div id="ofertaSitio"></div>';
 
   // qué es REVO
   var Q = N.QUE_ES;
-  if (Q) h += '<section class="quees"><picture class="quees-foto" aria-hidden="true"><source media="(min-width:700px)" srcset="/assets/nv-fachada.webp" /><img loading="lazy" decoding="async" src="/assets/nv-fachada-v.webp" alt="" /></picture>' +
+  if (Q && !sinQueEs) h += '<section class="quees"><picture class="quees-foto" aria-hidden="true"><source media="(min-width:700px)" srcset="/assets/nv-fachada.webp" /><img loading="lazy" decoding="async" src="/assets/nv-fachada-v.webp" alt="" /></picture>' +
     '<div class="w quees-in"><p class="ojo">' + fmt(Q.rotulo) + '</p><h2 class="quees-titulo">' + fmt(Q.titulo) + '</h2><p class="quees-texto">' + fmt(Q.texto) + '</p></div></section>';
 
   // las seis experiencias
@@ -111,11 +134,9 @@
       '</div></article>';
   });
   h += '</div>';
-  // «¿No sabes cuál?»: una tarjeta dentro de las experiencias que abre el test (Eric, 26-nov)
-  var T = N.TEST;
-  h += '<div class="encuentra" id="encuentra"><div class="encuentra-txt"><p class="ojo">' + fmt(T.rotulo) + '</p><h3 class="t3">' + fmt(T.titulo) + '</h3>' +
-    '<p class="texto">' + fmt(T.entrada) + '</p></div>' +
-    '<div class="encuentra-cta"><button class="boton boton--luz" type="button" data-abrir-test>' + fmt(T.empezar) + '</button><p class="mini">' + fmt(T.duracion) + '</p></div></div>';
+  // «¿No sabes cuál?»: una tarjeta dentro de las experiencias que abre el test (Eric, 26-nov). Donde el test ya va
+  // arriba (estudio y centros), no se repite.
+  if (!testPrimero) h += '<div class="encuentra" id="encuentra">' + bloqueTest + '</div>';
   h += '</div></section>';
 
   // la experiencia de más, en grande: hueco vacío, se rellena con la franja
@@ -142,7 +163,8 @@
   // dudas
   h += '<section class="papel" id="dudas"><div class="w estrecho"><h2 class="t2">' + fmt(N.DUDAS_TITULO) + '</h2><div class="dudas">';
   N.DUDAS.forEach(function (d, k) {
-    h += '<details data-n="' + k + '"><summary>' + fmt(d[0]) + '</summary><p class="texto">' + fmt(d[1]) + '</p></details>';
+    h += '<details data-n="' + k + '"><summary>' + fmt(d[0]) + '</summary><p class="texto">' + fmt(d[1]) + '</p>' +
+      (d[2] ? '<a class="enlace-tinta" href="' + esc(d[2][1]) + '" target="_blank" rel="noopener">' + fmt(d[2][0]) + '</a>' : '') + '</details>';
   });
   h += '</div></div></section>';
 
@@ -199,11 +221,19 @@
         '<p class="sorteo-msg" role="status" hidden></p>' +
       '</form></div>';
     secS.hidden = false;
+    // Centros (María, cofundadora, 30-nov): el sorteo se queda abajo y la portada lo dice en una línea pequeña
+    if (esPartner) {
+      var pp = document.querySelector('.portada-botones'), corto = (N.NOMBRES_CORTOS || {})[canal] || nombre;
+      if (pp && N.CABECERA.partnerSorteo && !document.getElementById('partnerSorteo'))
+        pp.insertAdjacentHTML('afterend', '<p class="portada-sorteo" id="partnerSorteo">' + fmt(sub(N.CABECERA.partnerSorteo, { corto: corto })) +
+          ' <a href="#sorteo">' + fmt(N.CABECERA.partnerSorteoBoton) + '</a></p>');
+    } else {
     // María Venegas (27-nov): en los canales con sorteo, el formulario va justo después de la portada y la portada
     // lo anuncia con su tarjeta
     var portada = document.getElementById('portada');
     if (portada && portada.nextSibling !== secS) portada.parentNode.insertBefore(secS, portada.nextSibling);
     tarjetaPortada('sorteo', '<a class="ptarjeta" href="#sorteo"><b>' + fmt(sub(S.tarjeta, { quien: canal === 'vecinos' ? S.quienVecinos : ((N.NOMBRES_CORTOS || {})[canal] || nombre) })) + '</b><span>' + fmt(S.tarjetaTexto) + '</span></a>');
+    }
     var fo = document.getElementById('sorteoForm'), msg = fo.querySelector('.sorteo-msg');
     fo.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -284,29 +314,28 @@
       cuando = sub(O.cuando, { mesDesde: N.MESES[pd.month - 1], mesHasta: N.MESES[ph.month - 1], anio: ph.year });
     }
     var hasta = fecha(camp && camp.hasta);
-    var t = { cuando: cuando, hasta: isNaN(hasta) ? O.hastaDefecto : fechaTxt(hasta),
-      para: canal === 'socios' ? O.paraSocios : O.para };   // miembros (canal socios): «para alguien a quien quieras»
+    var t = { cuando: cuando, hasta: isNaN(hasta) ? O.hastaDefecto : fechaTxt(hasta) };
     if (of.modo === 'lista') {
       var nombres = (of.experiencias || []).map(function (id) { var x = porId(id); return x && x.nombre; }).filter(Boolean);
       if (!nombres.length) return null;   // una lista vacía no se puede contar: mejor no decir nada
       t.exp = nombres.join(O.o);
     }
-    t.Para = t.para.charAt(0).toUpperCase() + t.para.slice(1);
     t.duda = (of.modo === 'lista' ? O.dudaLista : O.dudaElegir).map(function (p) { return sub(p, t); });
     t.pasos = of.modo === 'lista' ? O.bloque.pasosLista : O.bloque.pasosElegir;
     return t;
   }
   function pintaOferta(of, camp) {
+    if (sinOferta) return;   // `leads`: no se les enseña (María, cofundadora, 30-nov)
     var t = textoOferta(of, camp); if (!t) return;
     var O = N.OFERTA;
     // (la franja de arriba se quitó el 26-nov: Eric, «esto sobra»; queda el bloque)
-    document.getElementById('masSitio').innerHTML = '<section class="noche mas" id="una-mas"><div class="w"><h2 class="mas-titulo">' + fmt(O.bloque.titulo) + '</h2><ol class="mas-pasos">' +
+    document.getElementById('masSitio').innerHTML = '<section class="noche mas" id="una-mas"><div class="w"><h2 class="mas-titulo">' + fmt(O.bloque.titulo) + '</h2>' +
+      (O.bloque.entrada ? '<p class="texto mas-entrada">' + fmt(sub(O.bloque.entrada, t)) + '</p>' : '') + '<ol class="mas-pasos">' +
       t.pasos.map(function (p, k) { return '<li><span class="mas-num" aria-hidden="true">' + (k + 1) + '</span><div><h3 class="mas-paso">' + fmt(p[0]) + '</h3><p class="texto">' + fmt(sub(p[1], t)) + '</p></div></li>'; }).join('') +
-      '</ol><a class="boton boton--luz" href="#experiencias">' + fmt(O.bloque.boton) + '</a></div></section>';
+      '</ol><a class="boton boton--luz" href="#experiencias">' + fmt(O.bloque.boton) + '</a>' +
+      (O.bloque.condiciones ? '<a class="enlace-luz mas-condiciones" href="/navidad-bases#condiciones" target="_blank" rel="noopener">' + fmt(O.bloque.condiciones) + '</a>' : '') + '</div></section>';
     var dudas = app.querySelector('.dudas');
     if (dudas) {
-      var usar = dudas.querySelector('details[data-n="0"] .texto');   // «¿Cuánto tiempo tiene para usarla?»
-      if (usar && O.validez) usar.innerHTML += ' ' + fmt(sub(O.validez, t));
       dudas.insertAdjacentHTML('beforeend', '<details id="dudaOferta" data-n="' + N.DUDAS.length + '"><summary>' + fmt(O.duda) + '</summary>' + t.duda.map(function (p) { return '<p class="texto">' + fmt(p) + '</p>'; }).join('') +
         '<a class="enlace-tinta" href="' + WA + encodeURIComponent(O.dudaWa + REF) + '" target="_blank" rel="noopener" data-wa="duda">' + fmt(O.dudaBoton) + '</a></details>');
       mideDuda(dudas.lastElementChild);
