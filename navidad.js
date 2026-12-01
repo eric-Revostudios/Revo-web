@@ -88,11 +88,10 @@
 
   /* ---------- cómo se ordena la página según el canal (María, cofundadora, 30-nov-2026) ----------
      · Estudio (`studio`): sin «Qué es REVO» (quien está en el estudio ya lo sabe) y el test va primero.
-     · Centros (partners): la campaña y el test arriba; el sorteo, debajo y como un detalle (una línea en la portada).
-     · Vecinos: como estaba (sus dos tarjetas y el formulario arriba).
+     · Centros (partners) y vecinos: el sorteo es el gancho, arriba (sus dos tarjetas y el formulario justo después de
+       la portada). Eric, 1-dic: «volver al proceso de antes»; el 30-nov estuvo abajo, como un detalle.
      · `leads`: sin la experiencia para quien regala. */
-  var esPartner = (N.PARTNERS || []).indexOf(canal) !== -1;
-  var testPrimero = canal === 'studio' || esPartner;
+  var testPrimero = canal === 'studio';
   var sinQueEs = canal === 'studio';
   var sinOferta = canal === 'leads';
   var T = N.TEST;
@@ -221,19 +220,11 @@
         '<p class="sorteo-msg" role="status" hidden></p>' +
       '</form></div>';
     secS.hidden = false;
-    // Centros (María, cofundadora, 30-nov): el sorteo se queda abajo y la portada lo dice en una línea pequeña
-    if (esPartner) {
-      var pp = document.querySelector('.portada-botones'), corto = (N.NOMBRES_CORTOS || {})[canal] || nombre;
-      if (pp && N.CABECERA.partnerSorteo && !document.getElementById('partnerSorteo'))
-        pp.insertAdjacentHTML('afterend', '<p class="portada-sorteo" id="partnerSorteo">' + fmt(sub(N.CABECERA.partnerSorteo, { corto: corto })) +
-          ' <a href="#sorteo">' + fmt(N.CABECERA.partnerSorteoBoton) + '</a></p>');
-    } else {
     // María Venegas (27-nov): en los canales con sorteo, el formulario va justo después de la portada y la portada
     // lo anuncia con su tarjeta
     var portada = document.getElementById('portada');
     if (portada && portada.nextSibling !== secS) portada.parentNode.insertBefore(secS, portada.nextSibling);
     tarjetaPortada('sorteo', '<a class="ptarjeta" href="#sorteo"><b>' + fmt(sub(S.tarjeta, { quien: canal === 'vecinos' ? S.quienVecinos : ((N.NOMBRES_CORTOS || {})[canal] || nombre) })) + '</b><span>' + fmt(S.tarjetaTexto) + '</span></a>');
-    }
     var fo = document.getElementById('sorteoForm'), msg = fo.querySelector('.sorteo-msg');
     fo.addEventListener('submit', function (e) {
       e.preventDefault();

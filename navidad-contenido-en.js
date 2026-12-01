@@ -19,15 +19,13 @@ window.NAVIDAD = {
   CABECERA: {
     rotulo: 'Christmas at REVO',
     titulo: 'What do you give someone who *has everything*?',
-    respuesta: 'Give them *their best self*.',
-    entrada: 'Circuits of next-generation therapies, until now within reach of very few, under medical direction. At REVO, the longevity club in Turó Park.',
+    respuesta: 'Give them the gift of *feeling 100 %*.',
+    entrada: 'Inside and out. With next-generation therapies and medical direction.',
     boton: 'Choose an experience',
     test: 'Find their gift in 2 minutes',
     botonTest: 'Find their gift in 2 minutes',
     botonVer: 'See all six experiences',
-    partner: 'For the {nombre} community.',
-    partnerSorteo: 'And, as a Christmas gift, we are drawing one experience among the {corto} community.',
-    partnerSorteoBoton: 'Sign up'
+    partner: 'For the {nombre} community.'
   },
 
   // the extra experience: only shown when the Platform says it is active (see the Spanish file)
@@ -75,7 +73,7 @@ window.NAVIDAD = {
   QUE_ES: {
     rotulo: 'What REVO is',
     titulo: 'REVO is a longevity club in Turó Park.',
-    texto: 'We bring together next-generation therapies that until now were within reach of very few. Our medical team combines them into circuits, each designed for a wellbeing goal. The latest in health optimisation, *at cellular level*.'
+    texto: 'We bring together next-generation therapies that until now were within reach of very few. Our medical team combines them into circuits, each designed for a wellbeing goal.'
   },
 
   EXPERIENCIAS_TITULO: 'Six experiences *to give*.',
@@ -123,7 +121,7 @@ window.NAVIDAD = {
     duracion: 'In 2 minutes',
     foto: 'gift-bag.webp',
     cerrar: 'Close', atras: 'Back', seguir: 'Continue',
-    intro: { foto: 'navidad-calma.webp', ojo: 'Find their gift', titulo: 'Think of that person *who has everything*.', texto: 'Four questions about who receives it. At the end we tell you which experience suits them and show you how they receive it.', regalas: 'What you give is a circuit of next-generation therapies, designed for a wellbeing goal.', boton: 'Start' },
+    intro: { foto: 'navidad-calma.webp', ojo: 'Find their gift', titulo: 'Think of that person *who has everything*.', texto: 'Four questions about who receives it. At the end we tell you which experience suits them and show you how they receive it.', boton: 'Start' },
     nombre: {
       ojo: '01 · Who it is', titulo: 'What is their name?', placeholder: 'Their name', ayuda: 'We put it on their card. Only you see it.',
       relacion: 'And to you they are…',
@@ -155,8 +153,8 @@ window.NAVIDAD = {
     como: {
       ojo: '04 · How you give it', titulo: 'How would you like to give it?',
       opciones: [
-        { t: 'In their hands', d: 'A physical card you pick up at the studio, in Turó Park.', formato: 'impreso' },
-        { t: 'By message', d: 'You send it by WhatsApp or email, on the day you choose.', formato: 'digital' }
+        { t: 'Handwritten card', d: 'In its black envelope, with their name written by hand. You pick it up at the studio.', formato: 'impreso', vista: '/assets/navidad-sobre/cerrado-3.webp' },
+        { t: 'Digital invitation', d: 'A page just for their gift, with your message. You send it on the day you choose.', formato: 'digital', vista: '/assets/navidad-regalo.webp' }
       ]
     },
     preparando: { titulo: 'Preparing *{nombre}*’s gift…', sin: 'Preparing their gift…', lineas: ['Their day', 'What you would give', 'How you give it'] },
@@ -167,14 +165,14 @@ window.NAVIDAD = {
       recibeNota: 'This is the real page they receive, shown with an example (in Spanish). Theirs will carry their name and your message.',
       unRegaloPara: 'A gift for',
       sinNombre: 'you',
-      porQue: 'Why for *{nombre}*', porQueSin: 'Why it suits them',
+      porQue: 'Why for *{nombre}*', porQueSin: 'Why it suits them', esaPersona: 'That person',
       frase: '{Nombre} {porque}. You would give them {sensacion}: {motivo}',
       fraseSin: 'That person {porque}. You would give them {sensacion}: {motivo}',
       sesion: 'Their session',
       dedicatoria: 'Your message', dedicatoriaAyuda: 'We suggest one. Change it as you like.',
       boton: 'Gift it to {nombre}', botonSin: 'Gift {exp}',
-      formatoImpreso: 'Physical card · pick it up at the studio',
-      formatoDigital: 'By message · on the day you choose',
+      formatoImpreso: 'Handwritten card',
+      formatoDigital: 'Digital invitation',
       otra: 'To complete the gift',
       otraBoton: 'Also gift {exp}',
       compartir: 'Giving it together with others?', compartirBoton: 'Share it on WhatsApp',
@@ -187,7 +185,7 @@ window.NAVIDAD = {
   REGALO: {
     glow: {
       sensacion: 'glow',
-      circuito: 'A circuit of four next-generation therapies, designed to look and feel better, inside and out.',
+      circuito: 'Four next-generation therapies, linked so they look and feel better.',
       titular: 'Almost two hours to look after themselves, inside and out.',
       motivo: 'Glow links four therapies, with red light for the skin and a draining and sculpting massage.',
       dedicatoria: 'So the light you have shows.',
@@ -200,7 +198,7 @@ window.NAVIDAD = {
       otra: 'massage_plus' },
     sports: {
       sensacion: 'strength',
-      circuito: 'A circuit of three next-generation therapies, designed to perform and recover better.',
+      circuito: 'Three next-generation therapies, linked for the body they train with.',
       titular: 'The circuit for people who train seriously.',
       motivo: 'Sports Performance links oxygen, cold and compression in an hour and a half.',
       dedicatoria: 'For you, who train seriously.',
@@ -212,7 +210,7 @@ window.NAVIDAD = {
       otra: 'longevity' },
     sleep_stress: {
       sensacion: 'calm',
-      circuito: 'A circuit of four next-generation therapies, designed for sleep and stress.',
+      circuito: 'Four next-generation therapies, linked to slow down.',
       titular: 'One hour to slow down.',
       motivo: 'Sleep & Stress is one hour to slow down and switch off, with cold, light, electromagnetic fields and sound.',
       dedicatoria: 'One hour for you. No phone and no rush.',
@@ -225,10 +223,10 @@ window.NAVIDAD = {
       otra: 'massage_plus' },
     longevity: {
       sensacion: 'energy',
-      circuito: 'A circuit of four next-generation therapies, designed for longevity and energy.',
+      circuito: 'Four next-generation therapies, linked for body and mind.',
       titular: 'The most complete, for body and mind.',
       motivo: 'Longevity brings together electromagnetic fields, sound, oxygen and light in almost two hours.',
-      dedicatoria: 'To start the year as your best self.',
+      dedicatoria: 'To start the year feeling 100 %.',
       pasos: [
         ['Electromagnetic field', 'Leaves cells more receptive to the stimuli that follow: that is why it opens the circuit.'],
         ['Neurostimulation', 'Binaural sound and light, to leave the mind at rest.'],
@@ -238,7 +236,7 @@ window.NAVIDAD = {
       otra: 'cognitiva' },
     cognitiva: {
       sensacion: 'clarity',
-      circuito: 'A circuit of three next-generation therapies, designed for cognitive performance.',
+      circuito: 'Three next-generation therapies, linked for a clear mind.',
       titular: 'Oxygen, light and sound, designed for the mind.',
       motivo: 'Cognitive Performance brings together oxygen, light and sound, designed for the mind.',
       dedicatoria: 'For you, and for that mind that never stops.',
@@ -250,7 +248,7 @@ window.NAVIDAD = {
       otra: 'sleep_stress' },
     massage_plus: {
       sensacion: 'care',
-      circuito: 'A massage made to measure, boosted with a next-generation therapy.',
+      circuito: 'Their massage, elevated with a next-generation therapy.',
       titular: 'An hour and a half in which they only have to let themselves be looked after.',
       motivo: 'Massage + is a massage made to measure, boosted with a next-generation therapy.',
       dedicatoria: 'This is just for you. You deserve it.',
@@ -265,8 +263,8 @@ window.NAVIDAD = {
   RECIBE: {
     rotulo: 'How it is given',
     titulo: 'Choose how and *when* you give it.',
-    digital: { alt: 'Their gift page on a phone: who it is from, the experience and its circuit.', t: 'Digital', d: 'After paying, their gift is ready, with their name and your message. You send it yourself, by WhatsApp or email, on the day you choose: this afternoon, on Christmas Eve or on 6 January.', boton: 'See an example' },
-    impreso: { t: 'Printed', d: 'A physical card you pick up at the studio, in Turó Park, to give in person.', foto: '/material-navidad/tarjeta-impresa.webp', alt: 'The black REVO envelope opens and the card comes out, with the name and the experience written by hand.', boton: 'How to get there' },
+    digital: { alt: 'Their gift page on a phone: who it is from, the experience and its circuit.', t: 'Digital invitation', d: 'After paying, their gift is ready, with their name and your message. You send it yourself, by WhatsApp or email, on the day you choose: this afternoon, on Christmas Eve or on 6 January.', boton: 'See an example' },
+    impreso: { t: 'Handwritten card', d: 'In its black envelope, with their name written by hand. You pick it up at the studio, in Turó Park, to give in person.', foto: '/material-navidad/tarjeta-impresa.webp', alt: 'The black REVO envelope opens and the card comes out, with the name and the experience written by hand.', boton: 'How to get there' },
     demo: 'https://www.revostudios.eu/regalo/demo?e='
   },
 

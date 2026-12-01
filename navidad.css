@@ -570,9 +570,6 @@ html.nt-abierto, html.nt-abierto body{ overflow:hidden; }
 /* segundo botón de vidrio (el test en la portada, o «ver las seis» donde el test va primero) */
 .boton--vidrio{ color:var(--luz); background:rgba(246,244,239,.07); box-shadow:0 0 0 1px var(--raya-luz) inset; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
 .boton--vidrio:hover{ background:rgba(246,244,239,.13); box-shadow:0 0 0 1px var(--azul-claro) inset, 0 0 28px -8px rgba(104,129,252,.8); }
-/* centros: el sorteo como un detalle pequeño debajo del nombre del centro */
-.portada-sorteo{ margin-top:22px; font-size:14px; line-height:1.45; color:var(--luz-3); max-width:44ch; }
-.portada-sorteo a{ color:var(--azul-claro); text-underline-offset:3px; }
 /* estudio y centros: el test, en grande, justo después de la portada */
 .test-arriba{ padding:12px 0 56px; }
 .encuentra--grande{ margin-top:0; padding:34px 26px; box-shadow:0 0 0 1px var(--raya-luz) inset, 0 30px 80px -40px rgba(104,129,252,.9); }
@@ -605,3 +602,30 @@ html.nt-abierto, html.nt-abierto body{ overflow:hidden; }
 .nt-regalas{ margin-top:14px; padding-left:14px; border-left:1px solid var(--azul-claro); font-size:15px; line-height:1.5; color:var(--luz-2); max-width:46ch; }
 @media (min-width:700px){ .nt-sens--mosaico{ grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:10px; } .test-arriba{ padding:20px 0 80px; } .encuentra--grande{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:end; padding:48px 44px; } }
 @media (prefers-reduced-motion: reduce){ .nt-sens--mosaico .nt-s{ transition:none; } }
+
+/* ---------- Eric (1-dic-2026) ---------- */
+/* el final del test, más limpio y de lujo */
+.nt-res-txt .nt-circuito{ margin-top:12px; max-width:30ch; font-size:clamp(19px, 5.2vw, 23px); line-height:1.38; letter-spacing:-.01em; color:var(--azul-claro); text-wrap:balance; }
+.nt-res-txt .nt-meta{ margin-top:22px; padding-top:16px; border-top:1px solid var(--raya-luz); }
+.nt-sesion--corta li{ padding-bottom:14px; }
+.nt-sesion--corta b{ font-size:16px; }
+.nt-otra{ margin-top:30px; display:flex; flex-direction:column; gap:10px; }
+.nt-otra-b{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; width:100%; padding:16px 18px; border:0; border-radius:16px; cursor:pointer; text-align:left; color:var(--luz); background:rgba(246,244,239,.05); box-shadow:0 0 0 1px var(--raya-luz) inset; font:500 14px/1.3 var(--sans); transition:box-shadow .3s var(--ease); }
+.nt-otra-b span{ color:var(--luz-3); font-size:13px; }
+.nt-otra-b b{ font-weight:500; }
+.nt-otra-b:hover{ box-shadow:0 0 0 1px var(--azul-claro) inset; }
+.nt-otra .nt-oferta{ font-size:14px; line-height:1.5; color:var(--luz-3); }
+.nt-compartir{ margin-top:26px; padding-top:18px; }
+.nt-compartir .nt-enlace{ font-size:14px; }
+/* «¿Cómo se lo das?»: se ve cada forma, cerrada */
+.nt-c--vista{ padding:0 0 20px; overflow:hidden; }
+.nt-c--vista .nt-c-t, .nt-c--vista .nt-c-d{ padding:0 20px; }
+.nt-c-vista{ display:block; width:100%; height:132px; margin-bottom:12px; overflow:hidden; position:relative; }
+.nt-c-vista img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 62%; transition:transform 1.2s var(--ease); }
+.nt-c-vista--digital{ background:radial-gradient(80% 120% at 50% 100%, rgba(54,80,207,.45), transparent 70%), #0a0c1c; }
+.nt-c-vista--impreso img{ object-position:50% 74%; }
+.nt-c-vista--digital img{ object-position:50% 80%; }
+.nt-c-vista::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(6,7,15,.55)); }
+.nt-c--vista:hover .nt-c-vista img{ transform:scale(1.04); }
+@media (min-width:700px){ .nt-c-vista{ height:170px; } }
+@media (prefers-reduced-motion: reduce){ .nt-c-vista img{ transition:none; } }

@@ -3,11 +3,12 @@
    escribe el equipo (María) y se pegan encima. Reglas: las de la skill revo-tono (de tú, sin exclamaciones, sin prometer
    resultados) y la lista de palabras de María Venegas (23-nov-2026): sin «gratis», «gana», «premio», «descuento»,
    «oferta», «promo», «3×2», «2+1» ni «la tercera» en lo que se ve.
-   Criterio de María (cofundadora, 30-nov-2026; manda sobre lo anterior): la respuesta de la campaña es «Regálale su
-   mejor versión»; SÍ se habla de salud, de terapias de última generación hasta ahora al alcance de muy pocos, de
+   Criterio de María (cofundadora, 30-nov-2026; manda sobre lo anterior): SÍ se habla de salud, de terapias de última generación hasta ahora al alcance de muy pocos, de
    dirección médica, de optimización de la salud y de circuitos pensados para un objetivo de bienestar. NUNCA «un rato»,
    «parar», «una terapia más», «no hacer nada» ni nada que banalice. Sin prometer resultados médicos concretos.
    La validez («vale un año») va SOLO en las condiciones (/navidad-bases#condiciones), nunca en los textos.
+   Eric, 1-dic-2026 (manda sobre lo anterior): la respuesta de la campaña es «Regálale sentirse al 100 %.» y, donde
+   haya sitio, «Por dentro y por fuera.». «Su mejor versión», «Regálale salud» y «lo último en salud» no salen.
    Un poco de formato: *texto* → cursiva de la casa (Noto Serif). Nada más. */
 window.NAVIDAD = {
   IDIOMA: 'es',
@@ -34,19 +35,17 @@ window.NAVIDAD = {
   CABECERA: {
     rotulo: 'Navidad en REVO',
     titulo: '¿Qué le regalas a quien *lo tiene todo*?',
-    // la respuesta de la campaña (Eric y María, 30-nov). Sustituye a «Un rato para cuidarse», que ya no va en ningún sitio
-    respuesta: 'Regálale *su mejor versión*.',
-    entrada: 'Circuitos de terapias de última generación, hasta ahora al alcance de muy pocos, con dirección médica. En REVO, el club de longevidad de Turó Park.',
+    // la respuesta de la campaña (Eric, 1-dic; antes «su mejor versión» y «Un rato para cuidarse», que ya no van en
+    // ningún sitio). Debajo, dos líneas como mucho (Eric: «demasiado texto»; fuera «el club de longevidad de Turó Park»)
+    respuesta: 'Regálale *sentirse al 100 %*.',
+    entrada: 'Por dentro y por fuera. Con terapias de última generación y dirección médica.',
     boton: 'Elegir una experiencia',
     test: 'Encuentra su regalo en 2 minutos',
     // en el estudio y en los centros el test va primero (María, 30-nov): estos dos son entonces los botones
     botonTest: 'Encuentra su regalo en 2 minutos',
     botonVer: 'Ver las seis experiencias',
     // con canal de partner: se añade debajo del titular. {nombre} = nombre del partner
-    partner: 'Para la comunidad de {nombre}.',
-    // centros: el sorteo, como un detalle debajo de los botones (María, 30-nov). {corto} = nombre corto del centro
-    partnerSorteo: 'Y como regalo de Navidad, entre la comunidad de {corto} sorteamos una experiencia.',
-    partnerSorteoBoton: 'Apúntate'
+    partner: 'Para la comunidad de {nombre}.'
   },
 
   /* ---- la oferta «dos y una de regalo»: la MANDA LA PLATFORM (20-nov-2026) ----
@@ -111,7 +110,7 @@ window.NAVIDAD = {
   QUE_ES: {
     rotulo: 'Qué es REVO',
     titulo: 'REVO es un club de longevidad en Turó Park.',
-    texto: 'Reunimos terapias de última generación que hasta ahora estaban al alcance de muy pocos. Nuestro equipo médico las combina en circuitos, cada uno pensado para un objetivo de bienestar. Lo último en optimización de la salud, *a nivel celular*.'
+    texto: 'Reunimos terapias de última generación que hasta ahora estaban al alcance de muy pocos. Nuestro equipo médico las combina en circuitos, cada uno pensado para un objetivo de bienestar.'
   },
 
   /* ---- las seis experiencias ----
@@ -178,7 +177,7 @@ window.NAVIDAD = {
     // dentro
     cerrar: 'Cerrar', atras: 'Atrás', seguir: 'Continuar',
     // María (30-nov): que se vea al principio o al final qué se regala. Aquí, y en el resultado (`circuito` de REGALO)
-    intro: { foto: 'navidad-calma.webp', ojo: 'Encuentra su regalo', titulo: 'Piensa en esa persona *que lo tiene todo*.', texto: 'Cuatro preguntas sobre quien lo recibe. Al final te decimos qué experiencia le encaja y te enseñamos cómo lo recibe.', regalas: 'Lo que regalas es un circuito de terapias de última generación, pensado para un objetivo de bienestar.', boton: 'Empezar' },
+    intro: { foto: 'navidad-calma.webp', ojo: 'Encuentra su regalo', titulo: 'Piensa en esa persona *que lo tiene todo*.', texto: 'Cuatro preguntas sobre quien lo recibe. Al final te decimos qué experiencia le encaja y te enseñamos cómo lo recibe.', boton: 'Empezar' },
     nombre: {
       ojo: '01 · Quién es', titulo: '¿Cómo se llama?', placeholder: 'Su nombre', ayuda: 'Lo ponemos en su tarjeta. Solo lo ves tú.',
       relacion: 'Y para ti es…',
@@ -209,10 +208,12 @@ window.NAVIDAD = {
       ]
     },
     como: {
+      // Eric (1-dic): nombres con más categoría, y que se vea cómo es cada forma sin estropear la sorpresa del final:
+      // aquí, el sobre cerrado y la invitación sin abrir (`vista`); al final se abren con su nombre.
       ojo: '04 · Cómo se lo das', titulo: '¿Cómo quieres dárselo?',
       opciones: [
-        { t: 'En sus manos', d: 'Una tarjeta física que recoges en el estudio, en Turó Park.', formato: 'impreso' },
-        { t: 'Por mensaje', d: 'Se lo envías por WhatsApp o por correo, el día que elijas.', formato: 'digital' }
+        { t: 'Tarjeta escrita a mano', d: 'En su sobre negro, con su nombre escrito a mano. La recoges en el estudio.', formato: 'impreso', vista: '/assets/navidad-sobre/cerrado-3.webp' },
+        { t: 'Invitación digital', d: 'Una página solo para su regalo, con tu dedicatoria. Se la envías el día que elijas.', formato: 'digital', vista: '/assets/navidad-regalo.webp' }
       ]
     },
     preparando: { titulo: 'Preparando el regalo de *{nombre}*…', sin: 'Preparando su regalo…', lineas: ['Su día a día', 'Lo que le regalarías', 'Cómo se lo das'] },
@@ -224,15 +225,15 @@ window.NAVIDAD = {
       recibeNota: 'Es la página real que le llega, con un ejemplo. La suya llevará su nombre y tu dedicatoria.',
       unRegaloPara: 'Un regalo para',
       sinNombre: 'ti',
-      porQue: 'Por qué a *{nombre}*', porQueSin: 'Por qué le encaja',
+      porQue: 'Por qué a *{nombre}*', porQueSin: 'Por qué le encaja', esaPersona: 'Esa persona',
       // «Carmen va a mil y le cuesta parar. Le regalarías descanso: …»
       frase: '{Nombre} {porque}. Le regalarías {sensacion}: {motivo}',
       fraseSin: 'Esa persona {porque}. Le regalarías {sensacion}: {motivo}',
       sesion: 'Su sesión',
       dedicatoria: 'Tu dedicatoria', dedicatoriaAyuda: 'Te proponemos una. Cámbiala como quieras.',
       boton: 'Regalar a {nombre}', botonSin: 'Regalar {exp}',
-      formatoImpreso: 'Tarjeta física · la recoges en el estudio',
-      formatoDigital: 'Por mensaje · el día que elijas',
+      formatoImpreso: 'Tarjeta escrita a mano',
+      formatoDigital: 'Invitación digital',
       otra: 'Para completar el regalo',
       otraBoton: 'Regalar también {exp}',
       compartir: '¿Lo regaláis entre varios?', compartirBoton: 'Compártelo por WhatsApp',
@@ -245,7 +246,7 @@ window.NAVIDAD = {
   REGALO: {
     glow: {
       sensacion: 'luz',
-      circuito: 'Un circuito de cuatro terapias de última generación, pensado para verse y sentirse mejor, por dentro y por fuera.',
+      circuito: 'Cuatro terapias de última generación, encadenadas para que se vea y se sienta mejor.',
       titular: 'Casi dos horas para cuidarse por dentro y por fuera.',
       motivo: 'Glow encadena cuatro terapias, con luz roja para la piel y un masaje drenante y moldeador.',
       dedicatoria: 'Para que se te vea la luz que tienes.',
@@ -258,7 +259,7 @@ window.NAVIDAD = {
       otra: 'massage_plus' },
     sports: {
       sensacion: 'fuerza',
-      circuito: 'Un circuito de tres terapias de última generación, pensado para rendir y recuperarse mejor.',
+      circuito: 'Tres terapias de última generación, encadenadas para el cuerpo con el que entrena.',
       titular: 'El circuito de quienes entrenan en serio.',
       motivo: 'Sports Performance encadena oxígeno, frío y compresión en una hora y media.',
       dedicatoria: 'Para ti, que entrenas en serio.',
@@ -270,7 +271,7 @@ window.NAVIDAD = {
       otra: 'longevity' },
     sleep_stress: {
       sensacion: 'calma',
-      circuito: 'Un circuito de cuatro terapias de última generación, pensado para el sueño y el estrés.',
+      circuito: 'Cuatro terapias de última generación, encadenadas para bajar revoluciones.',
       titular: 'Una hora para bajar revoluciones.',
       motivo: 'Sleep & Stress es una hora para bajar revoluciones y desconectar, con frío, luz, campos electromagnéticos y sonido.',
       dedicatoria: 'Una hora para ti. Sin teléfono y sin prisa.',
@@ -283,10 +284,10 @@ window.NAVIDAD = {
       otra: 'massage_plus' },
     longevity: {
       sensacion: 'energía',
-      circuito: 'Un circuito de cuatro terapias de última generación, pensado para la longevidad y la energía.',
+      circuito: 'Cuatro terapias de última generación, encadenadas para el cuerpo y la cabeza.',
       titular: 'La más completa, para el cuerpo y la cabeza.',
       motivo: 'Longevity reúne campos electromagnéticos, sonido, oxígeno y luz en casi dos horas.',
-      dedicatoria: 'Para empezar el año en tu mejor versión.',
+      dedicatoria: 'Para empezar el año al 100 %.',
       pasos: [
         ['Campos electromagnéticos', 'Dejan las células más receptivas a los estímulos que vienen después: por eso abren el circuito.'],
         ['Neuroestimulación', 'Sonido binaural y luz, para dejar la cabeza en calma.'],
@@ -296,7 +297,7 @@ window.NAVIDAD = {
       otra: 'cognitiva' },
     cognitiva: {
       sensacion: 'claridad',
-      circuito: 'Un circuito de tres terapias de última generación, pensado para el rendimiento cognitivo.',
+      circuito: 'Tres terapias de última generación, encadenadas para una cabeza clara.',
       titular: 'Oxígeno, luz y sonido, pensados para la cabeza.',
       motivo: 'Performance Cognitiva junta oxígeno, luz y sonido, pensados para la cabeza.',
       dedicatoria: 'Para ti y para esa cabeza que va a mil.',
@@ -308,7 +309,7 @@ window.NAVIDAD = {
       otra: 'sleep_stress' },
     massage_plus: {
       sensacion: 'cuidado',
-      circuito: 'Un masaje a su medida, potenciado con una terapia de última generación.',
+      circuito: 'Su masaje, elevado con una terapia de última generación.',
       titular: 'Una hora y media en la que solo tiene que dejarse cuidar.',
       motivo: 'Massage + es un masaje a su medida, potenciado con una terapia de última generación.',
       dedicatoria: 'Esto es solo para ti. Te lo mereces.',
@@ -329,8 +330,8 @@ window.NAVIDAD = {
     // impresa, el sobre dibujado de navidad-sobre.js; `foto` solo se usa si ese fichero no carga.
     // La foto de la impresa se cambia sustituyendo material-navidad/tarjeta-impresa.webp (vertical 4:5, 1080 × 1350): esa
     // carpeta no se guarda en caché. Desde el 26-nov es la bolsa de regalo de REVO (la de la portada, Eric). Si se cambia, se cambia también su `alt`.
-    digital: { alt: 'La página de su regalo, en el móvil: de parte de quién, la experiencia y su recorrido.', t: 'Digital', d: 'Al pagar tienes su regalo listo, con su nombre y tu dedicatoria. Se lo mandas tú, por WhatsApp o por correo, el día que quieras: esta tarde, en Nochebuena o en Reyes.', boton: 'Ver un ejemplo' },
-    impreso: { t: 'Impreso', d: 'Una tarjeta física que recoges en el estudio, en Turó Park, para dársela en persona.', foto: '/material-navidad/tarjeta-impresa.webp', alt: 'El sobre negro de REVO se abre y sale la tarjeta, con el nombre y la experiencia escritos a mano.', boton: 'Cómo llegar' },
+    digital: { alt: 'La página de su regalo, en el móvil: de parte de quién, la experiencia y su recorrido.', t: 'Invitación digital', d: 'Al pagar tienes su regalo listo, con su nombre y tu dedicatoria. Se lo mandas tú, por WhatsApp o por correo, el día que quieras: esta tarde, en Nochebuena o en Reyes.', boton: 'Ver un ejemplo' },
+    impreso: { t: 'Tarjeta escrita a mano', d: 'En su sobre negro, con su nombre escrito a mano. La recoges en el estudio, en Turó Park, para dársela en persona.', foto: '/material-navidad/tarjeta-impresa.webp', alt: 'El sobre negro de REVO se abre y sale la tarjeta, con el nombre y la experiencia escritos a mano.', boton: 'Cómo llegar' },
     // la página real de la Platform (ejemplo con la experiencia que se elija)
     demo: 'https://www.revostudios.eu/regalo/demo?e='
   },

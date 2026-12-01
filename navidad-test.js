@@ -233,7 +233,9 @@
           var ico = o.formato === 'impreso'
             ? '<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="13" width="36" height="23" rx="3"/><path d="M6 19h36M12 30h10"/></svg>'
             : '<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 37h6"/><path d="M20 18l4 4 7-8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-          return '<button class="nt-c' + (st.como === k ? ' elegida' : '') + '" type="button" data-k="' + k + '" style="--d:' + (k * 80) + 'ms">' + ico +
+          // Eric (1-dic): se ve cómo es cada forma (el sobre cerrado, la invitación sin abrir); al final se abre con su nombre
+          var vista = o.vista ? '<span class="nt-c-vista nt-c-vista--' + esc(o.formato) + '" aria-hidden="true"><img src="' + esc(o.vista) + '" alt="" loading="lazy" decoding="async" /></span>' : ico;
+          return '<button class="nt-c' + (o.vista ? ' nt-c--vista' : '') + (st.como === k ? ' elegida' : '') + '" type="button" data-k="' + k + '" style="--d:' + (k * 80) + 'ms">' + vista +
             '<span class="nt-c-t">' + fmt(o.t) + '</span><span class="nt-c-d">' + fmt(o.d) + '</span></button>';
         }).join('') + '</div></div>';
       escena.querySelectorAll('.nt-c').forEach(function (b) {
@@ -270,7 +272,7 @@
       var n = st.nombre;
       P.evento('eligio_tema', { tema: id, dia: st.dia.join(','), deseo: st.deseo, como: formato, rel: st.rel });
       P.evento('vio_resultado', { exp: id, otra: otraId, test: 1 });
-      var porque = sub(n ? R0.frase : R0.fraseSin, { Nombre: n, porque: porqueDia, sensacion: R.sensacion, motivo: R.motivo });
+      var porque = (n || R0.esaPersona) + ' ' + porqueDia + '.';
       escena.innerHTML = '<div class="nt-p nt-res">' +
         // Lo que recibe DE VERDAD (Eric, 23-nov: «no te inventes la tarjeta»): la página real de la Platform, la de
         // ejemplo de esta experiencia, en un móvil y tocable. Va con el ejemplo de la Platform («Ana»): su nombre y la
@@ -293,23 +295,19 @@
           '<h2 class="nt-t1" tabindex="-1">' + esc(x.nombre) + '</h2>' +
           // qué se regala (María, 30-nov): un circuito de terapias de última generación para un objetivo de bienestar
           (R.circuito ? '<p class="nt-circuito">' + fmt(R.circuito) + '</p>' : '') +
-          '<p class="nt-texto">' + fmt(R.titular) + '</p>' +
           '<p class="nt-meta"><span>' + esc(x.dur) + '</span><span>' + esc(x.precio) + ' €</span><span>' + fmt(formato === 'impreso' ? R0.formatoImpreso : R0.formatoDigital) + '</span></p>' +
           '<h3 class="nt-h">' + (n ? fmt(sub(R0.porQue, { nombre: n })) : fmt(R0.porQueSin)) + '</h3>' +
           '<p class="nt-porque">' + fmt(porque) + '</p>' +
-          '<h3 class="nt-h">' + fmt(R0.sesion) + ' <span>' + esc(x.dur) + '</span></h3>' +
-          '<ol class="nt-sesion">' + R.pasos.map(function (p) { return '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ol>' +
+          '<h3 class="nt-h">' + fmt(R0.sesion) + '</h3>' +
+          '<ol class="nt-sesion nt-sesion--corta">' + R.pasos.map(function (p) { return '<li><b>' + esc(p[0]) + '</b></li>'; }).join('') + '</ol>' +
           '<h3 class="nt-h">' + fmt(R0.dedicatoria) + '</h3>' +
           '<textarea class="nt-ded" rows="2" maxlength="240" aria-label="' + esc(R0.dedicatoria) + '"></textarea>' +
-          '<p class="nt-ayuda">' + fmt(R0.dedicatoriaAyuda) + '</p>' +
           '<div class="nt-otra">' +
-            '<h3 class="nt-h">' + fmt(R0.otra) + '</h3>' +
-            '<div class="nt-otra-fila"><div><p class="nt-otra-n">' + esc(y.nombre) + '</p><p class="nt-ayuda">' + fmt(y.lema) + ' · ' + esc(y.precio) + ' €</p></div></div>' +
-            (window.NAVIDAD_OFERTA ? '<p class="nt-texto nt-oferta">' + fmt(window.NAVIDAD_OFERTA) + '</p>' : '') +
-            '<button class="nt-enlace nt-otra-b" type="button">' + fmt(sub(R0.otraBoton, { exp: y.nombre })) + '</button>' +
+            '<button class="nt-otra-b" type="button"><span>' + fmt(R0.otra) + '</span><b>' + esc(y.nombre) + ' · ' + esc(y.precio) + ' €</b></button>' +
+            (window.NAVIDAD_OFERTA ? '<p class="nt-oferta">' + fmt(window.NAVIDAD_OFERTA) + '</p>' : '') +
           '</div>' +
-          '<div class="nt-compartir"><p class="nt-texto">' + fmt(R0.compartir) + '</p>' +
-            '<a class="nt-enlace" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(sub(R0.compartirTexto, { nombre: n || R0.compartirSin, exp: x.nombre, precio: x.precio, id: id })) + '">' + fmt(R0.compartirBoton) + '</a></div>' +
+          '<div class="nt-compartir">' +
+            '<a class="nt-enlace" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(sub(R0.compartirTexto, { nombre: n || R0.compartirSin, exp: x.nombre, precio: x.precio, id: id })) + '">' + fmt(R0.compartir) + ' ' + fmt(R0.compartirBoton) + '</a></div>' +
           '<div class="nt-fin"><button class="nt-enlace nt-otra-vez" type="button">' + fmt(R0.deNuevo) + '</button>' +
             '<button class="nt-enlace nt-todas" type="button">' + fmt(R0.verTodas) + '</button></div>' +
         '</div>' +
