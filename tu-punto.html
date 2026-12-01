@@ -45,7 +45,7 @@
 <div class="fondo" id="fondo" aria-hidden="true"><video id="video" muted autoplay loop playsinline webkit-playsinline disableremoteplayback preload="metadata" poster="assets/hero-poster-v3.webp"></video></div>
 <main id="app">
   <!-- Primera pantalla en HTML, para que se vea antes de que cargue el JavaScript. tu-punto.js la vuelve a pintar igual:
-       si se cambia el titular o la pregunta en tu-punto-contenido.js, se cambia también aquí. -->
+       si se cambia el titular, la pregunta o las seis opciones en tu-punto-contenido.js, se cambia también aquí. -->
   <section class="escena grano" style="--f:.5">
     <div class="sombra"></div><div class="aurora"></div>
     <header class="cab"><div class="w"><img src="assets/revo-logo-white.webp" alt="REVO Studios" width="2253" height="819"><span class="donde">Clínica de longevidad · Turó Park</span></div></header>
@@ -57,15 +57,16 @@
             <h1 class="t1">En 2 minutos, descubre qué terapias pueden ayudarte a volver a sentirte <em class="n">al 100&nbsp;%</em>.</h1>
             <p class="sub1">Tres respuestas rápidas y te enseñamos cuáles encajan contigo, y por qué.</p>
           </div>
-          <div class="medida sin">
-            <label for="porcentaje">Hoy me siento al…</label>
-            <div class="cifra" aria-hidden="true"><span id="cifra">75</span><small>%</small></div>
-            <div class="regla" id="regla"><span class="hecho"></span><span class="resto"></span><span class="guia" aria-hidden="true"><i></i></span>
-              <input type="range" id="porcentaje" min="50" max="100" step="5" value="75" aria-valuetext="Desliza el círculo hasta cómo te sientes hoy."></div>
-            <div class="escala" aria-hidden="true"><span>50</span><span>100</span></div>
-            <p class="eco" id="eco">Desliza el círculo hasta cómo te sientes hoy.</p>
-          </div>
-          <div class="abajo">
+          <div class="deseos" role="group" aria-labelledby="pide">
+            <p class="pide" id="pide">Para volver a sentirme al 100&nbsp;%, me gustaría…</p>
+            <div class="ops">
+              <button type="button" class="op"><span>Tener más energía en mi día a día</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button type="button" class="op"><span>Dormir mejor y levantarme con la sensación de haber descansado</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button type="button" class="op"><span>Tener la cabeza más clara y más tranquila</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button type="button" class="op"><span>Sentir mi cuerpo fuerte y ágil</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button type="button" class="op"><span>Sentirme mejor con mi aspecto físico</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+              <button type="button" class="op"><span>Seguir como estoy durante muchos años</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
             <noscript><a class="boton boton--luz" href="https://wa.me/34613505881?text=Hola%2C%20quiero%20reservar%20mi%20punto%20de%20partida%20en%20REVO.">Escríbenos por WhatsApp</a></noscript>
           </div>
         </div>

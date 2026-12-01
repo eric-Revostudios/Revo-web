@@ -1,7 +1,7 @@
 /* Lógica de la landing «Tu punto de partida» (/tu-punto). Sin dependencias.
    Versión única del 16-nov-2026: las tres preguntas y la invitación de la primera versión, con el vídeo de fondo,
    el lenguaje y las secciones de la propuesta del equipo (/tu-punto-v2).
-   - Tres preguntas (el porcentaje, lo que ya hace, dónde lo notaría) y una página de resultado: lo que ha
+   - Tres preguntas (desde el 1-dic-2026: lo que le gustaría, el porcentaje, lo que ya hace) y una página de resultado: lo que ha
      contado, su bloque (qué le pasa y qué terapias ayudan), todas las terapias, lo que dicen los miembros,
      quién está detrás, la invitación, el lugar y las dudas. Quien no quiere contestar ve la misma página con
      el bloque del perfil de su anuncio.
@@ -112,7 +112,8 @@
 
   /* ---------- tiempo en cada pantalla y hasta dónde baja (como en /tu-caso) ----------
      Al salir de una pantalla se manda UN evento `tiempo` con los segundos y el % de la página visto.
-     Pantallas: inicio (el porcentaje) · q2 (las otras dos preguntas) · resultado. */
+     Pantallas: inicio (lo que le gustaría) · q2 (el porcentaje) · q3 (lo que ya hace) · resultado.
+     Hasta el 1-dic-2026 eran inicio (el porcentaje) · q2 (las otras dos) · resultado. */
   var pant = null, pantDesde = 0, scrollMax = 0;
   function medirScroll() {
     var alto = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) || 1;
@@ -242,8 +243,39 @@
     });
   }
 
-  /* ---------- 1 · el porcentaje ---------- */
-  /* La barra de la primera pregunta: una línea de un píxel (lo marcado en blanco, el resto apagado). */
+  /* ---------- el orden de las tres preguntas (1-dic-2026) ----------
+     Con los anuncios en marcha (19-nov → 1-dic), de cada 100 visitas 92 se iban en la primera pantalla, que
+     entonces era el porcentaje; quien la pasaba llegaba casi siempre al resultado (19 de 27). Muchas se quedaban
+     15-45 s y no seguían: un número tenue y una línea no parecían algo que contestar, y un número cuesta pensarlo.
+     Ahora la primera es lo que le gustaría (seis frases grandes; tocar una ya avanza, sin «Continuar»), después
+     el porcentaje y al final cómo se cuida. «eligio_tema» se manda al terminar las tres, como antes.
+     Pantallas del evento «tiempo»: inicio (lo que le gustaría) · q2 (el porcentaje) · q3 (cómo se cuida) · resultado. */
+
+  /* ---------- 1 · lo que le gustaría ---------- */
+  function paso1() {
+    abrePantalla('inicio');
+    var botones = C.ORDEN.map(function (id) {
+      return '<button type="button" class="op' + (S.area === id ? ' elegida' : '') + '" data-a="' + id + '"><span>' + C.AREAS[id].boton + '</span>' + I.flecha + '</button>';
+    }).join('');
+    pinta(escena(1,
+      '<div class="arriba">' +
+        '<h1 class="t1" data-titulo>' + (perfil === 'icp5' ? T.titular1icp5 : T.titular1) + '</h1>' +
+        '<p class="sub1">' + T.sub1 + '</p>' +
+      '</div>' +
+      '<div class="deseos" role="group" aria-labelledby="pide"><p class="pide" id="pide">' + (perfil === 'icp5' ? T.pregunta1icp5 : T.pregunta1) + '</p>' +
+        '<div class="ops">' + botones + '</div></div>'));
+    app.querySelectorAll('[data-a]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        app.querySelectorAll('.op.elegida').forEach(function (x) { x.classList.remove('elegida'); });
+        b.classList.add('elegida');
+        S.area = b.getAttribute('data-a'); guarda();
+        setTimeout(function () { ir('paso-2'); }, 180);
+      });
+    });
+  }
+
+  /* ---------- 2 · el porcentaje ---------- */
+  /* La barra: una línea de un píxel (lo marcado en blanco, el resto apagado). */
   var REGLA = '<span class="hecho"></span><span class="resto"></span>';
   /* El círculo mientras nadie ha respondido: el mismo anillo, con un halo que respira. */
   var GUIA = '<span class="guia" aria-hidden="true"><i></i></span>';
@@ -253,25 +285,24 @@
      entre el 65 y el 85, y el número lo sigue en tenue, como una respuesta que aún no es de nadie. No hay botón.
      Al tocar la línea (en cualquier punto), arrastrar el círculo o usar el teclado, el número se enciende, el círculo
      se queda donde lo deja la persona y «Continuar» aparece. Con «reducir movimiento» el círculo espera quieto. */
-  function paso1() {
-    abrePantalla('inicio');
+  function paso2() {
+    if (!C.AREAS[S.area]) { ir(''); return; }
+    abrePantalla('q2');
     var sin = !S.tocado;
-    pinta(escena(1,
-      '<div class="arriba">' +
-        '<h1 class="t1" data-titulo>' + (perfil === 'icp5' ? T.titular1icp5 : T.titular1) + '</h1>' +
-        '<p class="sub1">' + T.sub1 + '</p>' +
-      '</div>' +
+    pinta(escena(2,
       '<div class="medida' + (sin ? ' sin' : '') + '" id="medida">' +
-        '<label for="porcentaje">' + T.pregunta1 + '</label>' +
+        '<h1 class="t3" data-titulo><label for="porcentaje">' + T.pregunta2 + '</label></h1>' +
         '<div class="cifra" aria-hidden="true"><span id="cifra">' + S.p + '</span><small>%</small></div>' +
         '<div class="regla" id="regla">' + REGLA + GUIA +
-          '<input type="range" id="porcentaje" min="50" max="100" step="5" value="' + S.p + '" aria-valuetext="' + (sin ? T.pista1 : S.p + ' por ciento') + '"></div>' +
+          '<input type="range" id="porcentaje" min="50" max="100" step="5" value="' + S.p + '" aria-valuetext="' + (sin ? T.pista2 : S.p + ' por ciento') + '"></div>' +
         '<div class="escala" aria-hidden="true"><span>50</span><span>100</span></div>' +
-        '<p class="eco" id="eco" aria-live="polite">' + (sin ? T.pista1 : porTramo(C.ECO)[1]) + '</p>' +
+        '<p class="eco" id="eco" aria-live="polite">' + (sin ? T.pista2 : porTramo(C.ECO)[1]) + '</p>' +
       '</div>' +
       '<div class="abajo">' +
         '<button type="button" class="boton boton--luz' + (sin ? ' boton--espera' : '') + '" id="seguir"' + (sin ? ' aria-hidden="true" tabindex="-1"' : '') + '><span>' + T.continuar + '</span>' + I.ir + '</button>' +
-      '</div>'));
+      '</div>',
+      atras()));
+    alVolver('');
 
     var input = document.getElementById('porcentaje'), marco = app.querySelector('.escena');
     var medida = document.getElementById('medida'), seguir = document.getElementById('seguir'), cifra = document.getElementById('cifra');
@@ -323,20 +354,22 @@
     ['pointerup', 'pointercancel'].forEach(function (n) { input.addEventListener(n, function () { arrastra = false; }); });
     seguir.addEventListener('click', function () {
       if (!S.tocado) return;
-      guarda(); ir('paso-2');
+      guarda(); ir('paso-3');
     });
   }
 
-  /* ---------- 2 · lo que ya haces ---------- */
-  function paso2() {
-    abrePantalla('q2');
+  /* ---------- 3 · lo que ya haces ---------- */
+  function paso3() {
+    if (!C.AREAS[S.area]) { ir(''); return; }
+    if (!S.tocado) { ir('paso-2'); return; }
+    abrePantalla('q3');
     var marcas = C.HACES.map(function (h) {
       return '<button type="button" class="marca" data-h="' + h[0] + '" aria-pressed="' + (S.haces.indexOf(h[0]) > -1) + '">' + h[1] + '<i>' + I.visto + '</i></button>';
     }).join('') + '<button type="button" class="marca ancha" data-h="menos" aria-pressed="' + (S.haces.indexOf('menos') > -1) + '">' + T.menos + '<i>' + I.visto + '</i></button>';
-    pinta(escena(2,
+    pinta(escena(3,
       '<div class="arriba">' +
-        '<h1 class="t3" data-titulo>' + T.pregunta2 + '</h1>' +
-        '<p class="texto">' + T.pista2 + '</p>' +
+        '<h1 class="t3" data-titulo>' + T.pregunta3 + '</h1>' +
+        '<p class="texto">' + T.pista3 + '</p>' +
         '<div class="marcas">' + marcas + '</div>' +
       '</div>' +
       '<div class="abajo"><button type="button" class="boton boton--luz" id="seguir"><span>' + T.continuar + '</span>' + I.ir + '</button></div>',
@@ -349,34 +382,12 @@
         guarda();
       });
     });
-    alVolver('');
-    document.getElementById('seguir').addEventListener('click', function () { ir('paso-3'); });
-  }
-
-  /* ---------- 3 · dónde lo notarías ---------- */
-  function paso3() {
-    abrePantalla('q2');
-    var r = 100 - S.p;
-    var pregunta = r > 0 ? T.pregunta3.replace('{r}', r) : T.pregunta3cien;
-    var botones = C.ORDEN.map(function (id) {
-      var a = C.AREAS[id];
-      return '<button type="button" class="op" data-a="' + id + '"><span>' + (r === 0 && a.boton100 ? a.boton100 : a.boton) + '</span>' + I.flecha + '</button>';
-    }).join('');
-    pinta(escena(3,
-      '<div class="arriba">' +
-        '<h1 class="t3" data-titulo>' + pregunta + '</h1>' +
-        '<div class="ops">' + botones + '</div>' +
-      '</div><div></div>',
-      atras()));
-    app.querySelectorAll('[data-a]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        b.classList.add('elegida');
-        S.area = b.getAttribute('data-a'); guarda();
-        evento('eligio_tema', { tema: S.area, porcentaje: S.p, haces: S.haces.join(',') });
-        setTimeout(function () { ir('resultado'); }, 180);
-      });
-    });
     alVolver('paso-2');
+    document.getElementById('seguir').addEventListener('click', function () {
+      guarda();
+      evento('eligio_tema', { tema: S.area, porcentaje: S.p, haces: S.haces.join(',') });
+      ir('resultado');
+    });
   }
 
   /* ---------- piezas de la página de resultado ---------- */
@@ -773,7 +784,7 @@
   /* ---------- resultado y camino directo ---------- */
   function resultado() {
     var a = C.AREAS[S.area];
-    if (!a) { ir(''); return; }
+    if (!a || !S.tocado) { ir(''); return; }
     abrePantalla('resultado');
     fondo(false);
     sinContestar = false;

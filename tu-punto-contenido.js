@@ -34,7 +34,9 @@ window.TU_PUNTO = {
     continuar: 'Continuar',
     reservar: 'Elegir día y hora',
 
-    /* 1 · el porcentaje */
+    /* El orden de las tres preguntas (1-dic-2026): 1 · lo que le gustaría · 2 · el porcentaje · 3 · cómo se cuida.
+       Antes el porcentaje iba primero y de cada 100 visitas de los anuncios 92 se iban en esa pantalla. El porqué,
+       en tu-punto.js (encima de paso1). */
     /* El titular es el del documento del equipo (v2). Con «icp5» en el anuncio dice «seguir sintiéndote». */
     /* 18-nov-2026 (la jefa de Eric): arriba hay que decir qué se va a encontrar la persona y cuánto tarda, y que
        se vea en qué paso está. Por eso el titular empieza por «En 2 minutos», la línea de debajo dice que son
@@ -43,17 +45,20 @@ window.TU_PUNTO = {
     titular1: 'En 2 minutos, descubre qué terapias pueden ayudarte a volver a sentirte <em class="n">al 100&nbsp;%</em>.',
     titular1icp5: 'En 2 minutos, descubre qué terapias pueden ayudarte a seguir sintiéndote <em class="n">al 100&nbsp;%</em>.',
     sub1: 'Tres respuestas rápidas y te enseñamos cuáles encajan contigo, y por qué.',
-    pregunta1: 'Hoy me siento al…',
-    pista1: 'Desliza el círculo hasta cómo te sientes hoy.',
 
-    /* 2 · lo que ya haces */
-    pregunta2: 'Así <em>me cuido hoy</em>',
-    pista2: 'Marca todo lo que ya forma parte de tu vida.',
+    /* 1 · lo que le gustaría (las seis frases son el «boton» de cada área, en AREAS). Repite «al 100 %» del
+       titular a propósito: así se entiende que las opciones son lo que le falta para llegar. */
+    pregunta1: 'Para volver a sentirme al 100&nbsp;%, me gustaría…',
+    pregunta1icp5: 'Para seguir sintiéndome al 100&nbsp;%, me gustaría…',
+
+    /* 2 · el porcentaje */
+    pregunta2: 'Hoy <em>me siento al…</em>',
+    pista2: 'Desliza el círculo hasta cómo te sientes hoy.',
+
+    /* 3 · lo que ya haces */
+    pregunta3: 'Así <em>me cuido hoy</em>',
+    pista3: 'Marca todo lo que ya forma parte de tu vida.',
     menos: 'Menos de lo que querría',
-
-    /* 3 · dónde lo notarías */
-    pregunta3: 'Con <em class="n">ese {r}&nbsp;%</em>, me gustaría…',
-    pregunta3cien: 'Dentro de veinte años, <em>me gustaría…</em>',
 
     /* resultado */
     cambiar: 'Cambiar respuestas',
