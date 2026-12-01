@@ -12,7 +12,8 @@
      Tres semanas, en tres peticiones a la vez (cada una tarda ~1 s; una sola de tres semanas, ~10 s).
    - Momence da huecos cada 10 minutos. Para no enseñar 59 botones, de cada media hora se enseña el primer hueco
      libre: así nunca se esconde una franja con sitio.
-   - Al elegir, se abre el enlace de siempre con &date=AAAA-MM-DD&time=<hora exacta de Momence>&staffId=-1.
+   - Al elegir, se abre el enlace de siempre con &date=AAAA-MM-DD&time=<hora exacta de Momence>&staffId=-1, DENTRO de la
+     misma tarjeta (Eric, 1-dic-2026: «que se abra como continuando, lo máximo fluido»), no en otra página.
      Si entretanto alguien ha cogido esa hora, Momence la quita y enseña su calendario (comprobado el 1-dic-2026).
    - Si Momence no contesta o no hay horas, se ofrece el calendario de Momence de siempre: nunca se pierde una reserva.
    - Los servicios y el tablero salen del propio enlace (window.REVO_TU_PUNTO_URL): no hay ids repetidos aquí. */
@@ -107,7 +108,8 @@
     capa.innerHTML =
       '<div class="hora" role="dialog" aria-modal="true" aria-labelledby="hora-t">' +
         '<div class="hora-cab">' +
-          '<div><p class="ojo">' + esc(T.rotulo) + (op.minutos ? ' · ' + op.minutos + ' min' : '') + '</p>' +
+          '<div><button type="button" class="hora-atras" data-atras hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>' + esc(T.cambiar) + '</button>' +
+          '<p class="ojo" data-rotulo>' + esc(T.rotulo) + (op.minutos ? ' · ' + op.minutos + ' min' : '') + '</p>' +
           '<h2 class="hora-t" id="hora-t" tabindex="-1">' + esc(T.titulo) + '</h2></div>' +
           '<button type="button" class="hora-x" data-cerrar aria-label="' + esc(T.cerrar) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '</div>' +
@@ -117,6 +119,8 @@
           '<button type="button" class="boton boton--tinta" data-ir><span>' + esc(T.continuar) + '</span><svg class="ir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
           '<p class="hora-despues">' + esc(T.despues) + '</p>' +
         '</div>' +
+        // Paso 2: Momence, dentro de la misma tarjeta (con la hora ya puesta: solo pide los datos).
+        '<div class="hora-marco" hidden><p class="hora-aviso hora-cargando"><span class="hora-gira" aria-hidden="true"></span>' + esc(T.preparando) + '</p></div>' +
       '</div>';
     document.body.appendChild(capa);
     document.documentElement.classList.add('hora-abierta');
@@ -125,7 +129,9 @@
     var titulo = capa.querySelector('#hora-t');
     try { titulo.focus({ preventScroll: true }); } catch (e) {}
 
-    var cuerpo = capa.querySelector('.hora-cuerpo'), pie = capa.querySelector('.hora-pie');
+    var cuerpo = capa.querySelector('.hora-cuerpo'), pie = capa.querySelector('.hora-pie'), marco = capa.querySelector('.hora-marco');
+    var tarjeta = capa.querySelector('.hora'), atras = capa.querySelector('[data-atras]'), rotulo = capa.querySelector('[data-rotulo]');
+    var rotuloHora = rotulo.textContent;
     var dias = [], diaSel = 0, elegido = null, eligioDia = false;
 
     function cerrar() {
@@ -186,7 +192,40 @@
       u.searchParams.set('time', elegido.valor);
       var final = u.toString();
       op.alIr(final, elegido);
-      location.href = final;
+      momence(final);
+    });
+
+    /* Paso 2: Momence dentro de la tarjeta. Es su misma página, en un marco (Momence la prepara para eso: sin su
+       cabecera). Al reservar, Momence carga /reserva-hecha DENTRO del marco y esa página salta sola a la pantalla
+       entera (ver su cabecera). «Cambiar hora» vuelve al paso 1 con todo como estaba. */
+    function momence(url) {
+      var f = fSemanaLarga.format(elegido.fecha);
+      rotulo.textContent = f.charAt(0).toUpperCase() + f.slice(1) + ' · ' + elegido.hora;
+      titulo.textContent = T.titulo2;
+      atras.hidden = false;
+      marco.innerHTML = '<p class="hora-aviso hora-cargando"><span class="hora-gira" aria-hidden="true"></span>' + esc(T.preparando) + '</p>' +
+        '<p class="hora-fuera">' + esc(T.noCarga) + ' <a href="' + esc(url) + '" target="_top">' + esc(T.abrirFuera) + '</a></p>';
+      var fr = document.createElement('iframe');
+      fr.title = T.titulo2;
+      fr.src = url;
+      fr.setAttribute('allow', 'payment');
+      var listo = function () { marco.classList.add('listo'); };
+      fr.addEventListener('load', listo);
+      setTimeout(listo, 7000);
+      marco.appendChild(fr);
+      marco.hidden = false;
+      tarjeta.classList.add('en-momence');
+      try { titulo.focus({ preventScroll: true }); } catch (e) {}
+    }
+    atras.addEventListener('click', function () {
+      tarjeta.classList.remove('en-momence');
+      marco.hidden = true;
+      marco.classList.remove('listo');
+      marco.innerHTML = '';
+      atras.hidden = true;
+      rotulo.textContent = rotuloHora;
+      titulo.textContent = T.titulo;
+      try { titulo.focus({ preventScroll: true }); } catch (e) {}
     });
 
     // Cada semana se pinta en cuanto llega, sin perder el día ni la hora que ya estén elegidos.

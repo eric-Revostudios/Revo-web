@@ -2,6 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<script>
+/* Reserva hecha DENTRO de la tarjeta de /tu-punto o /punto-de-partida (1-dic-2026): Momence va en un marco de la
+   landing y, al terminar, carga esta página dentro de ese marco. Se pasa a la pantalla entera para que la persona
+   vea su confirmación como siempre, y todo lo de abajo (el aviso a la Platform, Meta) corre una sola vez, ahí. */
+(function () {
+  try {
+    if (window.top !== window.self && /^\/(tu-punto|punto-de-partida)(\.html)?$/.test(window.top.location.pathname)) {
+      window.REVO_SALTA = true;
+      window.top.location.replace(location.href);
+    }
+  } catch (e) {}
+})();
+</script>
 <script src="revo-pixel.js" defer></script>
 <script src="revo-cookies.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -76,6 +89,7 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
 <footer><div class="w">REVO Studios · Turó Park, Barcelona</div></footer>
 <script>
 (function () {
+  if (window.REVO_SALTA) return;   // se está pasando a la pantalla entera: lo de abajo corre allí
   var tipo = '';
   try { tipo = (new URLSearchParams(location.search).get('type') || '').slice(0, 30); } catch (e) {}
   // Quien acaba de rellenar el formulario de un regalo y vuelve de pagar: a SU página, donde lo recoge y lo
@@ -111,6 +125,9 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
   var sesion = null, avisado = null;
   try { sesion = sessionStorage.getItem('tp_sesion'); avisado = sessionStorage.getItem('tp_vuelta'); } catch (e) {}
   var deLanding = !!sesion && /^[a-z0-9]{8,64}$/.test(sesion);
+  // Prueba del equipo (?hora=1 en la landing, 1-dic-2026): se ve la página, pero no se avisa a la Platform.
+  var prueba = false;
+  try { prueba = sessionStorage.getItem('tp_hora') === '1'; } catch (e) {}
 
   // El texto de «Tu punto de partida» solo si es una cita Y la persona venía de la landing en esta pestaña:
   // Momence no dice qué cita es, y a quien reservó un masaje no se le habla de una valoración.
@@ -120,7 +137,7 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
   }
 
   // Aviso a la Platform, una vez por pestaña. No es una conversión: solo dice «esta visita volvió de Momence».
-  if (!deLanding || !tipo || avisado) return;
+  if (!deLanding || !tipo || avisado || prueba) return;
   var ads = {};
   try { ads = JSON.parse(sessionStorage.getItem('tp_ads') || '{}') || {}; } catch (e) {}
   var mk = false;

@@ -40,7 +40,13 @@ window.TU_PUNTO = {
     cerrar: 'Cerrar',
     sinHoras: 'Ahora mismo no encontramos horas libres en las próximas semanas.',
     error: 'No hemos podido cargar las horas libres.',
-    calendario: 'Ver el calendario completo'
+    calendario: 'Ver el calendario completo',
+    /* paso 2: Momence dentro de la tarjeta */
+    titulo2: 'Tus datos',
+    cambiar: 'Cambiar hora',
+    preparando: 'Preparando tu reserva…',
+    noCarga: '¿No se carga?',
+    abrirFuera: 'Ábrelo en una página aparte'
   },
 
   TEXTOS: {
