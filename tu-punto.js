@@ -738,9 +738,12 @@
           evento('pulso_reservar', datosAnuncio({ tema: tema, desde: desde }));
         }
         if (HORA && window.TuPuntoHora) {
-          // En prueba: primero el día y la hora aquí; el «pulso_reservar» sale al ir a Momence, no al abrir el selector.
+          // En prueba: primero el día y la hora aquí. El «pulso_reservar» sale al pulsar el botón, COMO HASTA AHORA
+          // (no al elegir la hora): así «cuántos pulsan reservar» se sigue pudiendo comparar con lo de antes, y la
+          // Platform sigue uniendo la reserva a la visita por «la cita se creó entre el pulso y la vuelta».
           e.preventDefault();
-          window.TuPuntoHora.abrir({ enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS, alIr: sale });
+          sale();
+          window.TuPuntoHora.abrir({ enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS, alIr: function () {} });
           return;
         }
         b.setAttribute('href', enlaceReserva());
