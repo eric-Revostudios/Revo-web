@@ -102,8 +102,8 @@ window.NAVIDAD = {
     test: 'Y si regalas dos, hay una para ti, de nuestra parte: nuestra forma de darte las gracias por regalar salud.',
     // MIEMBROS (Eric, 1-dic-2026): ellos ya tienen acceso a todo, así que la de más es «para ti o para quien quieras».
     // Cuenta como miembro quien tiene una membresía en vigor. Lo de cada canal pisa lo de arriba (navidad.js,
-    // ofertaTextos): `socios` (newsletters de miembros) dice solo la versión de miembros; `studio` (el material del
-    // estudio, que leen miembros y no miembros) dice las dos. El resto, solo para quien compra.
+    // ofertaTextos): `socios` (newsletters de miembros) dice la versión de miembros, y `studio` también
+    // (enseña la página de miembros: Eric, 1-dic, tarde). El resto, solo para quien compra.
     porCanal: {
       socios: {
         duda: '¿Cómo funciona la experiencia de más?',
@@ -132,32 +132,6 @@ window.NAVIDAD = {
           ]
         },
         test: 'Y si regalas dos, hay una más de nuestra parte, para ti o para quien quieras.'
-      },
-      studio: {
-        dudaElegir: [
-          'Si regalas dos experiencias hasta el {hasta}, hay una para ti, de nuestra parte. Usa el mismo email en las dos: así sabemos que son tuyas.',
-          'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo: ahí está la tuya. Eliges cuál, de un valor igual o menor que la más económica de las dos.',
-          'Es para ti. Si eres miembro de REVO, también puedes regalarla a quien quieras. Si en una compra pusiste otro email, escríbenos y lo resolvemos.'
-        ],
-        dudaLista: [
-          'Si regalas dos experiencias hasta el {hasta}, hay una para ti, de nuestra parte. Usa el mismo email en las dos: así sabemos que son tuyas.',
-          'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo: ahí está la tuya. Es {exp} o, si cuesta más que la más económica de las dos, otra de un valor igual o menor.',
-          'Es para ti. Si eres miembro de REVO, también puedes regalarla a quien quieras. Si en una compra pusiste otro email, escríbenos y lo resolvemos.'
-        ],
-        bloque: {
-          entrada: 'Por cada dos experiencias que regales, hay una para ti, de nuestra parte. Y si eres miembro de REVO, también puedes regalarla a quien quieras.',
-          pasosElegir: [
-            ['Regala dos experiencias', 'El mismo día o en días distintos, hasta el {hasta}. Usa el mismo email en las dos.'],
-            ['La tuya te espera', 'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo. Ahí está.'],
-            ['Elige la tuya', 'De un valor igual o menor que la más económica de las dos. Es para ti; si eres miembro, también para quien quieras.']
-          ],
-          pasosLista: [
-            ['Regala dos experiencias', 'El mismo día o en días distintos, hasta el {hasta}. Usa el mismo email en las dos.'],
-            ['La tuya te espera', 'Al pagar la segunda, pulsa «Recogerlo» y entra en la página de tu regalo. Ahí está.'],
-            ['Es para ti', 'Es {exp} o, si cuesta más que la más económica de las dos, otra de un valor igual o menor. Si eres miembro, también para quien quieras.']
-          ]
-        },
-        test: 'Y si regalas dos, hay una para ti, de nuestra parte. Si eres miembro de REVO, también puedes regalarla.'
       }
     }
   },

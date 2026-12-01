@@ -629,3 +629,10 @@ html.nt-abierto, html.nt-abierto body{ overflow:hidden; }
 .nt-c--vista:hover .nt-c-vista img{ transform:scale(1.04); }
 @media (min-width:700px){ .nt-c-vista{ height:170px; } }
 @media (prefers-reduced-motion: reduce){ .nt-c-vista img{ transition:none; } }
+
+/* ---------- Eric (1-dic-2026, tarde) ---------- */
+/* el botón del test en la portada, del azul de «sentirse al 100 %» */
+.boton--azul{ background:var(--azul-claro); color:var(--noche); box-shadow:0 0 0 1px rgba(255,255,255,.35) inset, 0 22px 46px -20px rgba(104,129,252,.85); }
+.boton--azul:hover{ background:#d0d6ff; }
+/* el test, encima de las seis tarjetas */
+#experiencias .encuentra{ margin:28px 0 26px; }

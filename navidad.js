@@ -86,43 +86,37 @@
     a.hidden = false;
   })();
 
-  /* ---------- cómo se ordena la página según el canal (María, cofundadora, 30-nov-2026) ----------
-     · Estudio (`studio`): sin «Qué es REVO» (quien está en el estudio ya lo sabe) y el test va primero.
-     · Centros (partners) y vecinos: el sorteo es el gancho, arriba (sus dos tarjetas y el formulario justo después de
-       la portada). Eric, 1-dic: «volver al proceso de antes»; el 30-nov estuvo abajo, como un detalle.
+  /* ---------- cómo se ordena la página según el canal (Eric, 1-dic-2026, tarde) ----------
+     · En todas, el test va encima de las seis tarjetas, justo después de su título.
+     · Estudio (`studio`): enseña EXACTAMENTE la de miembros (`socios`), porque el QR del estudio lo escanean miembros
+       («bórrala, no tiene sentido»). Para los textos se usa `canalTexto`; el canal que se guarda y viaja con la compra
+       sigue siendo `studio`, para contar sus ventas aparte.
+     · Centros y vecinos: el formulario del sorteo justo después de la portada, sin las dos tarjetas de la cabecera.
      · `leads`: sin la experiencia para quien regala. */
-  var testPrimero = canal === 'studio';
-  var sinQueEs = canal === 'studio';
+  var canalTexto = canal === 'studio' ? 'socios' : canal;
   var sinOferta = canal === 'leads';
   var T = N.TEST;
   var bloqueTest = '<div class="encuentra-txt"><p class="ojo">' + fmt(T.rotulo) + '</p><h3 class="t3">' + fmt(T.titulo) + '</h3>' +
     '<p class="texto">' + fmt(T.entrada) + '</p></div>' +
     '<div class="encuentra-cta"><button class="boton boton--luz" type="button" data-abrir-test>' + fmt(T.empezar) + '</button><p class="mini">' + fmt(T.duracion) + '</p></div>';
-  if (testPrimero) {
-    // en la portada, el test es el botón principal
-    var pb = document.querySelector('.portada-botones');
-    if (pb) pb.innerHTML = '<a class="boton boton--luz" href="#test" data-ev="test" data-abrir-test>' + fmt(N.CABECERA.botonTest) + '</a>' +
-      '<a class="boton boton--vidrio" href="#experiencias" data-ev="cabecera">' + fmt(N.CABECERA.botonVer) + '</a>';
-  }
 
   /* ---------- secciones ---------- */
   var h = '';
-
-  // el test, en grande y justo después de la portada (estudio y centros)
-  if (testPrimero) h += '<section class="noche test-arriba"><div class="w"><div class="encuentra encuentra--grande">' + bloqueTest + '</div></div></section>';
 
   // la oferta: hueco vacío; solo se rellena si la Platform dice que está activa (ver «la Platform» más abajo)
   h += '<div id="ofertaSitio"></div>';
 
   // qué es REVO
   var Q = N.QUE_ES;
-  if (Q && !sinQueEs) h += '<section class="quees"><picture class="quees-foto" aria-hidden="true"><source media="(min-width:700px)" srcset="/assets/nv-fachada.webp" /><img loading="lazy" decoding="async" src="/assets/nv-fachada-v.webp" alt="" /></picture>' +
+  if (Q) h += '<section class="quees"><picture class="quees-foto" aria-hidden="true"><source media="(min-width:700px)" srcset="/assets/nv-fachada.webp" /><img loading="lazy" decoding="async" src="/assets/nv-fachada-v.webp" alt="" /></picture>' +
     '<div class="w quees-in"><p class="ojo">' + fmt(Q.rotulo) + '</p><h2 class="quees-titulo">' + fmt(Q.titulo) + '</h2><p class="quees-texto">' + fmt(Q.texto) + '</p></div></section>';
 
   // las seis experiencias
   h += '<section class="papel" id="experiencias"><div class="w">' +
     '<h2 class="t2">' + fmt(N.EXPERIENCIAS_TITULO) + '</h2>' +
-    '<p class="texto cabeza-texto">' + fmt(N.EXPERIENCIAS_ENTRADA) + '</p><div class="rejilla">';
+    '<p class="texto cabeza-texto">' + fmt(N.EXPERIENCIAS_ENTRADA) + '</p>' +
+    // «¿No sabes cuál?»: encima de las seis tarjetas (Eric, 1-dic: «encima de las 6 experiencias»)
+    '<div class="encuentra" id="encuentra">' + bloqueTest + '</div><div class="rejilla">';
   N.EXPERIENCIAS.forEach(function (x, k) {
     h += '<article class="exp aparece" id="exp-' + esc(x.id) + '">' +
       '<div class="exp-cuerpo"><h3 class="exp-nombre">' + esc(x.nombre) + '</h3>' + (x.corto ? '<p class="exp-corto">' + fmt(x.corto) + '</p>' : '') + '<p class="exp-lema">' + fmt(x.lema) + '</p>' +
@@ -132,11 +126,7 @@
       '<a class="enlace-tinta" href="' + esc(N.RECIBE.demo + x.id) + '" target="_blank" rel="noopener">' + fmt(N.VER_REGALO) + '</a>' +
       '</div></article>';
   });
-  h += '</div>';
-  // «¿No sabes cuál?»: una tarjeta dentro de las experiencias que abre el test (Eric, 26-nov). Donde el test ya va
-  // arriba (estudio y centros), no se repite.
-  if (!testPrimero) h += '<div class="encuentra" id="encuentra">' + bloqueTest + '</div>';
-  h += '</div></section>';
+  h += '</div></div></section>';
 
   // la experiencia de más, en grande: hueco vacío, se rellena con la franja
   h += '<div id="masSitio"></div>';
@@ -199,7 +189,7 @@
   var S = N.SORTEO, secS = document.getElementById('sorteo');
   function pintaSorteo(nombre, plazo) {
     var cab = '<div class="w estrecho"><p class="ojo">' + fmt(S.rotulo) + '</p>' +
-      '<h2 class="t2">' + fmt(sub((S.titulo_canal && S.titulo_canal[canal]) || S.titulo, { nombre: nombre })) + '</h2>';
+      '<h2 class="t2">' + fmt(sub((S.titulo_canal && S.titulo_canal[canalTexto]) || S.titulo, { nombre: nombre })) + '</h2>';
     var ahora = Date.now(), forzar = qs.get('sorteo') === '1';
     var abierto = plazo.abierto !== null ? plazo.abierto : (ahora >= plazo.desde && ahora < plazo.hasta);
     if (!forzar && !abierto && ahora >= plazo.desde) return;   // cerrado: no se enseña nada
@@ -262,8 +252,11 @@
       (canal === 'vecinos' ? '<p class="mini apuntado-mano">' + fmt(S.enMano) + '</p>' : '') + '</div>';
     secS.scrollIntoView({ block: 'start' });
   }
-  // las tarjetas de la portada: el sorteo y, si está activa, la experiencia de más (solo en canales con sorteo)
+  // las tarjetas de la portada: el sorteo y, si está activa, la experiencia de más (solo en canales con sorteo).
+  // APAGADAS desde el 1-dic (Eric: «quita las dos cajitas promocionales, no hace falta»); el formulario sigue arriba.
+  var TARJETAS_PORTADA = false;
   function tarjetaPortada(cual, html) {
+    if (!TARJETAS_PORTADA) return;
     var p = document.getElementById('portada'); if (!p) return;
     var caja = document.getElementById('ptarjetas');
     if (!caja) { caja = document.createElement('div'); caja.id = 'ptarjetas'; caja.className = 'ptarjetas'; p.querySelector('.portada-in').appendChild(caja); }
@@ -299,7 +292,7 @@
   /* ---------- la oferta (solo si la Platform la tiene activa) ---------- */
   // Los textos de la experiencia de más según el canal (miembros, Eric 1-dic): OFERTA.porCanal[canal] pisa lo general
   function ofertaTextos() {
-    var O = N.OFERTA, c = (O.porCanal || {})[canal];
+    var O = N.OFERTA, c = (O.porCanal || {})[canalTexto];
     if (!c) return O;
     var r = {}, k;
     for (k in O) r[k] = O[k];

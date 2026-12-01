@@ -95,32 +95,6 @@ window.NAVIDAD = {
           ]
         },
         test: 'And if you give two, there is one more from us, for you or for whoever you like.'
-      },
-      studio: {
-        dudaElegir: [
-          'If you give two experiences by {hasta}, there is one for you, from us. Use the same email for both: that way we know they are yours.',
-          'After paying for the second, tap «Get it» to open your gift page: yours is there. You choose which, of equal or lower value than the less expensive of the two.',
-          'It is for you. If you are a REVO member, you can also give it to whoever you like. If you used a different email for one of them, write to us and we will sort it out.'
-        ],
-        dudaLista: [
-          'If you give two experiences by {hasta}, there is one for you, from us. Use the same email for both: that way we know they are yours.',
-          'After paying for the second, tap «Get it» to open your gift page: yours is there. It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value.',
-          'It is for you. If you are a REVO member, you can also give it to whoever you like. If you used a different email for one of them, write to us and we will sort it out.'
-        ],
-        bloque: {
-          entrada: 'For every two experiences you give, there is one for you, from us. And if you are a REVO member, you can also give it to whoever you like.',
-          pasosElegir: [
-            ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
-            ['Yours is waiting', 'After paying for the second, tap «Get it» to open your gift page. It is there.'],
-            ['Choose yours', 'Of equal or lower value than the less expensive of the two. It is for you; if you are a member, also for whoever you like.']
-          ],
-          pasosLista: [
-            ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
-            ['Yours is waiting', 'After paying for the second, tap «Get it» to open your gift page. It is there.'],
-            ['It is for you', 'It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value. If you are a member, also for whoever you like.']
-          ]
-        },
-        test: 'And if you give two, there is one for you, from us. If you are a REVO member, you can also give it.'
       }
     }
   },
