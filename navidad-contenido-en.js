@@ -65,7 +65,64 @@ window.NAVIDAD = {
       condiciones: 'Conditions (in Spanish)',
       boton: 'Choose the experiences'
     },
-    test: 'And if you give two, there is one for you, from us: our way of thanking you for giving health.'
+    test: 'And if you give two, there is one for you, from us: our way of thanking you for giving health.',
+    // MEMBERS (Eric, 1-dic-2026): «for you or for whoever you like». See the Spanish file.
+    porCanal: {
+      socios: {
+        duda: 'How does the extra experience work?',
+        dudaElegir: [
+          'If you give two experiences by {hasta}, there is one more from us. Use the same email for both: that way we know they are yours.',
+          'After paying for the second, tap «Get it» to open your gift page: the extra one appears there. You choose which, of equal or lower value than the less expensive of the two.',
+          'As a member, it is for you or for whoever you like. If you used a different email for one of them, write to us and we will sort it out.'
+        ],
+        dudaLista: [
+          'If you give two experiences by {hasta}, there is one more from us. Use the same email for both: that way we know they are yours.',
+          'After paying for the second, tap «Get it» to open your gift page: the extra one appears there. It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value.',
+          'As a member, it is for you or for whoever you like. If you used a different email for one of them, write to us and we will sort it out.'
+        ],
+        bloque: {
+          titulo: 'If you give two, there is one more *from us*.',
+          entrada: 'For every two experiences you give, there is one more from us, for you or for whoever you like. It is our way of thanking you for giving health.',
+          pasosElegir: [
+            ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
+            ['You will see one more', 'After paying for the second, tap «Get it» to open your gift page. It appears there.'],
+            ['Choose which one and who for', 'Of equal or lower value than the less expensive of the two. For you or for whoever you like.']
+          ],
+          pasosLista: [
+            ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
+            ['You will see one more', 'After paying for the second, tap «Get it» to open your gift page. It appears there.'],
+            ['Choose who for', 'It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value. For you or for whoever you like.']
+          ]
+        },
+        test: 'And if you give two, there is one more from us, for you or for whoever you like.'
+      },
+      studio: {
+        dudaElegir: [
+          'If you give two experiences by {hasta}, there is one for you, from us. Use the same email for both: that way we know they are yours.',
+          'After paying for the second, tap «Get it» to open your gift page: yours is there. You choose which, of equal or lower value than the less expensive of the two.',
+          'It is for you. If you are a REVO member, you can also give it to whoever you like. If you used a different email for one of them, write to us and we will sort it out.'
+        ],
+        dudaLista: [
+          'If you give two experiences by {hasta}, there is one for you, from us. Use the same email for both: that way we know they are yours.',
+          'After paying for the second, tap «Get it» to open your gift page: yours is there. It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value.',
+          'It is for you. If you are a REVO member, you can also give it to whoever you like. If you used a different email for one of them, write to us and we will sort it out.'
+        ],
+        bloque: {
+          entrada: 'For every two experiences you give, there is one for you, from us. And if you are a REVO member, you can also give it to whoever you like.',
+          pasosElegir: [
+            ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
+            ['Yours is waiting', 'After paying for the second, tap «Get it» to open your gift page. It is there.'],
+            ['Choose yours', 'Of equal or lower value than the less expensive of the two. It is for you; if you are a member, also for whoever you like.']
+          ],
+          pasosLista: [
+            ['Give two experiences', 'On the same day or on different days, by {hasta}. Use the same email for both.'],
+            ['Yours is waiting', 'After paying for the second, tap «Get it» to open your gift page. It is there.'],
+            ['It is for you', 'It is {exp} or, if that costs more than the less expensive of the two, another of equal or lower value. If you are a member, also for whoever you like.']
+          ]
+        },
+        test: 'And if you give two, there is one for you, from us. If you are a REVO member, you can also give it.'
+      }
+    }
   },
   MESES: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   FECHA: '{dia} {mes}',

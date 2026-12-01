@@ -297,8 +297,20 @@
   function primero(lista) { for (var i = 0; i < lista.length; i++) if (lista[i] != null && lista[i] !== '') return lista[i]; return null; }
 
   /* ---------- la oferta (solo si la Platform la tiene activa) ---------- */
+  // Los textos de la experiencia de más según el canal (miembros, Eric 1-dic): OFERTA.porCanal[canal] pisa lo general
+  function ofertaTextos() {
+    var O = N.OFERTA, c = (O.porCanal || {})[canal];
+    if (!c) return O;
+    var r = {}, k;
+    for (k in O) r[k] = O[k];
+    for (k in c) r[k] = c[k];
+    r.bloque = {};
+    for (k in O.bloque) r.bloque[k] = O.bloque[k];
+    for (k in (c.bloque || {})) r.bloque[k] = c.bloque[k];
+    return r;
+  }
   function textoOferta(of, camp) {
-    var O = N.OFERTA, cuando = O.cuandoDefecto;
+    var O = ofertaTextos(), cuando = O.cuandoDefecto;
     var d = fecha(of.valido_desde), hh = fecha(of.valido_hasta);
     if (!isNaN(d) && !isNaN(hh)) {
       var pd = partes(d), ph = partes(hh);
@@ -318,7 +330,7 @@
   function pintaOferta(of, camp) {
     if (sinOferta) return;   // `leads`: no se les enseña (María, cofundadora, 30-nov)
     var t = textoOferta(of, camp); if (!t) return;
-    var O = N.OFERTA;
+    var O = ofertaTextos();
     // (la franja de arriba se quitó el 26-nov: Eric, «esto sobra»; queda el bloque)
     document.getElementById('masSitio').innerHTML = '<section class="noche mas" id="una-mas"><div class="w"><h2 class="mas-titulo">' + fmt(O.bloque.titulo) + '</h2>' +
       (O.bloque.entrada ? '<p class="texto mas-entrada">' + fmt(sub(O.bloque.entrada, t)) + '</p>' : '') + '<ol class="mas-pasos">' +
