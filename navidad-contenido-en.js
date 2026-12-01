@@ -105,7 +105,7 @@ window.NAVIDAD = {
       pasos: ['Hyperbaric chamber', 'Red light bed', 'Neurostimulation'],
       url: 'https://momence.com/REVO-Studios/product/Performance-Cognitiva-Experience/498616' },
     { id: 'massage_plus', nombre: 'Massage +', precio: 110, dur: '1 h 30 min', foto: 'nv-massage.webp', pos: '50% 50%',
-      corto: 'For someone who keeps putting off their massage.',
+      corto: 'For someone who looks after everyone but themselves.',
       lema: 'Their massage, boosted with a next-generation therapy.',
       pasos: ['Massage of their choice', 'Next-generation therapy of their choice'],
       url: 'https://momence.com/REVO-Studios/product/Massage-Experience/498613' }

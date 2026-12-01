@@ -148,7 +148,7 @@ window.NAVIDAD = {
       pasos: ['Cámara hiperbárica', 'Cama de luz roja', 'Neuroestimulación'],
       url: 'https://momence.com/REVO-Studios/product/Performance-Cognitiva-Experience/498616' },
     { id: 'massage_plus', nombre: 'Massage +', precio: 110, dur: '1 h 30 min', foto: 'nv-massage.webp', pos: '50% 50%',
-      corto: 'Para quien siempre aplaza su masaje.',
+      corto: 'Para quien cuida de todos, menos de sí.',
       lema: 'Su masaje, potenciado con una terapia de última generación.',
       pasos: ['Masaje a elegir', 'Terapia de última generación, a elegir'],
       url: 'https://momence.com/REVO-Studios/product/Massage-Experience/498613' }
