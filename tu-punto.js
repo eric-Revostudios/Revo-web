@@ -23,6 +23,14 @@
   // con window.TU_PUNTO_MODO = 'oferta'). Cada una manda sus eventos con su nombre de página.
   var MODO = window.TU_PUNTO_MODO || '';
   var PAGINA = MODO === 'oferta' ? 'punto-de-partida' : 'tu-punto';
+  // EN PRUEBA (1-dic-2026): con «?hora=1» el día y la hora se eligen aquí (tu-punto-hora.js) y Momence se abre con todo
+  // puesto. Se recuerda en la pestaña para que sobreviva a la navegación. Mientras está en prueba, esa visita NO manda
+  // eventos a la Platform: son pruebas del equipo y no deben contar como visitas de los anuncios.
+  var HORA = false;
+  try {
+    if (/^(1|si)$/.test(new URLSearchParams(location.search).get('hora') || '')) sessionStorage.setItem('tp_hora', '1');
+    HORA = sessionStorage.getItem('tp_hora') === '1';
+  } catch (e) { HORA = false; }
 
   /* ---------- parámetros del enlace ---------- */
   var params = new URLSearchParams(location.search);
@@ -92,6 +100,7 @@
 
   /* ---------- eventos ---------- */
   function evento(nombre, datos) {
+    if (HORA) return;   // visita de prueba (?hora=1): no cuenta
     var cuerpo = JSON.stringify({
       sesion: sesion,
       evento: nombre,
@@ -716,14 +725,26 @@
       evento('cambio_tema', { desde: tema });
       if (navegado && history.length > 1) history.back(); else ir('paso-3');
     });
+    // En prueba (?hora=1): las horas libres se piden ya, para que al pulsar salgan al momento.
+    if (HORA && window.TuPuntoHora) window.TuPuntoHora.precarga(enlaceReserva());
     app.querySelectorAll('[data-reservar]').forEach(function (b) {
       // El evento sale por sendBeacon antes de saltar; Momence se abre en la misma pestaña.
       // Pulsar no es reservar: aquí solo se apunta la intención (y no se manda «Lead» a Meta: data-sin-lead).
-      b.addEventListener('click', function () {
+      b.addEventListener('click', function (e) {
+        var desde = b.getAttribute('data-reservar');
+        function sale() {
+          // La landing de ESTE intento, para que /reserva-hecha diga de cuál vuelve (A o B; antes siempre 'tu-punto').
+          guardar('tp_pagina', PAGINA);
+          evento('pulso_reservar', datosAnuncio({ tema: tema, desde: desde }));
+        }
+        if (HORA && window.TuPuntoHora) {
+          // En prueba: primero el día y la hora aquí; el «pulso_reservar» sale al ir a Momence, no al abrir el selector.
+          e.preventDefault();
+          window.TuPuntoHora.abrir({ enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS, alIr: sale });
+          return;
+        }
         b.setAttribute('href', enlaceReserva());
-        // La landing de ESTE intento, para que /reserva-hecha diga de cuál vuelve (A o B; antes siempre 'tu-punto').
-        guardar('tp_pagina', PAGINA);
-        evento('pulso_reservar', datosAnuncio({ tema: tema, desde: b.getAttribute('data-reservar') }));
+        sale();
       });
     });
     app.querySelectorAll('[data-wa]').forEach(function (a) {

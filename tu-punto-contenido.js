@@ -27,6 +27,22 @@ window.TU_PUNTO = {
   /* WhatsApp del equipo, con el mensaje ya escrito. */
   WHATSAPP: 'https://wa.me/34613505881?text=' + encodeURIComponent('Hola, quiero reservar mi punto de partida en REVO.'),
 
+  /* El día y la hora se eligen en la página (EN PRUEBA desde el 1-dic-2026: solo con «?hora=1» en el enlace; la lógica
+     en tu-punto-hora.js). Momence se abre después con las dos citas y la hora ya puestas, y solo pide los datos. */
+  HORA: {
+    rotulo: 'Tu punto de partida',
+    titulo: 'Elige día y hora',
+    cargando: 'Buscando horas libres…',
+    manana: 'Mañana',
+    tarde: 'Tarde',
+    continuar: 'Continuar',
+    despues: 'Después solo te pedimos tus datos para confirmarla.',
+    cerrar: 'Cerrar',
+    sinHoras: 'Ahora mismo no encontramos horas libres en las próximas semanas.',
+    error: 'No hemos podido cargar las horas libres.',
+    calendario: 'Ver el calendario completo'
+  },
+
   TEXTOS: {
     logoAlt: 'REVO Studios',
     donde: 'Clínica de longevidad · Turó Park',

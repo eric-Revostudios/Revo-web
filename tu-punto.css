@@ -748,3 +748,72 @@ main{ position:relative; z-index:1; }
   body .rc-banner .rc-mini{ grid-column:2; grid-row:3; margin-top:0; }
   body .rc-banner .rc-mini .rc-decline{ color:rgba(238,241,255,.6); }
 }
+
+/* ---------- elegir día y hora (EN PRUEBA, 1-dic-2026: solo con «?hora=1»; lógica en tu-punto-hora.js) ----------
+   Una tarjeta clara sobre la noche, como la invitación. En el móvil sube desde abajo y ocupa casi toda la pantalla;
+   en el ordenador sale centrada. Los días van en una tira que se desliza; las horas, en rejilla, separadas en
+   mañana y tarde. Lo elegido se enciende con el azul de REVO. «Continuar» no existe hasta que hay hora elegida. */
+html.hora-abierta, html.hora-abierta body{ overflow:hidden; }
+.hora-capa{ position:fixed; inset:0; z-index:200; display:flex; align-items:flex-end; justify-content:center; background:rgba(6,7,15,0); -webkit-backdrop-filter:blur(0); backdrop-filter:blur(0); transition:background-color .4s var(--ease), backdrop-filter .4s var(--ease), -webkit-backdrop-filter .4s var(--ease); }
+.hora-capa.on{ background:rgba(6,7,15,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.hora{ position:relative; display:flex; flex-direction:column; width:100%; max-height:min(92dvh, 760px); background:var(--carta); color:var(--tinta); border-radius:26px 26px 0 0; box-shadow:0 -30px 80px -30px rgba(104,129,252,.55), 0 0 0 1px rgba(255,255,255,.5) inset; transform:translateY(100%); transition:transform .45s var(--ease); padding-bottom:env(safe-area-inset-bottom, 0px); }
+.hora-capa.on .hora{ transform:none; }
+.hora::before{ content:""; position:absolute; left:50%; top:9px; width:38px; height:4px; margin-left:-19px; border-radius:4px; background:rgba(20,22,28,.14); }
+.hora-cab{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:30px 22px 14px; }
+.hora .ojo{ color:var(--tinta-2); }
+.hora .ojo::before{ background:var(--azul); box-shadow:0 0 8px 1px rgba(104,129,252,.55); }
+.hora-t{ margin-top:10px; font-weight:500; font-size:28px; line-height:1.08; letter-spacing:-.022em; }
+.hora-t:focus{ outline:none; }
+.hora-x{ flex:none; display:grid; place-items:center; width:44px; height:44px; margin:-6px -8px 0 0; border:0; border-radius:50%; background:transparent; color:var(--tinta); cursor:pointer; }
+.hora-x svg{ width:22px; height:22px; }
+.hora-x:hover{ background:rgba(20,22,28,.06); }
+.hora-x:focus-visible{ outline:2px solid var(--azul-boton); outline-offset:2px; }
+.hora-cuerpo{ flex:1 1 auto; min-height:220px; overflow-y:auto; overscroll-behavior:contain; padding:4px 22px 24px; }
+.hora-aviso{ display:flex; align-items:center; gap:12px; padding:26px 0 22px; font-size:16px; line-height:1.5; color:var(--tinta-2); }
+.hora-aviso + .boton{ margin-top:6px; }
+.hora-gira{ flex:none; width:18px; height:18px; border-radius:50%; border:1.5px solid rgba(20,22,28,.14); border-top-color:var(--azul); animation:hora-gira .9s linear infinite; }
+@keyframes hora-gira{ to{ transform:rotate(360deg); } }
+
+/* los días: una tira que se desliza, el elegido se enciende */
+.hora-dias{ display:flex; gap:8px; margin:0 -22px; padding:4px 22px 6px; scroll-padding-inline:22px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.hora-dias::-webkit-scrollbar{ display:none; }
+.hora-dia{ flex:none; scroll-snap-align:start; display:flex; flex-direction:column; align-items:center; gap:3px; width:62px; padding:11px 0 10px; border-radius:16px; border:1px solid var(--raya); background:var(--papel); color:var(--tinta); cursor:pointer; font:inherit; transition:background-color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.hora-dia .s, .hora-dia .m{ font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; line-height:1.2; color:var(--tinta-3); }
+.hora-dia b{ font-weight:500; font-size:22px; line-height:1.1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.hora-dia[aria-selected="true"]{ background:var(--noche); border-color:var(--noche); color:var(--luz); box-shadow:0 14px 30px -16px rgba(54,80,207,.95); }
+.hora-dia[aria-selected="true"] .s, .hora-dia[aria-selected="true"] .m{ color:var(--azul-claro); }
+.hora-dia:focus-visible, .hora-h:focus-visible{ outline:2px solid var(--azul-boton); outline-offset:2px; }
+.hora-hoy{ padding:18px 0 2px; font-family:var(--serif); font-style:italic; font-weight:500; font-size:19px; letter-spacing:-.02em; color:var(--tinta); }
+.hora-hoy::first-letter{ text-transform:uppercase; }
+
+/* las horas */
+.hora-grupo{ padding-top:16px; }
+.hora-g{ padding-bottom:10px; font-size:10.5px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--tinta-3); }
+.hora-rejilla{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+.hora-h{ min-height:50px; border-radius:14px; border:1px solid var(--raya); background:transparent; color:var(--tinta); cursor:pointer; font:500 17px/1 var(--sans); font-variant-numeric:tabular-nums; letter-spacing:.01em; transition:background-color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease), color .3s var(--ease); }
+.hora-h:hover{ border-color:rgba(20,22,28,.3); }
+.hora-h[aria-pressed="true"]{ background:rgba(104,129,252,.12); border-color:var(--azul); color:var(--azul-texto); box-shadow:0 0 0 1px var(--azul) inset, 0 10px 26px -12px rgba(104,129,252,.8); }
+
+/* el pie: aparece al elegir hora */
+.hora-pie{ flex:none; display:grid; gap:10px; padding:16px 22px 18px; border-top:1px solid var(--raya); background:var(--carta); opacity:0; transform:translateY(14px); transition:opacity .45s var(--ease), transform .45s var(--ease); }
+.hora-pie.on{ opacity:1; transform:none; }
+.hora-elegida{ font-size:15.5px; line-height:1.35; color:var(--tinta-2); }
+.hora-elegida b{ font-weight:600; color:var(--tinta); }
+.hora-despues{ font-size:13px; line-height:1.45; text-align:center; color:var(--tinta-3); }
+
+@media (min-width:760px){
+  .hora-capa{ align-items:center; padding:32px; }
+  .hora{ max-width:560px; max-height:min(86vh, 760px); border-radius:28px; transform:translateY(24px) scale(.98); opacity:0; transition:transform .45s var(--ease), opacity .45s var(--ease); box-shadow:0 40px 120px -40px rgba(104,129,252,.6), 0 0 0 1px rgba(255,255,255,.5) inset; }
+  .hora-capa.on .hora{ transform:none; opacity:1; }
+  .hora::before{ display:none; }
+  .hora-cab{ padding:32px 32px 14px; }
+  .hora-t{ font-size:32px; }
+  .hora-cuerpo{ padding:4px 32px 28px; }
+  .hora-dias{ margin:0 -32px; padding:4px 32px 6px; scroll-padding-inline:32px; }
+  .hora-rejilla{ grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .hora-pie{ padding:18px 32px 24px; border-radius:0 0 28px 28px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .hora-capa, .hora, .hora-pie{ transition:none; }
+  .hora-gira{ animation-duration:2.4s; }
+}
