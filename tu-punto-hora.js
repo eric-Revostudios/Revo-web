@@ -36,8 +36,10 @@
 
   function pideSemana(d, desde, hasta) {
     var url = 'https://momence.com/_api/primary/checkout/host/' + d.host + '/appointments/multi/boards/' + d.tablero + '/available-times';
+    // Momence solo da un hueco por libre si el rango le cabe ENTERO (la reserva doble dura 45 min): si no, lo marca
+    // «ocupado». Por eso el final se alarga 2 h; lo repetido entre tramos se junta en ordena().
     var cuerpo = {
-      venueId: -1, attendeeCount: 1, from: desde.toISOString(), to: hasta.toISOString(),
+      venueId: -1, attendeeCount: 1, from: desde.toISOString(), to: new Date(hasta.getTime() + 2 * 3600000).toISOString(),
       // La primera cita lleva «persona al azar» (-1), como en el calendario de Momence; las demás, sin persona.
       services: d.servicios.map(function (id, i) { var s = { id: id, variantId: null, addonIds: [] }; if (i === 0) s.staffId = -1; return s; })
     };
@@ -184,37 +186,91 @@
       if (pie.hidden) { pie.hidden = false; requestAnimationFrame(function () { pie.classList.add('on'); }); }
     });
 
-    pie.querySelector('[data-ir]').addEventListener('click', function () {
-      if (!elegido) return;
-      var u = new URL(op.enlace);
-      if (!u.searchParams.has('staffId')) u.searchParams.set('staffId', '-1');
-      u.searchParams.set('date', elegido.dia);
-      u.searchParams.set('time', elegido.valor);
-      var final = u.toString();
-      op.alIr(final, elegido);
-      momence(final);
+    var irBoton = pie.querySelector('[data-ir]'), irTexto = irBoton.querySelector('span');
+    irBoton.addEventListener('click', function () {
+      if (!elegido || irBoton.disabled) return;
+      var e = elegido;
+      // Justo antes de abrir Momence se comprueba que esa hora sigue libre (Momence tarda en cargar y la lista
+      // puede tener unos minutos). Si alguien la ha cogido, se dice aquí y se quita de la lista. Si la comprobación
+      // falla, se sigue adelante: Momence también lo comprueba y enseña su calendario.
+      irBoton.disabled = true; irTexto.textContent = T.comprobando;
+      var listo = false, sigue = function (libre) {
+        if (listo) return; listo = true;
+        irBoton.disabled = false; irTexto.textContent = T.continuar;
+        if (abierto !== capa || elegido !== e) return;
+        if (libre === false) {
+          cache = null;
+          dias.forEach(function (d) { d.horas = d.horas.filter(function (h) { return h.valor !== e.valor; }); });
+          dias = dias.filter(function (d) { return d.horas.length; });
+          elegido = null;
+          if (diaSel >= dias.length) diaSel = 0;
+          if (dias.length) pintaDias(); else sinHoras(T.sinHoras);
+          pie.querySelector('.hora-elegida').textContent = T.ocupada;
+          return;
+        }
+        var u = new URL(op.enlace);
+        if (!u.searchParams.has('staffId')) u.searchParams.set('staffId', '-1');
+        u.searchParams.set('date', e.dia);
+        u.searchParams.set('time', e.valor);
+        var final = u.toString();
+        op.alIr(final, e);
+        momence(final);
+      };
+      setTimeout(function () { sigue(null); }, 4000);
+      pideSemana(datos, new Date(e.fecha.getTime() - 60000), new Date(e.fecha.getTime() + 60000))   // pideSemana ya alarga el final
+        .then(function (hs) {
+          var h = hs.filter(function (x) { return x && new Date(x.value).getTime() === e.fecha.getTime(); })[0];
+          // Si Momence no devuelve esa hora, no se sabe: se sigue (Momence lo vuelve a comprobar al reservar).
+          sigue(h ? !(h.isTaken || h.isCutOff || h.isAvailableForSelectedStaffIds === false) : null);
+        })
+        .catch(function () { sigue(null); });
     });
 
-    /* Paso 2: Momence dentro de la tarjeta. Es su misma página, en un marco (Momence la prepara para eso: sin su
-       cabecera). Al reservar, Momence carga /reserva-hecha DENTRO del marco y esa página salta sola a la pantalla
-       entera (ver su cabecera). «Cambiar hora» vuelve al paso 1 con todo como estaba. */
+    /* Paso 2: Momence dentro de la tarjeta (Eric, 1-dic-2026: «que se abra como continuando, lo máximo fluido» y «que
+       solo vea lo de detalles de contacto, más ajustado al recuadro»).
+       Momence no deja cambiar nada de su página desde fuera, así que se RECORTA: el marco se pinta con una anchura
+       fija (375 en el móvil, 600 en el ordenador; con eso la página de Momence siempre se dibuja igual), muy alto y
+       sin desplazamiento propio, y se sube hasta que lo primero que se ve es la línea del día y la hora; encima
+       quedan fuera la cabecera de Momence, «Ubicación», «Servicios» y «Entrenador». La que se desplaza es nuestra
+       tarjeta: por eso ya no baila hacia los lados (la tarjeta del formulario de Momence se sale 7 px por cada lado).
+       La línea del día y la hora se deja a propósito: es el colchón si Momence mueve algo, y es donde Momence enseña
+       su calendario si la hora se ha ocupado. Medidas tomadas el 1-dic-2026 dentro de un marco, con la página ya
+       cargada (en el móvil: cabecera 78, texto 118, ubicación 88, servicios 167, entrenador 71, hora 92 y el
+       formulario 854 px; la hora empieza en 602). Lo que Momence añade mientras carga empuja hacia abajo, que es lo
+       seguro: como mucho asoma el final de «Entrenador». Ojo: dentro de otra web (siempre, en la práctica), Momence a
+       veces deja arriba un hueco en blanco de ~40 px durante unos 20 s y luego lo quita: en ese rato asoma el final de
+       «Entrenador» y después todo sube 40 px. No se ha podido ver qué es (Momence no deja mirar dentro del marco). El alto deja unos 200 px bajo el final de Momence (su página acaba hacia 1.690 en el móvil y 1.460 en el ordenador)
+       para los avisos de campos sin rellenar: si se quedara corto, el botón «Reservar» no se vería. Si Momence cambia
+       su página, hay que volver a medir (corte y alto).
+       Al reservar, Momence carga /reserva-hecha DENTRO del marco y esa página salta sola a la pantalla entera. */
+    var MEDIDAS = { movil: { ancho: 375, corte: 596, alto: 1900 }, ordenador: { ancho: 600, corte: 553, alto: 1700 } };
     function momence(url) {
-      var f = fSemanaLarga.format(elegido.fecha);
-      rotulo.textContent = f.charAt(0).toUpperCase() + f.slice(1) + ' · ' + elegido.hora;
       titulo.textContent = T.titulo2;
       atras.hidden = false;
       marco.innerHTML = '<p class="hora-aviso hora-cargando"><span class="hora-gira" aria-hidden="true"></span>' + esc(T.preparando) + '</p>' +
+        '<div class="hora-scroll"><div class="hora-lienzo"></div></div>' +
         '<p class="hora-fuera">' + esc(T.noCarga) + ' <a href="' + esc(url) + '" target="_top">' + esc(T.abrirFuera) + '</a></p>';
+      marco.hidden = false;
+      tarjeta.classList.add('en-momence');
+      var lienzo = marco.querySelector('.hora-lienzo');
+      var C = lienzo.clientWidth || marco.clientWidth;
+      var M = C < 520 ? MEDIDAS.movil : MEDIDAS.ordenador, s = C / M.ancho;
+      lienzo.style.height = Math.round((M.alto - M.corte) * s) + 'px';
       var fr = document.createElement('iframe');
       fr.title = T.titulo2;
       fr.src = url;
       fr.setAttribute('allow', 'payment');
+      fr.setAttribute('scrolling', 'no');
+      fr.style.width = M.ancho + 'px';
+      fr.style.height = M.alto + 'px';
+      fr.style.top = Math.round(-M.corte * s) + 'px';
+      fr.style.transform = 'scale(' + s + ')';
+      // Momence va pintando su página durante 3-4 s después de cargar (a los 3 s aún dice «Cargando horarios»);
+      // hasta entonces, nuestro «Preparando…».
       var listo = function () { marco.classList.add('listo'); };
-      fr.addEventListener('load', listo);
-      setTimeout(listo, 7000);
-      marco.appendChild(fr);
-      marco.hidden = false;
-      tarjeta.classList.add('en-momence');
+      fr.addEventListener('load', function () { setTimeout(listo, 4000); });
+      setTimeout(listo, 10000);
+      lienzo.appendChild(fr);
       try { titulo.focus({ preventScroll: true }); } catch (e) {}
     }
     atras.addEventListener('click', function () {
@@ -223,7 +279,6 @@
       marco.classList.remove('listo');
       marco.innerHTML = '';
       atras.hidden = true;
-      rotulo.textContent = rotuloHora;
       titulo.textContent = T.titulo;
       try { titulo.focus({ preventScroll: true }); } catch (e) {}
     });

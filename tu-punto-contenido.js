@@ -46,7 +46,9 @@ window.TU_PUNTO = {
     cambiar: 'Cambiar hora',
     preparando: 'Preparando tu reserva…',
     noCarga: '¿No se carga?',
-    abrirFuera: 'Ábrelo en una página aparte'
+    abrirFuera: 'Ábrelo en una página aparte',
+    comprobando: 'Comprobando…',
+    ocupada: 'Esa hora se acaba de ocupar. Elige otra, por favor.'
   },
 
   TEXTOS: {

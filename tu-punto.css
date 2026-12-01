@@ -810,8 +810,11 @@ html.hora-abierta, html.hora-abierta body{ overflow:hidden; }
 .hora.en-momence{ height:min(94dvh, 900px); max-height:none; overflow:hidden; }
 .hora.en-momence .hora-cuerpo, .hora.en-momence .hora-pie{ display:none; }
 .hora-marco{ position:relative; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; border-top:1px solid var(--raya); }
-.hora-marco iframe{ flex:1 1 auto; width:100%; min-height:0; border:0; background:#f5f5f5; opacity:0; transition:opacity .5s var(--ease); }
-.hora-marco.listo iframe{ opacity:1; }
+/* lo que se desplaza es esto (nuestra tarjeta), no la página de Momence: así no baila hacia los lados */
+.hora-scroll{ flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background:#fff; opacity:0; transition:opacity .5s var(--ease); }
+.hora-marco.listo .hora-scroll{ opacity:1; }
+.hora-lienzo{ position:relative; width:100%; overflow:hidden; }
+.hora-lienzo iframe{ position:absolute; left:0; display:block; border:0; background:#fff; transform-origin:0 0; }
 .hora-marco .hora-cargando{ position:absolute; left:22px; right:22px; top:6px; }
 .hora-marco.listo .hora-cargando{ display:none; }
 .hora-fuera{ flex:none; order:2; padding:9px 22px 11px; font-size:12.5px; line-height:1.4; text-align:center; color:var(--tinta-3); border-top:1px solid var(--raya); }
@@ -830,7 +833,6 @@ html.hora-abierta, html.hora-abierta body{ overflow:hidden; }
   .hora-pie{ padding:18px 32px 24px; border-radius:0 0 28px 28px; }
   .hora.en-momence{ height:min(90vh, 880px); max-width:600px; }
   .hora-marco .hora-cargando{ left:32px; right:32px; }
-  .hora-marco iframe{ border-radius:0 0 0 0; }
   .hora-fuera{ border-radius:0 0 28px 28px; }
 }
 @media (prefers-reduced-motion:reduce){
