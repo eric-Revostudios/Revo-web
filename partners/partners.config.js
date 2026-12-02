@@ -60,7 +60,7 @@ window.REVO_PARTNERS = {
       id: "goodfit",
       nombre: "GoodFit",
       sesionesMes: 2,
-      codigo: "REVONOV26GOODFIT",              /* ← CÓDIGO */
+      sinCodigo: true,                         /* ← SIN CÓDIGO: se activa por WhatsApp diciendo que eres miembro de REVO (así lo explicó GoodFit, 14-oct). REVOxxxGOODFIT es NUESTRO código para los de GoodFit en REVO, no va aquí */
       enlace: "",                              /* los enlaces van dentro de cada fase */
       estado: "activo",
       es: {
@@ -70,17 +70,17 @@ window.REVO_PARTNERS = {
             titulo: "Solo la primera vez",
             plegable: true,
             pasos: [
-              "Escribe a GoodFit por WhatsApp (648 239 104). Diles que eres miembro de REVO y dales el código de este mes.",
+              "Escribe a GoodFit por WhatsApp (648 239 104). Diles que eres miembro de REVO y que quieres activar tus sesiones.",
               "Facilítales tu nombre completo y tu correo. Crearán tu perfil y añadirán tus 2 sesiones."
             ],
             cta: "Activar mis sesiones por WhatsApp",
-            enlace: "https://wa.me/34648239104?text=Hola.%20Soy%20miembro%20de%20REVO%20y%20quiero%20activar%20mis%20sesiones.%20C%C3%B3digo%3A%20{codigo}"
+            enlace: "https://wa.me/34648239104?text=Hola.%20Soy%20miembro%20de%20REVO%20y%20quiero%20activar%20mis%20sesiones."
           },
           {
             titulo: "Los meses siguientes",
-            nota: "Tu cuenta ya está creada. Escríbeles cada mes con el código nuevo y añadirán tus 2 sesiones a tu perfil.",
+            nota: "Tu cuenta ya está creada. Escríbeles cada mes por WhatsApp y añadirán tus 2 sesiones a tu perfil.",
             cta: "Pedir las sesiones de este mes",
-            enlace: "https://wa.me/34648239104?text=Hola.%20Soy%20miembro%20de%20REVO%20y%20quiero%20mis%202%20sesiones%20de%20este%20mes.%20C%C3%B3digo%3A%20{codigo}"
+            enlace: "https://wa.me/34648239104?text=Hola.%20Soy%20miembro%20de%20REVO%20y%20quiero%20mis%202%20sesiones%20de%20este%20mes."
           },
           {
             titulo: "Reserva tu clase",
@@ -97,17 +97,17 @@ window.REVO_PARTNERS = {
             titulo: "First time only",
             plegable: true,
             pasos: [
-              "Message GoodFit on WhatsApp (+34 648 239 104). Tell them you're a REVO member and give them this month's code.",
+              "Message GoodFit on WhatsApp (+34 648 239 104). Tell them you're a REVO member and want to activate your sessions.",
               "Give them your full name and email. They'll create your profile and add your 2 sessions."
             ],
             cta: "Activate my sessions on WhatsApp",
-            enlace: "https://wa.me/34648239104?text=Hi.%20I%27m%20a%20REVO%20member%20and%20I%27d%20like%20to%20activate%20my%20sessions.%20Code%3A%20{codigo}"
+            enlace: "https://wa.me/34648239104?text=Hi.%20I%27m%20a%20REVO%20member%20and%20I%27d%20like%20to%20activate%20my%20sessions."
           },
           {
             titulo: "The following months",
-            nota: "Your account is already set up. Message them each month with the new code and they'll add your 2 sessions to your profile.",
+            nota: "Your account is already set up. Message them on WhatsApp each month and they'll add your 2 sessions to your profile.",
             cta: "Request this month's sessions",
-            enlace: "https://wa.me/34648239104?text=Hi.%20I%27m%20a%20REVO%20member%20and%20I%27d%20like%20my%202%20sessions%20for%20this%20month.%20Code%3A%20{codigo}"
+            enlace: "https://wa.me/34648239104?text=Hi.%20I%27m%20a%20REVO%20member%20and%20I%27d%20like%20my%202%20sessions%20for%20this%20month."
           },
           {
             titulo: "Book your class",
@@ -123,7 +123,7 @@ window.REVO_PARTNERS = {
       id: "barrys",
       nombre: "Barry's Barcelona",
       sesionesMes: 2,
-      codigo: "1001CLASSREVOIB0111",           /* ← CÓDIGO */
+      codigo: "1001CLASSREVOIB0112",           /* ← CÓDIGO */
       enlace: "https://www.barrys.com/pricing/barcelona?_mt=%2Fbuy%2F10273",
       estado: "activo",
       es: {
@@ -156,7 +156,7 @@ window.REVO_PARTNERS = {
       id: "corehaus",
       nombre: "Corehaus",
       sesionesMes: 2,
-      codigo: "REVONOV26",                     /* ← CÓDIGO */
+      codigo: "REVODEC26",                     /* ← CÓDIGO */
       enlace: "https://corehaus.es/schedule",
       estado: "activo",
       es: {
@@ -199,7 +199,7 @@ window.REVO_PARTNERS = {
       id: "casabarre",
       nombre: "Casa Barré",
       sesionesMes: 1,
-      codigo: "CASAREVONOV",                   /* ← CÓDIGO */
+      codigo: "CASAREVODIC2026",                   /* ← CÓDIGO */
       enlace: "https://casabarre.com/barcelona/horarios",
       estado: "activo",
       es: {
