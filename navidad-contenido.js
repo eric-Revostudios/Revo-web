@@ -379,7 +379,7 @@ window.NAVIDAD = {
     titulo: 'Este diciembre, una experiencia REVO espera a alguien de *{nombre}*.',
     // canales que no son un centro: su propia frase
     titulo_canal: { vecinos: 'Esta Navidad, una experiencia REVO es para un vecino o vecina de *Turó Park*.', socios: 'Este diciembre, una experiencia REVO espera a alguien de *REVO*.' },
-    // textos de María Venegas (27-nov). {hasta} = «18 de diciembre»; {diaNum} = 19
+    // textos de María Venegas (27-nov). {hasta} = «20 de diciembre»; {diaNum} = 21
     entrada: 'Tu participación te está esperando. Solo necesitamos tu nombre y tu correo.',
     premio: 'La persona elegida escoge una de las seis experiencias del estudio, en Turó Park. Tienes hasta el {hasta}; el {diaNum} elegimos y le escribimos.',
     // las dos tarjetas de la portada (solo en los canales con sorteo). {quien}: «vecino» o el nombre corto del centro
@@ -393,7 +393,8 @@ window.NAVIDAD = {
     legal: 'Sin compra necesaria. Mayores de 18 años. Bases en revostudios.eu/navidad-bases.',
     abre: 'Las inscripciones abren el {desde}.',
     // plazo (Eric puede cambiarlo hasta el 25-nov). Si la Platform manda sorteo.desde / hasta / abierto, manda ella.
-    DESDE: '2026-11-26', HASTA: '2026-12-18', DIA: '2026-12-19',
+    // 2-dic-2026: plazo alargado (coordinador, con el visto bueno de Eric): hasta el domingo 20, sorteo el lunes 21
+    DESDE: '2026-11-26', HASTA: '2026-12-20', DIA: '2026-12-21',
     acepto: 'Al apuntarte aceptas las {bases} y nuestra {privacidad}.', privacidad: 'política de privacidad',
     enlaceBases: '/navidad-bases', enlacePrivacidad: '/privacidad.html',
     nombre: 'Nombre', email: 'Email', telefono: 'Teléfono', opcional: 'opcional',

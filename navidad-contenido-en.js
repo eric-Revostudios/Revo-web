@@ -314,7 +314,7 @@ window.NAVIDAD = {
     enMano: 'Prefer to give it in person? Pick up the card at the studio, just round the corner.',
     legal: 'No purchase necessary. Over 18s only. Terms at revostudios.eu/navidad-bases.',
     abre: 'Sign-ups open on {desde}.',
-    DESDE: '2026-11-26', HASTA: '2026-12-18', DIA: '2026-12-19',
+    DESDE: '2026-11-26', HASTA: '2026-12-20', DIA: '2026-12-21',
     acepto: 'By signing up you accept the {bases} and our {privacidad}.', privacidad: 'privacy policy',
     enlaceBases: '/navidad-bases', enlacePrivacidad: '/en/privacidad.html',
     nombre: 'Name', email: 'Email', telefono: 'Phone', opcional: 'optional',
