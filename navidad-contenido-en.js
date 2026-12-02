@@ -103,8 +103,8 @@ window.NAVIDAD = {
 
   QUE_ES: {
     rotulo: 'What REVO is',
-    titulo: 'To feel better today *and age better tomorrow.*',
-    subtitulo: 'A health optimisation clinic you experience like a club, in Turó Park.',
+    titulo: 'Feel better today *and age better tomorrow.*',
+    subtitulo: 'Health optimisation clinic you experience like a club, in Turó Park.',
     texto: 'Next-generation therapies, once reserved for the elite. Now, within your reach. They work at cellular level and, made part of your routine with our medical team, deliver long-term results.'
   },
 
