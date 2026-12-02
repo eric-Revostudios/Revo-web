@@ -95,6 +95,8 @@
      · `leads`: sin la experiencia para quien regala. */
   var canalTexto = canal === 'studio' ? 'socios' : canal;
   var sinOferta = canal === 'leads';
+  // miembros (y el estudio, que es la misma página): sin «Qué es REVO», directo a las experiencias (María, 2-dic)
+  var sinQueEs = canalTexto === 'socios';
   var T = N.TEST;
   var bloqueTest = '<div class="encuentra-txt"><p class="ojo">' + fmt(T.rotulo) + '</p><h3 class="t3">' + fmt(T.titulo) + '</h3>' +
     '<p class="texto">' + fmt(T.entrada) + '</p></div>' +
@@ -108,7 +110,7 @@
 
   // qué es REVO
   var Q = N.QUE_ES;
-  if (Q) h += '<section class="quees"><picture class="quees-foto" aria-hidden="true"><source media="(min-width:700px)" srcset="/assets/nv-fachada.webp" /><img loading="lazy" decoding="async" src="/assets/nv-fachada-v.webp" alt="" /></picture>' +
+  if (Q && !sinQueEs) h += '<section class="quees"><picture class="quees-foto" aria-hidden="true"><source media="(min-width:700px)" srcset="/assets/nv-fachada.webp" /><img loading="lazy" decoding="async" src="/assets/nv-fachada-v.webp" alt="" /></picture>' +
     '<div class="w quees-in"><p class="ojo">' + fmt(Q.rotulo) + '</p><h2 class="quees-titulo">' + fmt(Q.titulo) + '</h2><p class="quees-texto">' + fmt(Q.texto) + '</p></div></section>';
 
   // las seis experiencias
