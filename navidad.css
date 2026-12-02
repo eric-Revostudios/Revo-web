@@ -636,3 +636,8 @@ html.nt-abierto, html.nt-abierto body{ overflow:hidden; }
 .boton--azul:hover{ background:#d0d6ff; }
 /* el test, encima de las seis tarjetas */
 #experiencias .encuentra{ margin:28px 0 26px; }
+
+/* ---------- «Qué es REVO» con subtítulo (Eric, 2-dic-2026) ---------- */
+.quees-titulo em{ color:var(--azul-claro); }
+.quees-sub{ max-width:30em; margin-top:16px; font-weight:500; font-size:clamp(19px, 5vw, 24px); line-height:1.35; letter-spacing:-.01em; color:var(--luz); text-wrap:balance; }
+.quees-sub + .quees-texto{ margin-top:14px; font-size:clamp(17px, 4.4vw, 20px); line-height:1.5; color:rgba(246,244,239,.72); }

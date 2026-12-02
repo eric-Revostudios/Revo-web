@@ -111,7 +111,7 @@
   // qué es REVO
   var Q = N.QUE_ES;
   if (Q && !sinQueEs) h += '<section class="quees"><picture class="quees-foto" aria-hidden="true"><source media="(min-width:700px)" srcset="/assets/nv-fachada.webp" /><img loading="lazy" decoding="async" src="/assets/nv-fachada-v.webp" alt="" /></picture>' +
-    '<div class="w quees-in"><p class="ojo">' + fmt(Q.rotulo) + '</p><h2 class="quees-titulo">' + fmt(Q.titulo) + '</h2><p class="quees-texto">' + fmt(Q.texto) + '</p></div></section>';
+    '<div class="w quees-in"><p class="ojo">' + fmt(Q.rotulo) + '</p><h2 class="quees-titulo">' + fmt(Q.titulo) + '</h2>' + (Q.subtitulo ? '<p class="quees-sub">' + fmt(Q.subtitulo) + '</p>' : '') + '<p class="quees-texto">' + fmt(Q.texto) + '</p></div></section>';
 
   // las seis experiencias
   h += '<section class="papel" id="experiencias"><div class="w">' +

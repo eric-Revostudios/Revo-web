@@ -103,8 +103,9 @@ window.NAVIDAD = {
 
   QUE_ES: {
     rotulo: 'What REVO is',
-    titulo: 'REVO is a longevity club in Turó Park.',
-    texto: 'We bring together next-generation therapies that until now were within reach of very few. Our medical team combines them into circuits, each designed for a wellbeing goal.'
+    titulo: 'To feel better today *and age better tomorrow.*',
+    subtitulo: 'A health optimisation clinic you experience like a club, in Turó Park.',
+    texto: 'Next-generation therapies, once reserved for the elite. Now, within your reach. They work at cellular level and, made part of your routine with our medical team, deliver long-term results.'
   },
 
   EXPERIENCIAS_TITULO: 'Six experiences *to give*.',

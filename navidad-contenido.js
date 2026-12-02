@@ -143,8 +143,10 @@ window.NAVIDAD = {
      en el estudio ya sabe qué es REVO). *texto* → cursiva de la casa. ---- */
   QUE_ES: {
     rotulo: 'Qué es REVO',
-    titulo: 'REVO es un club de longevidad en Turó Park.',
-    texto: 'Reunimos terapias de última generación que hasta ahora estaban al alcance de muy pocos. Nuestro equipo médico las combina en circuitos, cada uno pensado para un objetivo de bienestar.'
+    // texto elegido por Eric (2-dic-2026). María no quiere que REVO se quede en «club de longevidad»
+    titulo: 'Para sentirte mejor hoy *y envejecer mejor mañana.*',
+    subtitulo: 'Una clínica de optimización de la salud que se vive como un club, en Turó Park.',
+    texto: 'Terapias de última generación, antes reservadas a las élites. Ahora, a tu alcance. Trabajan a nivel celular y, hechas rutina con nuestro equipo médico, dan resultados a largo plazo.'
   },
 
   /* ---- las seis experiencias ----
