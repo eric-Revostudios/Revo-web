@@ -3,8 +3,8 @@
    El MISMO flujo que experiencias.html: ventana «Regalar» → correo al equipo (Web3Forms) + apunte en la Platform
    (/api/regalo, que devuelve el código del regalo) → pago en Momence (cajón de revo-reservar.js) → al volver de
    pagar, reserva-hecha.html lleva a quien compra a la página de su regalo (/regalo/{código}?enviar=1).
-   Hoy lo usa /navidad. experiencias.html lleva todavía su propia copia de esta lógica (la que vende hoy):
-   cuando Eric lo apruebe, se le quita su script y carga este fichero; el HTML que pinta es el mismo (clases exp-*).
+   Lo usa /navidad entero. experiencias.html (ES y EN) conserva su propia ventana (regalar y reservar para sí) y
+   carga este fichero solo para esperar al pago y la barra «¿Ya has pagado?»: REVO.regaloPagando() (4-dic-2026).
 
    Uso:
      <script src="revo-reservar.js" defer></script>   (el cajón de pago; si falta, se va a Momence en la pestaña)
@@ -255,4 +255,8 @@
   window.REVO = window.REVO || {};
   window.REVO.regalar = open;
   window.REVO.regalarCerrar = close;
+  /* Para una página con su propia ventana de regalo (experiencias.html, 4-dic-2026): justo después de abrir el cajón
+     de pago, que espere al pago igual que aquí y lleve a quien compra a su página. `desde` = cuándo se envió el
+     formulario (para no esperar por un código anterior). */
+  window.REVO.regaloPagando = function (desde) { enviadoEn = Number(desde) || Date.now(); sondeoDesde = 0; para(); enPago = true; barra(); };
 })();

@@ -95,3 +95,12 @@ body.bk-lock{ overflow:hidden; }
   .bk-wa:hover{ transform:none; }
   .bk-wa .bk-wa-txt{ display:none; }
 }
+
+/* «¿Ya has pagado? Tu regalo te espera.» (revo-regalar.js). Aquí para las páginas que no cargan navidad.css
+   (experiencias.html, 4-dic-2026). /navidad carga navidad.css después y manda la suya. */
+.rg-barra{ display:flex; align-items:center; gap:14px; background:#06070f; color:#fff; font-family:inherit; font-size:14px; line-height:1.3; font-weight:500; }
+.rg-barra span{ flex:1; }
+.rg-barra a{ flex:none; display:inline-flex; align-items:center; min-height:40px; padding:0 18px; border-radius:999px; background:#fff; color:#06070f; text-decoration:none; font-weight:600; white-space:nowrap; }
+.rg-barra button{ flex:none; width:32px; height:40px; padding:0; border:0; background:none; color:rgba(255,255,255,.65); font-size:20px; line-height:1; cursor:pointer; }
+.rg-pie{ position:relative; z-index:6; flex:none; padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid rgba(188,197,255,.22); }
+.rg-fija{ position:fixed; z-index:250; left:50%; bottom:calc(18px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); width:max-content; max-width:calc(100vw - 28px); padding:10px 10px 10px 20px; border-radius:999px; box-shadow:0 0 0 1px rgba(188,197,255,.25), 0 14px 44px rgba(0,0,0,.4); }
