@@ -302,8 +302,8 @@ window.NAVIDAD = {
 
   SORTEO: {
     rotulo: 'Sign up',
-    titulo: 'This December, a REVO experience awaits someone from *{nombre}*.',
-    titulo_canal: { vecinos: 'This Christmas, a REVO experience is for a neighbour of *Turó Park*.', socios: 'This December, a REVO experience awaits someone from *REVO*.' },
+    titulo: 'This Christmas, a REVO experience awaits someone from *{nombre}*.',
+    titulo_canal: { vecinos: 'This Christmas, a REVO experience is for a neighbour of *Turó Park*.', socios: 'This Christmas, a REVO experience awaits someone from *REVO*.' },
     entrada: 'Your entry is waiting for you. We only need your name and email.',
     premio: 'The person chosen picks one of the six experiences at the studio, in Turó Park. You have until {hasta}; on {dia} we choose and write to them.',
     tarjeta: 'Your gift from {quien}', tarjetaTexto: 'You have an entry in the draw for a REVO experience.', quienVecinos: 'your neighbours at REVO',
@@ -314,7 +314,7 @@ window.NAVIDAD = {
     enMano: 'Prefer to give it in person? Pick up the card at the studio, just round the corner.',
     legal: 'No purchase necessary. Over 18s only. Terms at revostudios.eu/navidad-bases.',
     abre: 'Sign-ups open on {desde}.',
-    DESDE: '2026-11-26', HASTA: '2026-12-20', DIA: '2026-12-21',
+    DESDE: '2026-11-26', HASTA: '2027-01-06', DIA: '2027-01-07',
     acepto: 'By signing up you accept the {bases} and our {privacidad}.', privacidad: 'privacy policy',
     enlaceBases: '/navidad-bases', enlacePrivacidad: '/en/privacidad.html',
     nombre: 'Name', email: 'Email', telefono: 'Phone', opcional: 'optional',
