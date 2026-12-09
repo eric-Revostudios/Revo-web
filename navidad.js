@@ -82,7 +82,8 @@
     var a = document.getElementById('idioma'); if (!a || !N.OTRO_IDIOMA) return;
     var ruta = location.pathname.replace(/\.html$/, '');
     var otra = N.IDIOMA === 'en' ? ruta.replace(/^\/en(?=\/)/, '') : '/en' + ruta;
-    a.href = otra + location.search; a.textContent = N.OTRO_IDIOMA.t; a.setAttribute('hreflang', N.OTRO_IDIOMA.lang);
+    a.href = otra + location.search + location.hash; a.addEventListener('click', function () { try { localStorage.setItem('revo_idioma', N.OTRO_IDIOMA.lang); } catch (e) {} });
+    a.textContent = N.OTRO_IDIOMA.t; a.setAttribute('hreflang', N.OTRO_IDIOMA.lang);
     a.hidden = false;
   })();
 

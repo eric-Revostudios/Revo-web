@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
+<script>
+/* Idioma automático (Eric, 9-dic-2026): quien tiene el móvil o el navegador en un idioma que no es castellano ni
+   catalán (ni gallego o euskera) va a /en/navidad, con el mismo canal y el mismo #test. Si alguien ha elegido
+   idioma con el enlace ES/EN de arriba, manda su elección (localStorage «revo_idioma»). */
+(function () { try {
+  var elegido = localStorage.getItem('revo_idioma');
+  var l = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase();
+  var ingles = elegido ? elegido === 'en' : !/^(es|ca|gl|eu)\b/.test(l);
+  if (ingles) location.replace('/en/navidad' + location.search + location.hash);
+} catch (e) {} })();
+</script>
 <script src="revo-pixel.js" defer></script>
 <script src="revo-cookies.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
