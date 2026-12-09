@@ -1088,7 +1088,17 @@
     var shown=false;
     var medEl=document.querySelector('.med');
     var anchor=(medEl && medEl.closest('section')) || document.querySelector('[data-screen-label="Medical direction"], [data-screen-label="Dirección médica"]') || document.getElementById('club') || document.querySelector('.exp');
-    function cleanup(){ window.removeEventListener('scroll',onScroll); }
+    /* Navidad (26-nov-2026 → 5-ene-2027): mismo mensaje que la franja de arriba, lleva a la página de Navidad y sale antes */
+    var hoy=new Date(), navidad = hoy>=new Date('2026-11-26T00:00:00+01:00') && hoy<new Date('2027-01-06T00:00:00+01:00');
+    if(navidad){
+      g.querySelector('.eyebrow').textContent='Navidad en REVO';
+      g.querySelector('#gift-title').innerHTML='Esta Navidad, regala <span class="ser">sentirse al 100 %</span>.';
+      g.querySelector('.gift-sub').innerHTML='Física y mentalmente. <span class="ser">Seis experiencias para regalar</span>, con terapias de última generación y dirección médica.';
+      var bt=g.querySelector('.gift-cta .btn'); bt.textContent='Elegir una experiencia'; bt.setAttribute('href','/navidad?c=web');
+      anchor=document.querySelector('main section:nth-of-type(2)')||anchor;
+    }
+    var reloj=null;
+    function cleanup(){ window.removeEventListener('scroll',onScroll); if(reloj) clearTimeout(reloj); }
     function open(){ if(shown) return; shown=true; cleanup();
       try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
       g.setAttribute('aria-hidden','false'); g.classList.add('open');
@@ -1097,8 +1107,9 @@
       setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, 650); cleanup(); }
     /* se abre cuando el usuario ha terminado de leer la sección del equipo médico */
     function onScroll(){ if(!anchor) return; var r=anchor.getBoundingClientRect();
-      if(r.bottom <= (window.innerHeight||0)*0.9) open(); }
+      if(navidad ? r.top <= (window.innerHeight||0)*0.6 : r.bottom <= (window.innerHeight||0)*0.9) open(); }
     if(anchor){ window.addEventListener('scroll',onScroll,{passive:true}); onScroll(); }
+    if(navidad) reloj=setTimeout(open,12000);   /* en Navidad: a los 12 s, o al pasar la primera pantalla */
     g.addEventListener('click',function(e){ if(e.target===g) close(); });
     g.querySelector('.gift-close').addEventListener('click',close);
     g.querySelector('.gift-dismiss').addEventListener('click',close);
