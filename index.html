@@ -535,11 +535,11 @@
     .franja-navidad{position:fixed;inset:0 0 auto 0;z-index:95;height:38px;display:flex;align-items:center;justify-content:center;gap:14px;background:#0d1126;color:#fff;font-size:13.5px;letter-spacing:.01em;text-decoration:none;padding:0 16px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
     .franja-navidad span.b{border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:1px;white-space:nowrap}
     .franja-navidad:hover span.b{border-color:#fff}
-    html.con-franja .site-header{top:38px}
-    @media (max-width:560px){.franja-navidad .b{display:none}.franja-navidad .t{white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.6)}.franja-navidad .t::after{content:" →"}}
+    html.con-franja .site-header{top:var(--alto-franja,38px)}
+    @media (max-width:560px){.franja-navidad .b{display:none}.franja-navidad .t{white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.6)}.franja-navidad .t::after{content:" →"}.franja-navidad{font-size:12px;height:auto;min-height:38px;padding-top:6px;padding-bottom:6px}.franja-navidad .t{white-space:normal;text-align:center;border:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.6)}}
   </style>
-  <a class="franja-navidad" id="franja-navidad" href="/navidad?c=web" hidden><span class="t">Regala bienestar esta Navidad</span><span class="b">Descubre las experiencias →</span></a>
-  <script>(function(){var h=new Date(),i=new Date('2026-11-26T00:00:00+01:00'),f=new Date('2027-01-06T00:00:00+01:00');if(h>=i&&h<f){document.getElementById('franja-navidad').hidden=false;document.documentElement.classList.add('con-franja');}})();</script>
+  <a class="franja-navidad" id="franja-navidad" href="/navidad?c=web" hidden><span class="t">Esta Navidad, regala sentirse al 100 %, física y mentalmente.</span><span class="b">Elegir una experiencia →</span></a>
+  <script>(function(){var h=new Date(),i=new Date('2026-11-26T00:00:00+01:00'),f=new Date('2027-01-06T00:00:00+01:00');if(h>=i&&h<f){document.getElementById('franja-navidad').hidden=false;var e=document.getElementById("franja-navidad"),r=document.documentElement;r.classList.add("con-franja");var m=function(){r.style.setProperty("--alto-franja",e.offsetHeight+"px")};m();addEventListener("resize",m);addEventListener("load",m);}})();</script>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="header">
