@@ -5,6 +5,7 @@
 <!-- Meta Pixel -->
 <script src="../revo-pixel.js" defer></script>
 <script src="../revo-cookies.js" defer></script>
+<script src="../revo-procedencia.js" defer></script>
 <script src="../revo-analytics.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>REVO — The experiences</title>
@@ -32,7 +33,7 @@
 <link rel="stylesheet" href="../revo-terapia.css?v=perf1" />
 <link rel="stylesheet" href="../revo-reservar.css?v=exp4" />
 <script src="../revo-reservar.js?v=exp3" defer></script>
-<script src="../revo-regalar.js?v=10" defer></script>
+<script src="../revo-regalar.js?v=11" defer></script>
 <style>
   .combo-seq-label{ font-size:9.5px; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:rgba(20,22,28,.4); margin:20px 0 10px; }
   .combo-flow{ position:relative; display:flex; flex-direction:column; margin:0; border-top:1px solid rgba(20,22,28,.1); }
@@ -886,7 +887,8 @@
               dedicatoria: String(fd.get('Dedicatoria') || ''),
               formato: /^digital/i.test(fmt) ? 'digital' : (fmt ? 'impreso' : ''),
               ref: fd.get('botcheck') ? '1' : '',
-              canal: canal
+              canal: canal,
+              procedencia: window.REVO && REVO.procedencia && REVO.procedencia()
             } : {
               producto: prod, para: 'mi',
               nombre: String(fd.get('Nombre') || ''),
@@ -895,7 +897,8 @@
               personas: String(fd.get('Personas') || '1'),
               preferenciaFechas: String(fd.get('Preferencia de fechas') || ''),
               ref: fd.get('botcheck') ? '1' : '',
-              canal: canal
+              canal: canal,
+              procedencia: window.REVO && REVO.procedencia && REVO.procedencia()
             })
           }).then(function(r){ return r.json(); }).then(function(j){
             /* el código del regalo: con él, al terminar el pago, la web lleva

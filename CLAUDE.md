@@ -18,6 +18,10 @@ La **web pública** de REVO Studios. Es un sitio **HTML estático** — no hay f
 - **SEO:** `sitemap.xml` y `robots.txt` — si añades o renombras una página, actualiza el sitemap.
 - **Funciones de servidor (`api/`):** la única excepción al "todo estático". `api/peak-lead.js` es una función Edge de Vercel preparada para avisar al instante de cada solicitud del formulario REVO Peak (Tally `A7eMNo`) por push gratuito (ntfy) o SMS (Twilio). **No está activada** (decisión de Eric, 25-sep-2026: con el email basta). Los avisos de leads van por email de Tally a luca@ y hello@revostudios.eu. Si algún día se quiere activar: webhook en Tally → Integrations → Webhooks → `https://www.revostudios.eu/api/peak-lead` con signing secret, y en Vercel las variables `TALLY_SIGNING_SECRET` + `NTFY_TOPIC` (push) o `TWILIO_*`/`SMS_TO` (SMS). Sin dependencias (usa `fetch`).
 
+## Desde qué sitio llega quien compra (`revo-procedencia.js`, 10-dic-2026)
+
+Mira en la primera página que abre la persona de dónde viene (Google, Instagram, ChatGPT…, o `directo`), lo recuerda mientras dure la pestaña y `experiencias.html` (ES/EN) y `revo-regalar.js` lo mandan con la compra a la Platform (campo `procedencia` de `/api/regalo`), que lo enseña en Experiencias → Canales → «La web». **Toda página nueva por la que se pueda entrar lo lleva, junto a `revo-cookies.js`.** Sin cookies, solo el nombre del sitio, y no se usa si la persona rechaza la analítica (dicho en `cookies.html`). `/navidad` guarda el sitio de origen (`rv_ref`) antes de saltar sola a `/en/navidad`: si se hace otro salto automático, hay que hacer lo mismo.
+
 ## Landing de captación «Tu caso» (`/tu-caso`)
 
 La página a la que llega quien pulsa el botón de un anuncio de Instagram (A/B contra el bot de WhatsApp, oct-2026). Dos preguntas y un resultado con su lección, sus terapias y la propuesta de la visita gratuita. Diseño y porqués: `~/code/revo-clinical/docs/landing-captacion-diseno.md`.

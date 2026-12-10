@@ -159,6 +159,8 @@
           ref: fd.get('botcheck') ? '1' : ''
         };
         if (c.enviarCanal && CANAL_OK.test(c.canal || '')) cuerpo.canal = c.canal;
+        // desde qué sitio llegó (revo-procedencia.js); sin dato no se manda nada
+        if (window.REVO.procedencia) cuerpo.procedencia = window.REVO.procedencia();
         apunte = fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
