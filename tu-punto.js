@@ -139,11 +139,27 @@
     var visto = Math.round(((window.scrollY || window.pageYOffset || 0) + window.innerHeight) / alto * 100);
     if (visto > scrollMax) scrollMax = Math.min(100, visto);
   }
+  /* 14-dic-2026 · Qué hizo con el aviso de cookies, en cada `tiempo` (Eric: «¿de verdad desde el móvil la gente no está
+     pulsando nada?»). Hasta hoy solo se sabía quién aceptaba (un segundo «abrio»), no quién rechazaba ni quién lo dejaba
+     abierto. Valores: «antes» (ya había elegido en otra visita) · «abierto» (no lo ha tocado) · «acepta» · «rechaza» ·
+     «configura» (eligió por partes) · «sin_aviso» (no se pintó). Ningún dato personal: solo la elección, en la visita. */
+  var avisoEstado = null;
+  function aviso() {
+    if (avisoEstado) return avisoEstado;
+    if (window.revoConsent) return 'antes';
+    return document.querySelector('.rc-banner') ? 'abierto' : 'sin_aviso';
+  }
+  document.addEventListener('revo:consent', function (ev) {
+    // Solo la elección de ESTA visita: el aviso aún está en la página cuando se elige (se quita medio segundo después).
+    if (!document.querySelector('.rc-banner')) return;
+    var d = (ev && ev.detail) || {};
+    avisoEstado = d.marketing && d.analytics ? 'acepta' : (!d.marketing && !d.analytics ? 'rechaza' : 'configura');
+  });
   function cierraPantalla() {
     if (!pant) return;
     medirScroll();
     var seg = Math.round((Date.now() - pantDesde) / 1000);
-    if (seg >= 1) evento('tiempo', { pantalla: pant, segundos: Math.min(seg, 3600), scroll: scrollMax });
+    if (seg >= 1) evento('tiempo', { pantalla: pant, segundos: Math.min(seg, 3600), scroll: scrollMax, aviso: aviso() });
     pant = null;
   }
   function abrePantalla(nombre) {
