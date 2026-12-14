@@ -23,14 +23,15 @@
   // con window.TU_PUNTO_MODO = 'oferta'). Cada una manda sus eventos con su nombre de página.
   var MODO = window.TU_PUNTO_MODO || '';
   var PAGINA = MODO === 'oferta' ? 'punto-de-partida' : 'tu-punto';
-  // EN PRUEBA (1-dic-2026): con «?hora=1» el día y la hora se eligen aquí (tu-punto-hora.js) y Momence se abre con todo
-  // puesto. Se recuerda en la pestaña para que sobreviva a la navegación. Mientras está en prueba, esa visita NO manda
-  // eventos a la Platform: son pruebas del equipo y no deben contar como visitas de los anuncios.
-  var HORA = false;
+  // Desde el 14-dic-2026 el día y la hora se eligen SIEMPRE aquí (tu-punto-hora.js) y Momence se abre después con todo
+  // puesto, solo para los datos (del 1 al 14-dic estuvo en prueba con «?hora=1»). Medido del 19-nov al 14-dic con el
+  // calendario de Momence: de 71 visitas de anuncio que pulsaban «Elegir día y hora», reservaban 8.
+  // «?hora=0» vuelve al calendario de Momence de siempre, por si algún día el selector falla.
+  var HORA = true;
   try {
-    if (/^(1|si)$/.test(new URLSearchParams(location.search).get('hora') || '')) sessionStorage.setItem('tp_hora', '1');
-    HORA = sessionStorage.getItem('tp_hora') === '1';
-  } catch (e) { HORA = false; }
+    if (/^(0|no)$/.test(new URLSearchParams(location.search).get('hora') || '')) HORA = false;
+    sessionStorage.removeItem('tp_hora');   // la marca de la prueba ya no se usa
+  } catch (e) {}
 
   /* ---------- parámetros del enlace ---------- */
   var params = new URLSearchParams(location.search);
@@ -100,7 +101,6 @@
 
   /* ---------- eventos ---------- */
   function evento(nombre, datos) {
-    if (HORA) return;   // visita de prueba (?hora=1): no cuenta
     var cuerpo = JSON.stringify({
       sesion: sesion,
       evento: nombre,
@@ -716,6 +716,23 @@
 
   function flota() { return '<div class="flota" id="flota"><div class="w">' + botonReservar('fijo', '') + '</div></div>'; }
 
+  /* Lo que se cuenta al pasar del selector a los datos de Momence: qué día (como fecha y como antelación) y a qué hora.
+     Sin datos personales. «hora: calendario» = no había horas o Momence no contestó y se abrió su calendario. */
+  function eligioHora(tema, desde, el) {
+    if (!el) return { tema: tema, desde: desde, hora: 'calendario' };
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    var dia = new Date(el.dia + 'T00:00:00');
+    var dias = Math.max(0, Math.round((dia - hoy) / 864e5));
+    return { tema: tema, desde: desde, dia: el.dia, hora: el.hora, dias: dias };
+  }
+  /* Para quien prefiere no rellenar el formulario de Momence: el WhatsApp del equipo con su día y su hora ya escritos. */
+  function enlaceWhatsAppHora(el) {
+    var base = String(C.WHATSAPP || '').split('?')[0];
+    if (!base) return '';
+    var texto = el && el.texto ? C.HORA.waMensaje.replace('{cuando}', el.texto) : C.HORA.waMensajeSin;
+    return base + '?text=' + encodeURIComponent(texto);
+  }
+
   function activaResultado(tema) {
     // Arriba: quien ha contestado vuelve a la tercera pregunta para elegir otra cosa; quien no, empieza las preguntas.
     var cambiar = app.querySelector('[data-cambiar]');
@@ -725,7 +742,7 @@
       evento('cambio_tema', { desde: tema });
       if (navegado && history.length > 1) history.back(); else ir('paso-3');
     });
-    // En prueba (?hora=1): las horas libres se piden ya, para que al pulsar salgan al momento.
+    // Las horas libres se piden ya, para que al pulsar salgan al momento.
     if (HORA && window.TuPuntoHora) window.TuPuntoHora.precarga(enlaceReserva());
     app.querySelectorAll('[data-reservar]').forEach(function (b) {
       // El evento sale por sendBeacon antes de saltar; Momence se abre en la misma pestaña.
@@ -738,12 +755,18 @@
           evento('pulso_reservar', datosAnuncio({ tema: tema, desde: desde }));
         }
         if (HORA && window.TuPuntoHora) {
-          // En prueba: primero el día y la hora aquí. El «pulso_reservar» sale al pulsar el botón, COMO HASTA AHORA
-          // (no al elegir la hora): así «cuántos pulsan reservar» se sigue pudiendo comparar con lo de antes, y la
-          // Platform sigue uniendo la reserva a la visita por «la cita se creó entre el pulso y la vuelta».
+          // Primero el día y la hora aquí. El «pulso_reservar» sale al pulsar el botón, COMO HASTA AHORA (no al elegir la
+          // hora): así «cuántos pulsan reservar» se sigue pudiendo comparar con lo de antes, y la Platform sigue uniendo
+          // la reserva a la visita por «la cita se creó entre el pulso y la vuelta». Al pasar a los datos de Momence sale
+          // «eligio_hora» (el paso que antes no se veía: de cada 9 que pulsaban, 8 se perdían en Momence).
           e.preventDefault();
           sale();
-          window.TuPuntoHora.abrir({ enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS, alIr: function () {} });
+          window.TuPuntoHora.abrir({
+            enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS,
+            alIr: function (url, el) { evento('eligio_hora', eligioHora(tema, desde, el)); },
+            whatsapp: function (el) { return enlaceWhatsAppHora(el); },
+            alWhatsapp: function () { evento('pulso_whatsapp', { tema: tema, desde: 'hora' }); }
+          });
           return;
         }
         b.setAttribute('href', enlaceReserva());

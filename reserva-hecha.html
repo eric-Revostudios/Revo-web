@@ -126,9 +126,6 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
   var sesion = null, avisado = null;
   try { sesion = sessionStorage.getItem('tp_sesion'); avisado = sessionStorage.getItem('tp_vuelta'); } catch (e) {}
   var deLanding = !!sesion && /^[a-z0-9]{8,64}$/.test(sesion);
-  // Prueba del equipo (?hora=1 en la landing, 1-dic-2026): se ve la página, pero no se avisa a la Platform.
-  var prueba = false;
-  try { prueba = sessionStorage.getItem('tp_hora') === '1'; } catch (e) {}
 
   // El texto de «Tu punto de partida» solo si es una cita Y la persona venía de la landing en esta pestaña:
   // Momence no dice qué cita es, y a quien reservó un masaje no se le habla de una valoración.
@@ -138,7 +135,7 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
   }
 
   // Aviso a la Platform, una vez por pestaña. No es una conversión: solo dice «esta visita volvió de Momence».
-  if (!deLanding || !tipo || avisado || prueba) return;
+  if (!deLanding || !tipo || avisado) return;
   var ads = {};
   try { ads = JSON.parse(sessionStorage.getItem('tp_ads') || '{}') || {}; } catch (e) {}
   var mk = false;

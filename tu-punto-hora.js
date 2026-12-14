@@ -1,5 +1,6 @@
 /* Elegir día y hora dentro de la landing «Tu punto de partida» (/tu-punto y /punto-de-partida). Sin dependencias.
-   EN PRUEBA (1-dic-2026): solo se enciende con «?hora=1» en el enlace (tu-punto.js decide cuándo llamarlo).
+   Para todos desde el 14-dic-2026 (del 1 al 14-dic, en prueba con «?hora=1»). tu-punto.js decide cuándo llamarlo
+   («?hora=0» lo apaga y vuelve al calendario de Momence).
 
    Por qué existe: en la reserva doble de Momence la persona puede tocar la tarjeta «Servicios», quitar una de las dos
    citas o añadir otra, y Momence no deja bloquearla. Si el día y la hora se eligen aquí, Momence se abre con las dos
@@ -156,12 +157,15 @@
     }
 
     function pintaDias() {
+      // «Hoy» y «Mañana» en vez del día de la semana: es lo primero que busca quien quiere venir pronto.
+      var hoy = claveDia(new Date()), manana = claveDia(new Date(Date.now() + 864e5));
       var tiras = dias.map(function (d, i) {
+        var nombre = d.clave === hoy ? T.hoy : d.clave === manana ? T.mananaDia : limpio(fSemana.format(d.fecha));
         return '<button type="button" class="hora-dia" role="tab" aria-selected="' + (i === diaSel) + '" data-dia="' + i + '">' +
-          '<span class="s">' + limpio(fSemana.format(d.fecha)) + '</span><b>' + +d.clave.slice(8) + '</b><span class="m">' + limpio(fMes.format(d.fecha)) + '</span></button>';
+          '<span class="s">' + esc(nombre) + '</span><b>' + +d.clave.slice(8) + '</b><span class="m">' + limpio(fMes.format(d.fecha)) + '</span></button>';
       }).join('');
       var d = dias[diaSel];
-      var manana = d.horas.filter(function (h) { return h.hora < '14:00'; }), tarde = d.horas.filter(function (h) { return h.hora >= '14:00'; });
+      var porLaManana = d.horas.filter(function (h) { return h.hora < '14:00'; }), tarde = d.horas.filter(function (h) { return h.hora >= '14:00'; });
       function grupo(nombre, lista) {
         if (!lista.length) return '';
         return '<div class="hora-grupo"><p class="hora-g">' + esc(nombre) + '</p><div class="hora-rejilla">' +
@@ -169,7 +173,7 @@
           '</div></div>';
       }
       cuerpo.innerHTML = '<div class="hora-dias" role="tablist">' + tiras + '</div>' +
-        '<p class="hora-hoy">' + esc(fSemanaLarga.format(d.fecha)) + '</p>' + grupo(T.manana, manana) + grupo(T.tarde, tarde);
+        '<p class="hora-hoy">' + esc(fSemanaLarga.format(d.fecha)) + '</p>' + grupo(T.manana, porLaManana) + grupo(T.tarde, tarde);
     }
 
     cuerpo.addEventListener('click', function (e) {
@@ -179,7 +183,7 @@
       if (!h) return;
       var v = h.getAttribute('data-h');
       eligioDia = true;
-      dias[diaSel].horas.forEach(function (x) { if (x.valor === v) elegido = { valor: v, fecha: x.fecha, hora: x.hora, dia: dias[diaSel].clave }; });
+      dias[diaSel].horas.forEach(function (x) { if (x.valor === v) elegido = { valor: v, fecha: x.fecha, hora: x.hora, dia: dias[diaSel].clave, texto: fSemanaLarga.format(x.fecha).replace(',', '') + ' a las ' + x.hora }; });
       cuerpo.querySelectorAll('[data-h]').forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-h') === v)); });
       var f = fSemanaLarga.format(elegido.fecha);
       pie.querySelector('.hora-elegida').innerHTML = esc(f.charAt(0).toUpperCase() + f.slice(1)) + ' · <b>' + elegido.hora + '</b>';
@@ -214,7 +218,7 @@
         u.searchParams.set('time', e.valor);
         var final = u.toString();
         op.alIr(final, e);
-        momence(final);
+        momence(final, e);
       };
       setTimeout(function () { sigue(null); }, 4000);
       pideSemana(datos, new Date(e.fecha.getTime() - 60000), new Date(e.fecha.getTime() + 60000))   // pideSemana ya alarga el final
@@ -244,12 +248,17 @@
        su página, hay que volver a medir (corte y alto).
        Al reservar, Momence carga /reserva-hecha DENTRO del marco y esa página salta sola a la pantalla entera. */
     var MEDIDAS = { movil: { ancho: 375, corte: 596, alto: 1900 }, ordenador: { ancho: 600, corte: 553, alto: 1700 } };
-    function momence(url) {
+    function momence(url, el) {
+      // Quien no quiere rellenar el formulario de Momence puede pedir esa misma hora por WhatsApp (el equipo la reserva).
+      var wa = '';
+      try { wa = op.whatsapp ? op.whatsapp(el) : ''; } catch (e) { wa = ''; }
       titulo.textContent = T.titulo2;
       atras.hidden = false;
       marco.innerHTML = '<p class="hora-aviso hora-cargando"><span class="hora-gira" aria-hidden="true"></span>' + esc(T.preparando) + '</p>' +
         '<div class="hora-scroll"><div class="hora-lienzo"></div></div>' +
-        '<p class="hora-fuera">' + esc(T.noCarga) + ' <a href="' + esc(url) + '" target="_top">' + esc(T.abrirFuera) + '</a></p>';
+        '<p class="hora-fuera">' +
+          (wa ? '<a class="hora-wa" href="' + esc(wa) + '" target="_blank" rel="noopener" data-wa-hora>' + esc(T.waEnlace) + '</a><br>' : '') +
+          esc(T.noCarga) + ' <a href="' + esc(url) + '" target="_top">' + esc(T.abrirFuera) + '</a></p>';
       marco.hidden = false;
       tarjeta.classList.add('en-momence');
       var lienzo = marco.querySelector('.hora-lienzo');
@@ -271,6 +280,8 @@
       fr.addEventListener('load', function () { setTimeout(listo, 4000); });
       setTimeout(listo, 10000);
       lienzo.appendChild(fr);
+      var aWa = marco.querySelector('[data-wa-hora]');
+      if (aWa && op.alWhatsapp) aWa.addEventListener('click', function () { try { op.alWhatsapp(el); } catch (e) {} });
       try { titulo.focus({ preventScroll: true }); } catch (e) {}
     }
     atras.addEventListener('click', function () {

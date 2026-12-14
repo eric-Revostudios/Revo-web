@@ -27,14 +27,16 @@ window.TU_PUNTO = {
   /* WhatsApp del equipo, con el mensaje ya escrito. */
   WHATSAPP: 'https://wa.me/34613505881?text=' + encodeURIComponent('Hola, quiero reservar mi punto de partida en REVO.'),
 
-  /* El día y la hora se eligen en la página (EN PRUEBA desde el 1-dic-2026: solo con «?hora=1» en el enlace; la lógica
-     en tu-punto-hora.js). Momence se abre después con las dos citas y la hora ya puestas, y solo pide los datos. */
+  /* El día y la hora se eligen en la página (para todos desde el 14-dic-2026; la lógica en tu-punto-hora.js). Momence se
+     abre después con las dos citas y la hora ya puestas, y solo pide los datos. */
   HORA: {
     rotulo: 'Tu punto de partida',
     titulo: 'Elige día y hora',
     cargando: 'Buscando horas libres…',
     manana: 'Mañana',
     tarde: 'Tarde',
+    hoy: 'Hoy',
+    mananaDia: 'Mañana',
     continuar: 'Continuar',
     despues: 'Después solo te pedimos tus datos para confirmarla.',
     cerrar: 'Cerrar',
@@ -48,7 +50,11 @@ window.TU_PUNTO = {
     noCarga: '¿No se carga?',
     abrirFuera: 'Ábrelo en una página aparte',
     comprobando: 'Comprobando…',
-    ocupada: 'Esa hora se acaba de ocupar. Elige otra, por favor.'
+    ocupada: 'Esa hora se acaba de ocupar. Elige otra, por favor.',
+    /* al pie de los datos: la misma hora, pedida por WhatsApp */
+    waEnlace: '¿Prefieres reservarla por WhatsApp?',
+    waMensaje: 'Hola, quiero reservar mi punto de partida el {cuando}.',
+    waMensajeSin: 'Hola, quiero reservar mi punto de partida en REVO.'
   },
 
   TEXTOS: {

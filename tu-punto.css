@@ -819,6 +819,8 @@ html.hora-abierta, html.hora-abierta body{ overflow:hidden; }
 .hora-marco.listo .hora-cargando{ display:none; }
 .hora-fuera{ flex:none; order:2; padding:9px 22px 11px; font-size:12.5px; line-height:1.4; text-align:center; color:var(--tinta-3); border-top:1px solid var(--raya); }
 .hora-fuera a{ color:var(--tinta-2); text-underline-offset:3px; }
+/* 14-dic-2026: la misma hora, pedida por WhatsApp. Más visible que «¿No se carga?», pero sin competir con «Reservar». */
+.hora-fuera .hora-wa{ display:inline-block; margin-bottom:5px; font-size:13.5px; font-weight:500; color:var(--azul-texto); }
 
 @media (min-width:760px){
   .hora-capa{ align-items:center; padding:32px; }

@@ -28,6 +28,8 @@ const EVENTOS = new Set([
   'pulso_whatsapp',
   'cambio_tema',
   'volvio_reserva',
+  // 14-dic-2026: pasó del selector de día y hora de la landing a los datos de Momence
+  'eligio_hora',
 ]);
 
 export default async function handler(request, context) {
