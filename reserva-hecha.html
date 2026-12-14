@@ -51,6 +51,7 @@ p{ margin:0 0 14px; color:var(--luz-2); }
 .bloque{ margin-top:28px; padding-top:22px; border-top:1px solid var(--raya); }
 h2{ margin:0 0 8px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--luz-3); font-weight:500; }
 .fuerte{ color:var(--luz); }
+.enlace{ color:var(--azul-claro); text-underline-offset:4px; }
 .boton{ display:flex; align-items:center; justify-content:center; min-height:60px; margin-top:34px; padding:14px 28px; border-radius:999px; background:var(--luz); color:var(--noche); font-weight:600; text-decoration:none; }
 .boton:hover{ background:#fff; }
 .boton:focus-visible{ outline:2px solid var(--azul-claro); outline-offset:4px; }
@@ -70,7 +71,13 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
   <!-- Una cita. -->
   <section id="cita" hidden>
     <h1>Tu cita está <em>reservada.</em></h1>
-    <p>Te hemos enviado la confirmación por correo, con el día y la hora.</p>
+    <p>Te hemos enviado la confirmación por correo, con el día y la hora. Antes de la cita te lo recordaremos por WhatsApp.</p>
+    <!-- 14-dic-2026: dónde es, a la vista (de 8 reservas de la landing, 3 no vinieron). -->
+    <div class="bloque">
+      <h2>Dónde</h2>
+      <p class="fuerte">Carrer de Ferran Agulló 24, Turó Park · Barcelona</p>
+      <p><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=REVO+Studios+Carrer+de+Ferran+Agull%C3%B3+24+Barcelona" target="_blank" rel="noopener">Cómo llegar</a></p>
+    </div>
     <div class="bloque">
       <h2>Qué va a pasar ese día</h2>
       <p>Vas a conocer el estudio con calma y a sentarte con nuestro equipo médico. Son 45 minutos. Sales sabiendo desde dónde partes y qué tendría sentido para ti.</p>
