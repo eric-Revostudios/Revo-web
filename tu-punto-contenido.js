@@ -266,25 +266,29 @@ window.TU_PUNTO = {
        edad como curiosidad, y nadie quiere saber la edad de su cuerpo porque sí: quiere sentirse mejor. Este empieza
        por lo que la persona quiere y nombra la oferta. Además promete lo MISMO que /tu-punto («volver a sentirte
        al 100 %»): así lo único que cambia entre la A y la B es preguntar o no preguntar. No volver a los de la edad.
-       Con «icp5» en el anuncio dice «Seguir sintiéndote», igual que la A.
-       Si se cambia, se cambia también en punto-de-partida.html. */
+       Con «icp5» en el anuncio (y desde el 14-dic, con los anuncios 05) dice «Seguir sintiéndote», igual que la A y
+       que el final del anuncio 05a de la doctora («…a seguir sintiéndote al 100 %»).
+       Los tres titulares, si se cambian, se cambian también en punto-de-partida.html (el script que va tras la portada). */
     heroTitulo: 'Volver a sentirte al 100&nbsp;% <em>empieza por conocer tu edad biológica.</em>',
     heroTituloIcp5: 'Seguir sintiéndote al 100&nbsp;% <em>empieza por conocer tu edad biológica.</em>',
-    /* 14-dic-2026 · A quien viene de un anuncio de estrés y peor descanso (guiones 02a y 02b), el estrés: también se
-       mide (índice de estrés). El resto de la portada es la misma. */
-    heroTituloEstres: 'Volver a sentirte al 100&nbsp;% <em>empieza por medir tu estrés.</em>',
+    /* 14-dic-2026 · Anuncios 02. El 02b_corto (tres de cada cuatro visitas en diciembre) NO habla de estrés: una miembro
+       cuenta que trabaja sentada todo el día y viene al salir, dos o tres veces por semana; Luca explica la primera
+       visita; y acaba con «Descubre qué terapias pueden ayudarte a volver a sentirte al 100 %». La portada empieza por
+       esa misma frase: lo último que leyó antes de tocar. (Por la mañana se le puso «empieza por medir tu estrés»,
+       sacado del guion largo; con el vídeo delante, no era lo que dice.) */
+    heroTitulo02: 'Descubre qué terapias pueden ayudarte a <em>volver a sentirte al 100&nbsp;%.</em>',
+    heroSub02: 'En {m} minutos medimos tu edad biológica y tu estrés, en REVO (Turó Park). Sales con las terapias que te recomienda nuestro equipo médico.',
     /* 14-dic-2026 · Lo que se lleva, dicho arriba (antes: «45 minutos, con acompañamiento médico»). Sale el informe de
        su valoración con «Por dónde empezar»: las terapias que le recomienda la doctora (docs/punto-partida.md de la
        Platform). «Equipo médico» y no su nombre: captación en frío (revo-tono). Los minutos van en el pie. */
     heroSub: 'Te invitamos a medirla en REVO, en Turó Park (Barcelona). Sales con tu informe y las terapias que te recomienda nuestro equipo médico.',
-    heroSubEstres: 'Te invitamos a medirlo en REVO, en Turó Park (Barcelona). Sales con tu informe y las terapias que te recomienda nuestro equipo médico.',
     /* 14-dic-2026 · Antes «45 minutos · Sin compromiso · Valorada en 100 €»: en el móvil de Instagram es lo único que se
        lee bajo el botón, y «valorada en 100 €» parece un precio. El valor sigue en la tarjeta de la invitación. */
     heroPie: 'Sin coste · {m} minutos · Sin compromiso',
     /* Google, 14-dic-2026: 4,9 con 53 reseñas (la ficha de REVO Studios en Google Maps). Si cambia, se cambia aquí. */
     heroGoogle: '4,9 en Google · 53 reseñas',
 
-    /* 01 · el porcentaje y lo que harías con lo que falta */
+    /* 03 · el porcentaje y lo que harías con lo que falta (hasta el 14-dic-2026 iba 01: ahora la invitación va primero) */
     cienRotulo: 'Cómo estás hoy',
     cienTitulo: 'Sentirse bien <em>no es estar al 100&nbsp;%</em>',
     cienTexto: 'Casi nadie diría que está mal. Pero si te preguntaran a qué porcentaje estás hoy, es probable que no dijeras cien.',
@@ -303,17 +307,17 @@ window.TU_PUNTO = {
     ],
     notasCierre: 'Parecen cosas distintas. Casi siempre tienen algo en común.',
 
-    /* 02 · lo que hay detrás, y por qué cuidarse no basta para saberlo */
+    /* 04 · lo que hay detrás, y por qué cuidarse no basta para saberlo */
     detrasRotulo: 'Lo que hay detrás',
     detrasMas: 'Cuando pasa demasiado tiempo en activación, se nota: en cómo duermes, en la energía, en la cabeza y en cómo se recupera el cuerpo. Ocurre tan poco a poco que se acaba dando por normal.',
     cuidas: 'Y le pasa también a quien se cuida. Puedes entrenar, cuidar lo que comes y dormir tus horas, y que tu sistema nervioso siga en alerta. Desde dentro no se nota.',
 
-    /* 03 · se puede medir */
+    /* 05 · se puede medir */
     medirRotulo: 'Lo que vas a saber',
     medirTitulo: 'Y se puede <em>medir</em>',
     medirPorque: 'Con una lectura de la variabilidad de tu pulso, en reposo, se ve cuánta carga lleva tu sistema nervioso, cómo se recupera y cuánta energía tiene disponible.',
 
-    /* 04 · para qué sirve el dato: el plan, y de qué está hecho. Las terapias salen aquí y solo aquí: nombre, foto
+    /* 06 · para qué sirve el dato: el plan, y de qué está hecho. Las terapias salen aquí y solo aquí: nombre, foto
        y qué es, sin explicar ninguna (eso lo hace /tu-punto). Cifras de revo-tono (datos.md). */
     planRotulo: 'Para qué sirve',
     planTitulo: 'Con ese dato, <em>un plan para ti</em>',
@@ -327,7 +331,7 @@ window.TU_PUNTO = {
     ],
     planCierre: 'Cuáles tienen sentido para ti, y con qué frecuencia, depende de cómo estés hoy. Por eso se empieza midiendo.',
 
-    /* 05 · la invitación. `porque` contesta a «¿y por qué me invitáis?» sin palabras de oferta. */
+    /* 01 · la invitación, justo después de la portada desde el 14-dic-2026. `porque` contesta a «¿y por qué me invitáis?» sin palabras de oferta. */
     invitaRotulo: 'Tu punto de partida',
     porque: 'Preferimos que conozcas REVO midiendo algo tuyo que leyendo sobre nosotros. Por eso la valoración corre de nuestra cuenta.',
     para: 'Para saber desde dónde empiezas.'

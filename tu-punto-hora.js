@@ -61,12 +61,14 @@
   function limpio(s) { return s.replace(/\.$/, ''); }
 
   // Los huecos libres, por día (hora de Madrid) y, de cada media hora, solo el primero.
+  // 14-dic-2026 · Solo desde una hora después de ahora (antes, 5 minutos: a las 12:46 se ofrecía las 12:50). Llegar a
+  // Turó Park en cuatro minutos no es posible, y el equipo no vería la reserva a tiempo para recibir a la persona.
   function ordena(huecos) {
     var ahora = Date.now(), dias = {}, orden = [];
     huecos.forEach(function (h) {
       if (!h || h.isTaken || h.isCutOff || h.isAvailableForSelectedStaffIds === false) return;
       var f = new Date(h.value);
-      if (isNaN(f) || f.getTime() < ahora + 5 * 60000) return;
+      if (isNaN(f) || f.getTime() < ahora + 60 * 60000) return;
       var dia = claveDia(f), hh = hora(f), media = hh.slice(0, 2) + (+hh.slice(3) < 30 ? 'a' : 'b');
       if (!dias[dia]) { dias[dia] = { clave: dia, fecha: f, medias: {} }; orden.push(dia); }
       var ya = dias[dia].medias[media];

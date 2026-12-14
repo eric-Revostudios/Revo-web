@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-rc-corto>
 <head>
 <meta charset="UTF-8" />
 <script src="revo-pixel.js" defer></script>
@@ -58,6 +58,23 @@
       </div>
     </div></div></div>
   </section>
+  <!-- 14-dic-2026 · El titular según el anuncio, ANTES de que se vea la portada (sin esto, quien viene de un anuncio 02
+       leía un titular y al cargar el JavaScript le cambiaba por otro). Las mismas frases que TU_PUNTO.OFERTA
+       (heroTitulo02 y heroSub02, heroTituloIcp5): si se cambian allí, se cambian aquí. El número del anuncio es el
+       primero de utm_content («02b_corto» → 2) o el de «icp2». -->
+  <script>(function () {
+    try {
+      var u = new URLSearchParams(location.search).get('utm_content') || '';
+      var m = u.match(/icp(\d+)/i) || u.match(/^0?([1-6])[ab]?[_-]/i), n = m ? parseInt(m[1], 10) : 0;
+      var t = document.querySelector('.oferta-hero .t1'), s = document.querySelector('.oferta-hero .sub1');
+      if (!t || !s) return;
+      if (n === 5) t.innerHTML = 'Seguir sintiéndote al 100&nbsp;% <em>empieza por conocer tu edad biológica.</em>';
+      if (n === 2) {
+        t.innerHTML = 'Descubre qué terapias pueden ayudarte a <em>volver a sentirte al 100&nbsp;%.</em>';
+        s.textContent = 'En 45 minutos medimos tu edad biológica y tu estrés, en REVO (Turó Park). Sales con las terapias que te recomienda nuestro equipo médico.';
+      }
+    } catch (e) {}
+  })();</script>
 </main>
 </body>
 </html>

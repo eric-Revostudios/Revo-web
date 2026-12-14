@@ -38,14 +38,19 @@
   var utmContent = (params.get('utm_content') || '').slice(0, 120);
   var utmSource = (params.get('utm_source') || '').slice(0, 60);
   // Perfil del anuncio: «icp1», «icp2»… en cualquier parte de utm_content (la misma norma que /punto-de-partida).
-  var icp = utmContent.match(/icp(\d+)/i);
+  // 14-dic-2026 · Los anuncios de ahora se llaman por su guion («02b_corto», «05a_largo»: REVO_12_guiones_por_ICP) y el
+  // número del guion ES el del perfil (01 cambios hormonales · 02 estrés y descanso · 03 dolor · 04 deporte · 05
+  // longevidad · 06 cuidado premium, el mismo orden que icp1…icp6). Sin esto, con los nombres nuevos ningún anuncio
+  // tenía perfil y los de longevidad (05) no veían su titular «Seguir sintiéndote».
+  var icp = utmContent.match(/icp(\d+)/i) || utmContent.match(/^0?([1-6])[ab]?[_-]/i);
   var perfil = icp ? 'icp' + parseInt(icp[1], 10) : '';
   var paraAnuncio = (C.PERFILES && C.PERFILES[perfil]) || '';
-  // 14-dic-2026 · Los anuncios se llaman por su guion: «02a_corto», «05b_largo»… (REVO_12_guiones_por_ICP). Los 02 son
-  // los del perfil «profesional con estrés y peor descanso» («El trabajo termina a las siete. A veces, la cabeza sigue
-  // hasta las dos»): a esos la portada de la B les habla del estrés, que también se mide. Del 19-nov al 14-dic, 02b
-  // se llevó el 59 % de las visitas de la B y era el que menos hacía pulsar (3,3 %, frente al 9,9 % de 05b).
-  var estres = perfil === 'icp2' || /^0?2[ab]?[_-]/i.test(utmContent);
+  // 14-dic-2026 · Los anuncios 02. El que más trae (02b_corto, tres de cada cuatro visitas en diciembre) es una miembro
+  // que viene al salir de trabajar y Luca explicando la primera visita, y acaba con «Descubre qué terapias pueden
+  // ayudarte a volver a sentirte al 100 %»: la portada de la B continúa esa frase (visto en el vídeo, 14-dic; por la
+  // mañana se le puso un titular de estrés sacado del guion largo, que el anuncio corto no dice). Del 19-nov al 14-dic,
+  // 02b era el que menos hacía pulsar (3,3 %, frente al 9,9 % de 05b).
+  var anuncio02 = perfil === 'icp2';
   var areaAnuncio = (C.PERFIL_AREA && C.PERFIL_AREA[perfil]) || C.AREA_SIN_PERFIL;
 
   /* ---------- de qué anuncio viene: solo una lista cerrada de parámetros ----------
@@ -185,8 +190,10 @@
   function fondo(visible) {
     document.body.classList.toggle('con-fondo', visible);
     if (!video) return;
+    // Con ahorro de datos o una conexión lenta (3G o menos) no se carga: se queda la foto. El vídeo del móvil pesa
+    // 1,7 MB y la imagen animada 0,45 MB, y en el navegador de Instagram competían con las horas libres y el botón.
     var ahorro = false;
-    try { ahorro = !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+    try { ahorro = !!(navigator.connection && (navigator.connection.saveData || /(^|-)(2|3)g$/.test(navigator.connection.effectiveType || ''))); } catch (e) {}
     if (ahorro) return;
     function suena() {
       if (!document.body.classList.contains('con-fondo') || !video.paused) return;
@@ -201,19 +208,24 @@
         video.muted = true; video.defaultMuted = true;
         video.setAttribute('muted', ''); video.setAttribute('autoplay', '');
         video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
-        var ancho = window.matchMedia('(min-width: 900px)').matches;
+        var ancho = window.matchMedia('(min-width: 900px)').matches, caja = video.parentNode, anim = null;
         if (!ancho) {
           // Móvil: debajo va la versión animada (imagen en movimiento) y el vídeo solo se enseña cuando corre.
           // Con el ahorro de batería el iPhone no arranca ningún vídeo, pero la imagen animada sí se mueve.
-          var caja = video.parentNode, anim = new Image();
-          anim.className = 'anim'; anim.alt = ''; anim.decoding = 'async'; anim.src = FOTO + 'hero-anim-mobile.webp';
-          caja.insertBefore(anim, video); caja.classList.add('con-anim');
-          video.removeAttribute('poster');
+          anim = new Image();
+          anim.className = 'anim'; anim.alt = ''; anim.decoding = 'async';
           video.addEventListener('playing', function () { video.classList.add('va'); });
           video.addEventListener('pause', function () { video.classList.remove('va'); });
         }
-        video.src = FOTO + (ancho ? 'hero-video-1080.mp4' : 'hero-video-mobile.mp4');
-        try { video.load(); } catch (e) {}
+        // 14-dic-2026 · El vídeo (y en el móvil la imagen animada) se pide cuando la página ya ha cargado, y un poco
+        // después: hasta entonces se ve la foto de portada, que va precargada. Antes se pedía al pintar la portada.
+        var pide = function () {
+          if (anim) { anim.src = FOTO + 'hero-anim-mobile.webp'; caja.insertBefore(anim, video); caja.classList.add('con-anim'); video.removeAttribute('poster'); }
+          video.src = FOTO + (ancho ? 'hero-video-1080.mp4' : 'hero-video-mobile.mp4');
+          try { video.load(); } catch (e) {}
+        };
+        if (document.readyState === 'complete') setTimeout(pide, 900);
+        else window.addEventListener('load', function () { setTimeout(pide, 900); });
         video.addEventListener('loadedmetadata', suena); video.addEventListener('canplay', suena);
         ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, suena, { passive: true }); });
         document.addEventListener('visibilitychange', suena);
@@ -871,11 +883,15 @@
   }
 
   /* ---------- /punto-de-partida: la landing solo de oferta ----------
-     Una sola página, sin preguntas. Da escritas, y en el mismo orden, las conclusiones a las que /tu-punto lleva
-     preguntando (el porqué de cada tramo está en la cabecera de TU_PUNTO.OFERTA):
-     la oferta con el vídeo detrás → 01 sentirse bien no es estar al 100 % (y los seis deseos) → 02 el sistema
-     nervioso autónomo (y por qué cuidarse no basta para saberlo) → 03 se puede medir → 04 con ese dato, un plan
-     (las terapias, en una sola pantalla) → 05 la invitación → miembros, equipo y dudas.
+     Una sola página, sin preguntas. Da escritas las conclusiones a las que /tu-punto lleva preguntando (el porqué de
+     cada tramo está en la cabecera de TU_PUNTO.OFERTA).
+     ORDEN desde el 14-dic-2026, «la oferta primero»: la portada con el vídeo detrás → 01 la invitación (qué te llevas,
+     por qué corre de nuestra cuenta y los cuatro pasos de la visita) → 02 miembros, equipo y estudio → 03 sentirse
+     bien no es estar al 100 % → 04 el sistema nervioso autónomo → 05 se puede medir → 06 con ese dato, un plan → 07
+     dudas. Antes la invitación iba quinta, en la mitad de la página (a 4.770 px de 11.000 en el móvil), y solo la
+     veía el 7 % de las visitas de anuncio (73 de 992 desde el 25-nov); el 84 % no bajaba del 15 % de la página. Y era
+     lo que más reservas traía: de 11 que pulsaron desde la invitación o sus pasos, 5 reservaron; desde el botón de
+     la portada, 1 de unos 40. La historia (03-06) se queda entera, después, para quien quiera entenderlo.
      Para la medición es una sola pantalla («inicio»), como la landing anterior de esta dirección. */
   function oferta() {
     var O = C.OFERTA, m = C.MINUTOS;
@@ -883,45 +899,48 @@
     S.area = null; sinContestar = true;
     fondo(true);
     var hero = '<section class="escena grano primera oferta-hero" style="--f:.6"><div class="sombra"></div><div class="aurora"></div>' + cab() +
-      '<div class="w escena-w"><div class="lado-izq"><div class="cuerpo entra">' +
+      // 14-dic-2026 · Sin la entrada borrosa (`entra`) en la portada: el titular y la frase ya están en el HTML y se ven
+      // al momento; al pintarlos otra vez aquí se emborronaban un segundo. Solo aparecen suaves lo que el HTML no trae
+      // (el gráfico y el botón).
+      '<div class="w escena-w"><div class="lado-izq"><div class="cuerpo">' +
         '<div class="arriba"><p class="ojo">' + O.heroOjo + '</p>' +
-          '<h1 class="t1" data-titulo>' + (perfil === 'icp5' ? O.heroTituloIcp5 : estres ? O.heroTituloEstres : O.heroTitulo) + '</h1>' +
-          '<p class="sub1">' + (estres ? O.heroSubEstres : O.heroSub).replace('{m}', m) + '</p></div>' +
-        '<div class="edades" aria-hidden="true"><p class="edades-cab"><span>' + T.ejeBio + '</span><b>' + T.ejeEstado + '</b></p>' +
+          '<h1 class="t1" data-titulo>' + (perfil === 'icp5' ? O.heroTituloIcp5 : anuncio02 ? O.heroTitulo02 : O.heroTitulo) + '</h1>' +
+          '<p class="sub1">' + (anuncio02 ? O.heroSub02 : O.heroSub).replace('{m}', m) + '</p></div>' +
+        '<div class="edades aparece" aria-hidden="true"><p class="edades-cab"><span>' + T.ejeBio + '</span><b>' + T.ejeEstado + '</b></p>' +
           '<div class="eje"><i class="linea"></i><i class="centro"></i><i class="bio"><span>?</span></i></div>' +
           '<p class="eje-pie"><span>' + T.ejeMenos + '</span><span>' + T.ejeTu + '</span><span>' + T.ejeMas + '</span></p></div>' +
-        '<div class="abajo">' + botonReservar('cabecera', 'boton--luz') +
+        '<div class="abajo aparece">' + botonReservar('cabecera', 'boton--luz') +
           '<p class="mini hero-pie">' + O.heroPie.replace('{m}', m) + '</p>' +
           '<p class="pronto" data-pronto hidden></p>' +
           '<p class="hero-google"><span aria-hidden="true">★</span> ' + O.heroGoogle + '</p></div>' +
       '</div></div></div></section>';
-    // 01 · el porcentaje (la primera pregunta de la A, dicha y no preguntada) y los seis deseos (la tercera).
-    var notas = '<section class="sec papel" id="notas"><div class="w pila pila--l">' +
-      '<div class="pila medio">' + rotulo(1, O.cienRotulo) + '<h2 class="t2">' + O.cienTitulo + '</h2>' +
+    // 03 · el porcentaje (la primera pregunta de la A, dicha y no preguntada) y los seis deseos (la tercera).
+    var notas = '<section class="sec papel velado" id="notas"><div class="w pila pila--l">' +
+      '<div class="pila medio">' + rotulo(3, O.cienRotulo) + '<h2 class="t2">' + O.cienTitulo + '</h2>' +
         '<p class="texto grande">' + O.cienTexto + '</p></div>' +
       '<div class="cien" aria-hidden="true"><div class="cien-linea"><i class="hecho"></i><i class="falta"></i><i class="punto"></i></div>' +
         '<p class="cien-pie"><span class="hoy">' + O.cienHoy + '</span><b>' + O.cienFalta + '</b><span class="tope">' + O.cienTope + '</span></p></div>' +
       '<div class="pila"><p class="texto grande nervio">' + O.notasEntrada + '</p>' +
         '<ul class="notas">' + O.notas.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
       '<p class="texto grande nervio">' + O.notasCierre + '</p></div></section>';
-    // 02 · lo que hay detrás, y la segunda pregunta de la A (cómo te cuidas) como motivo para medir.
-    var detras = '<section class="sec alba grano" id="detras"><div class="w"><div class="pila porque">' + rotulo(2, O.detrasRotulo) +
+    // 04 · lo que hay detrás, y la segunda pregunta de la A (cómo te cuidas) como motivo para medir.
+    var detras = '<section class="sec alba grano" id="detras"><div class="w"><div class="pila porque">' + rotulo(4, O.detrasRotulo) +
       '<h2 class="t2">' + T.detrasTitulo + '</h2>' +
       '<p class="entrada">' + T.detrasTexto + '</p>' +
       '<div class="modos" aria-hidden="true"><span>' + T.modoA + '</span><i><b></b></i><span>' + T.modoB + '</span></div>' +
       '<p class="texto">' + O.detrasMas + '</p>' +
       '<p class="entrada cuidas">' + O.cuidas + '</p></div></div></section>';
-    // 03 · se puede medir: cómo, qué número sale y las tres lecturas.
-    var medir = '<section class="sec papel" id="medir"><div class="w pila pila--l">' +
-      '<div class="pila medio">' + rotulo(3, O.medirRotulo) + '<h2 class="t2">' + O.medirTitulo + '</h2>' +
+    // 05 · se puede medir: cómo, qué número sale y las tres lecturas.
+    var medir = '<section class="sec papel velado" id="medir"><div class="w pila pila--l">' +
+      '<div class="pila medio">' + rotulo(5, O.medirRotulo) + '<h2 class="t2">' + O.medirTitulo + '</h2>' +
         '<p class="texto grande nervio">' + O.medirPorque + '</p>' +
         '<p class="texto grande">' + T.medirQue + '</p></div>' +
       '<div class="pila sabras-caja"><ul class="sabras">' +
         C.FICHA.map(function (x) { return '<li><h3>' + x[0] + '</h3><p class="texto">' + x[2] + '</p></li>'; }).join('') +
       '</ul><p class="texto sabras-pie">' + T.sabrasPie + '</p></div></div></section>';
-    // 04 · para qué sirve el dato: el plan. Las terapias, solo con su nombre, su foto y qué son.
-    var plan = '<section class="sec papel velado" id="plan"><div class="w pila pila--l">' +
-      '<div class="pila medio">' + rotulo(4, O.planRotulo) + '<h2 class="t2">' + O.planTitulo + '</h2>' +
+    // 06 · para qué sirve el dato: el plan. Las terapias, solo con su nombre, su foto y qué son.
+    var plan = '<section class="sec papel" id="plan"><div class="w pila pila--l">' +
+      '<div class="pila medio">' + rotulo(6, O.planRotulo) + '<h2 class="t2">' + O.planTitulo + '</h2>' +
         '<p class="texto grande nervio">' + O.planCambia + '</p>' +
         '<p class="texto grande">' + O.planTexto + '</p></div>' +
       '<ul class="tiras">' + O.terapias.map(function (x) {
@@ -929,7 +948,7 @@
           '<div><h3>' + x[0] + '</h3><p>' + x[1] + '</p></div></li>';
       }).join('') + '</ul>' +
       '<p class="texto grande nervio medio">' + O.planCierre + '</p></div></section>';
-    pinta(hero + notas + detras + medir + plan + secInvitacion(5, paraAnuncio || O.para) + secConfianza(6) + secDudas(7) + secFinal() + flota());
+    pinta(hero + secInvitacion(1, paraAnuncio || O.para) + secConfianza(2) + notas + detras + medir + plan + secDudas(7) + secFinal() + flota());
     evento('eligio_tema', { tema: 'directo' });
     evento('vio_resultado', { tema: 'directo' });
     activaResultado('directo');

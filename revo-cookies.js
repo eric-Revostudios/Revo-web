@@ -17,6 +17,8 @@
     ? {
         title: "Cookies",
         body: "We use cookies to improve your experience and show you relevant content. It only takes a tap.",
+        bodyShort: 'We use <a class="rc-link" href="cookies.html">cookies</a> to measure the site and our ads.',
+        acceptShort: "Accept",
         more: "Cookie policy",
         accept: "Sounds good",
         reject: "Reject",
@@ -33,6 +35,8 @@
     : {
         title: "Cookies",
         body: "Usamos cookies para mejorar tu experiencia y mostrarte contenido relevante. Es solo un momento.",
+        bodyShort: 'Usamos <a class="rc-link" href="cookies.html">cookies</a> para medir la web y los anuncios.',
+        acceptShort: "Aceptar",
         more: "Política de cookies",
         accept: "Vale, perfecto",
         reject: "Rechazar",
@@ -86,7 +90,16 @@
     ".rc-switch[aria-checked='true']::after{transform:translateX(20px)}" +
     ".rc-panel-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}" +
     ".rc-panel-foot .rc-btn{flex:1 1 140px}" +
-    "@media (max-width:520px){.rc-banner{left:12px;right:12px;bottom:12px;width:auto}}";
+    "@media (max-width:520px){.rc-banner{left:12px;right:12px;bottom:12px;width:auto}}" +
+    // La versión corta (opt-in con <html data-rc-corto>, solo en las landings de anuncios): una franja baja con el texto
+    // a la izquierda y Rechazar y Aceptar del mismo tamaño a la derecha. Ver el comentario de showBanner().
+    ".rc-banner.rc-banner--corto{display:flex;align-items:center;gap:12px;width:min(520px,calc(100vw - 28px));padding:10px 10px 10px 14px;border-radius:14px}" +
+    ".rc-banner--corto p{flex:1 1 auto;min-width:0;margin:0;font-size:11.5px;line-height:1.4;color:rgba(238,241,255,.74)}" +
+    ".rc-banner--corto .rc-link{color:inherit}" +
+    ".rc-banner--corto .rc-config{display:inline;padding:0;font-size:inherit;color:rgba(238,241,255,.56);text-decoration:underline;text-underline-offset:2px}" +
+    ".rc-banner--corto .rc-actions{flex:none;display:flex;gap:6px}" +
+    ".rc-banner--corto .rc-btn{flex:none;width:auto;padding:9px 13px;font-size:13px;box-shadow:none}" +
+    "@media (max-width:520px){.rc-banner.rc-banner--corto{left:10px;right:10px;bottom:10px;width:auto}}";
 
   var styleEl = document.createElement("style");
   styleEl.id = "rc-style";
@@ -127,7 +140,20 @@
     banner.className = "rc-banner";
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-label", T.title);
-    banner.innerHTML =
+    // 14-dic-2026 · Versión corta, solo donde la página la pide (<html data-rc-corto>: las landings de los anuncios).
+    // Medido en /punto-de-partida del 25-nov al 14-dic: de 938 visitas de anuncio que no habían elegido antes, solo 33
+    // tocaron el aviso; el resto lo tuvo abierto toda la visita tapando la parte de abajo de la pantalla (las próximas
+    // horas y la nota de Google). Esta ocupa unos 40 px menos y pone Rechazar al mismo nivel que Aceptar (como pide la
+    // guía de la AEPD); Configurar sigue en el texto.
+    if (document.documentElement.hasAttribute("data-rc-corto")) {
+      banner.className = "rc-banner rc-banner--corto";
+      banner.innerHTML =
+        "<p>" + T.bodyShort + ' <button class="rc-decline rc-config" data-rc="config">' + T.config + "</button></p>" +
+        '<div class="rc-actions">' +
+          '<button class="rc-btn rc-btn--ghost" data-rc="reject">' + T.reject + "</button>" +
+          '<button class="rc-btn rc-btn--primary" data-rc="accept">' + T.acceptShort + "</button>" +
+        "</div>";
+    } else banner.innerHTML =
       '<button class="rc-decline rc-reject" data-rc="reject">' + T.reject + "</button>" +
       '<div class="rc-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z"/><path d="M8.5 9.5h.01M15 9h.01M9 15h.01M14 14.5h.01"/></svg><h2>' + T.title + "</h2></div>" +
       "<p>" + T.body + ' <a class="rc-link" href="cookies.html">' + T.more + "</a></p>" +
