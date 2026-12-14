@@ -53,6 +53,7 @@
   ],
   "redirects": [
     { "source": "/tu-punto", "has": [{ "type": "query", "key": "utm_source" }], "destination": "/punto-de-partida", "permanent": false },
+    { "source": "/tu-punto-de-partida", "destination": "/punto-de-partida?utm_source=whatsapp&utm_content=potenciales", "permanent": false },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/navidad-borrador", "destination": "/navidad", "permanent": false },
     { "source": "/en/navidad-borrador", "destination": "/en/navidad", "permanent": false },
