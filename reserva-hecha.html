@@ -145,9 +145,15 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
   if (!deLanding || !tipo || avisado) return;
   var ads = {};
   try { ads = JSON.parse(sessionStorage.getItem('tp_ads') || '{}') || {}; } catch (e) {}
-  var mk = false;
-  try { mk = JSON.parse(localStorage.getItem('revo-consent') || '{}').marketing === true; } catch (e) {}
-  var datos = { tipo: tipo, mk: mk ? 'si' : 'no' };
+  var mk = false, rechazo = false;
+  try {
+    var cs = JSON.parse(localStorage.getItem('revo-consent') || 'null');
+    mk = !!cs && cs.marketing === true;
+    // eligió en el aviso y dejó el marketing apagado («Rechazar» o «Configurar»)
+    rechazo = !!cs && cs.marketing === false;
+  } catch (e) {}
+  // 14-dic-2026 (Eric): 'si' aceptó · 'no' rechazó · 'sin_elegir' no tocó el aviso (la Platform, 0346)
+  var datos = { tipo: tipo, mk: mk ? 'si' : (rechazo ? 'no' : 'sin_elegir') };
   // Los ids del anuncio, SOLO con permiso de marketing (25-nov-2026, agencia).
   if (mk) ['campaign_id', 'adset_id', 'ad_id'].forEach(function (k) { if (/^\d{1,30}$/.test(ads[k] || '')) datos[k] = ads[k]; });
   // Solo con cookies de marketing aceptadas: la marca del clic de Meta, para que la Platform pueda decirle a Meta
@@ -158,6 +164,11 @@ footer{ padding:22px 0 max(26px, env(safe-area-inset-bottom, 0px)); font-size:14
     if (fbc && fbc.length <= 300) datos.fbc = fbc;
     if (fbp && fbp.length <= 300) datos.fbp = fbp;
     if (!fbc && ads.fbclid && ads.fbclid.length <= 300) datos.fbclid = ads.fbclid;
+  } else if (!rechazo && ads.fbclid && ads.fbclid.length <= 300) {
+    // 14-dic-2026 (Eric: «necesitamos mandarlas todas»): quien no eligió nada en el aviso manda solo el fbclid
+    // del enlace del anuncio, para que Meta sepa de qué anuncio vino la reserva. Ni cookies ni ids del anuncio.
+    // A quien rechazó no se le manda nada.
+    datos.fbclid = ads.fbclid;
   }
   // La landing del último «Reservar» de esta pestaña (tu-punto.js la deja en tp_pagina). Antes iba siempre 'tu-punto'.
   var pagina = 'tu-punto';
