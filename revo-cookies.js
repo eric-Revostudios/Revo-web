@@ -141,10 +141,10 @@
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-label", T.title);
     // 14-dic-2026 · Versión corta, solo donde la página la pide (<html data-rc-corto>: las landings de los anuncios).
-    // Medido en /punto-de-partida del 25-nov al 14-dic: de 938 visitas de anuncio que no habían elegido antes, solo 33
-    // tocaron el aviso; el resto lo tuvo abierto toda la visita tapando la parte de abajo de la pantalla (las próximas
-    // horas y la nota de Google). Esta ocupa unos 40 px menos y pone Rechazar al mismo nivel que Aceptar (como pide la
-    // guía de la AEPD); Configurar sigue en el texto.
+    // Medido en /punto-de-partida del 25-nov al 14-dic: de 971 visitas de anuncio que llegaron sin haber elegido, solo
+    // 33 aceptaron (3 %). Cuántas rechazaron y cuántas lo dejaron abierto no se sabe: el rechazo no se apunta. Mientras
+    // está abierto tapa la parte de abajo de la pantalla (las próximas horas y la nota de Google). Esta ocupa unos 50 px
+    // menos y pone Rechazar al mismo nivel que Aceptar (como pide la guía de la AEPD); Configurar sigue en el texto.
     if (document.documentElement.hasAttribute("data-rc-corto")) {
       banner.className = "rc-banner rc-banner--corto";
       banner.innerHTML =
