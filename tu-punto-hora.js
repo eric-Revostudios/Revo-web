@@ -176,9 +176,17 @@
       cuerpo.querySelector('[data-calendario]').addEventListener('click', function () { op.alIr(op.enlace, null); });
     }
 
-    // 14-dic-2026: si no le va ninguna hora, el WhatsApp del equipo (sin hora escrita).
-    var waNinguna = '';
-    try { waNinguna = op.whatsapp ? op.whatsapp(null) : ''; } catch (e) { waNinguna = ''; }
+    // 14-dic-2026: si no le va ninguna hora, el WhatsApp del equipo. Tres opciones (tarde, sábado, otra cosa): cada una
+    // con su frase escrita y su propio `desde` (sin-hora-tarde, sin-hora-sabado, sin-hora), para medir si lo que falta
+    // son tardes o sábados antes de abrirlos.
+    var waNinguna = [];
+    try {
+      if (op.whatsapp) [['tarde', T.waTarde], ['sabado', T.waSabado], ['', T.waOtra || T.waNinguna]].forEach(function (o) {
+        if (!o[1]) return;
+        var u = op.whatsapp(null, o[0] || null);
+        if (u) waNinguna.push({ k: o[0], t: o[1], u: u });
+      });
+    } catch (e) { waNinguna = []; }
     function pintaDias() {
       // «Hoy» y «Mañana» en vez del día de la semana: es lo primero que busca quien quiere venir pronto.
       var hoy = claveDia(new Date()), manana = claveDia(new Date(Date.now() + 864e5));
@@ -197,7 +205,10 @@
       }
       cuerpo.innerHTML = '<div class="hora-dias" role="tablist">' + tiras + '</div>' +
         '<p class="hora-hoy">' + esc(fSemanaLarga.format(d.fecha)) + '</p>' + grupo(T.manana, porLaManana) + grupo(T.tarde, tarde) +
-        (waNinguna ? '<p class="hora-ninguna"><a href="' + esc(waNinguna) + '" target="_blank" rel="noopener" data-wa-ninguna>' + esc(T.waNinguna) + '</a></p>' : '');
+        (waNinguna.length ? '<div class="hora-ninguna"><p>' + esc(T.waNinguna) + '</p><p class="hora-ninguna-op">' +
+          waNinguna.map(function (o) {
+            return '<a href="' + esc(o.u) + '" target="_blank" rel="noopener" data-wa-ninguna="' + esc(o.k) + '">' + esc(o.t) + '</a>';
+          }).join('') + '</p></div>' : '');
     }
 
     function muestraPie() {
@@ -222,7 +233,8 @@
     }
 
     cuerpo.addEventListener('click', function (e) {
-      if (e.target.closest('[data-wa-ninguna]')) { try { if (op.alWhatsapp) op.alWhatsapp(null, 'sin-hora'); } catch (x) {} return; }
+      var wa = e.target.closest('[data-wa-ninguna]');
+      if (wa) { var k = wa.getAttribute('data-wa-ninguna'); try { if (op.alWhatsapp) op.alWhatsapp(null, k ? 'sin-hora-' + k : 'sin-hora'); } catch (x) {} return; }
       var b = e.target.closest('[data-dia]');
       if (b) { var tira = cuerpo.querySelector('.hora-dias'), x = tira ? tira.scrollLeft : 0; diaSel = +b.getAttribute('data-dia'); eligioDia = true; pintaDias(); var t2 = cuerpo.querySelector('.hora-dias'); if (t2) t2.scrollLeft = x; return; }
       var h = e.target.closest('[data-h]');

@@ -55,8 +55,15 @@ window.TU_PUNTO = {
     waEnlace: '¿Prefieres reservarla por WhatsApp?',
     waMensaje: 'Hola, quiero reservar mi punto de partida el {cuando}.',
     waMensajeSin: 'Hola, quiero reservar mi punto de partida en REVO.',
-    /* en el selector, bajo las horas, para quien no encuentra la suya */
-    waNinguna: '¿No te va ninguna hora? Escríbenos por WhatsApp',
+    /* en el selector, bajo las horas, para quien no encuentra la suya. 14-dic-2026: tres opciones en vez de un enlace,
+       para saber si lo que falta son tardes o sábados antes de abrirlos (Eric: «no quiero ponerlo si no está siendo
+       realmente un problema»). Cada una abre el WhatsApp con su frase y se apunta aparte. */
+    waNinguna: '¿No te va ninguna hora? Escríbenos:',
+    waTarde: 'Mejor a última hora de la tarde',
+    waSabado: 'Mejor un sábado',
+    waOtra: 'Otra cosa',
+    waMensajeTarde: 'Hola, quiero reservar mi punto de partida, pero me iría mejor a última hora de la tarde.',
+    waMensajeSabado: 'Hola, quiero reservar mi punto de partida, pero me iría mejor un sábado.',
     /* en la portada, bajo el botón: las dos primeras horas libres (se tocan y abren el selector con esa hora) */
     pronto: 'Próximas horas'
   },

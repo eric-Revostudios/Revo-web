@@ -759,10 +759,13 @@
     return { tema: tema, desde: desde, dia: el.dia, hora: el.hora, dias: dias };
   }
   /* Para quien prefiere no rellenar el formulario de Momence: el WhatsApp del equipo con su día y su hora ya escritos. */
-  function enlaceWhatsAppHora(el) {
+  // `pide` (14-dic): 'tarde' o 'sabado' cuando no le va ninguna hora y dice qué le iría mejor.
+  function enlaceWhatsAppHora(el, pide) {
     var base = String(C.WHATSAPP || '').split('?')[0];
     if (!base) return '';
-    var texto = el && el.texto ? C.HORA.waMensaje.replace('{cuando}', el.texto) : C.HORA.waMensajeSin;
+    var texto = pide === 'tarde' && C.HORA.waMensajeTarde ? C.HORA.waMensajeTarde
+      : pide === 'sabado' && C.HORA.waMensajeSabado ? C.HORA.waMensajeSabado
+      : el && el.texto ? C.HORA.waMensaje.replace('{cuando}', el.texto) : C.HORA.waMensajeSin;
     return base + '?text=' + encodeURIComponent(texto);
   }
 
@@ -789,7 +792,7 @@
       window.TuPuntoHora.abrir({
         enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS, preseleccion: pre || null,
         alIr: function (url, el) { evento('eligio_hora', eligioHora(tema, desde, el)); },
-        whatsapp: function (el) { return enlaceWhatsAppHora(el); },
+        whatsapp: function (el, pide) { return enlaceWhatsAppHora(el, pide); },
         alWhatsapp: function (el, donde) { evento('pulso_whatsapp', { tema: tema, desde: donde || 'hora' }); }
       });
     }
