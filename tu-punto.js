@@ -25,7 +25,7 @@
   var PAGINA = MODO === 'oferta' ? 'punto-de-partida' : 'tu-punto';
   // Desde el 14-dic-2026 el día y la hora se eligen SIEMPRE aquí (tu-punto-hora.js) y Momence se abre después con todo
   // puesto, solo para los datos (del 1 al 14-dic estuvo en prueba con «?hora=1»). Medido del 19-nov al 14-dic con el
-  // calendario de Momence: de 71 visitas de anuncio que pulsaban «Elegir día y hora», reservaban 8.
+  // calendario de Momence: de 70 visitas de anuncio que pulsaban «Elegir día y hora», reservaban 8.
   // «?hora=0» vuelve al calendario de Momence de siempre, por si algún día el selector falla.
   var HORA = true;
   try {
