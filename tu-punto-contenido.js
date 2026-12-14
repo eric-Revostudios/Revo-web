@@ -54,7 +54,11 @@ window.TU_PUNTO = {
     /* al pie de los datos: la misma hora, pedida por WhatsApp */
     waEnlace: '¿Prefieres reservarla por WhatsApp?',
     waMensaje: 'Hola, quiero reservar mi punto de partida el {cuando}.',
-    waMensajeSin: 'Hola, quiero reservar mi punto de partida en REVO.'
+    waMensajeSin: 'Hola, quiero reservar mi punto de partida en REVO.',
+    /* en el selector, bajo las horas, para quien no encuentra la suya */
+    waNinguna: '¿No te va ninguna hora? Escríbenos por WhatsApp',
+    /* en la portada, bajo el botón: las dos primeras horas libres (se tocan y abren el selector con esa hora) */
+    pronto: 'Próximas horas'
   },
 
   TEXTOS: {
@@ -266,8 +270,19 @@ window.TU_PUNTO = {
        Si se cambia, se cambia también en punto-de-partida.html. */
     heroTitulo: 'Volver a sentirte al 100&nbsp;% <em>empieza por conocer tu edad biológica.</em>',
     heroTituloIcp5: 'Seguir sintiéndote al 100&nbsp;% <em>empieza por conocer tu edad biológica.</em>',
-    heroSub: 'Te invitamos a medirla en REVO, en Turó Park (Barcelona): {m} minutos, con acompañamiento médico.',
-    heroPie: '{m} minutos · Sin compromiso · Valorada en 100&nbsp;€',
+    /* 14-dic-2026 · A quien viene de un anuncio de estrés y peor descanso (guiones 02a y 02b), el estrés: también se
+       mide (índice de estrés). El resto de la portada es la misma. */
+    heroTituloEstres: 'Volver a sentirte al 100&nbsp;% <em>empieza por medir tu estrés.</em>',
+    /* 14-dic-2026 · Lo que se lleva, dicho arriba (antes: «45 minutos, con acompañamiento médico»). Sale el informe de
+       su valoración con «Por dónde empezar»: las terapias que le recomienda la doctora (docs/punto-partida.md de la
+       Platform). «Equipo médico» y no su nombre: captación en frío (revo-tono). Los minutos van en el pie. */
+    heroSub: 'Te invitamos a medirla en REVO, en Turó Park (Barcelona). Sales con tu informe y las terapias que te recomienda nuestro equipo médico.',
+    heroSubEstres: 'Te invitamos a medirlo en REVO, en Turó Park (Barcelona). Sales con tu informe y las terapias que te recomienda nuestro equipo médico.',
+    /* 14-dic-2026 · Antes «45 minutos · Sin compromiso · Valorada en 100 €»: en el móvil de Instagram es lo único que se
+       lee bajo el botón, y «valorada en 100 €» parece un precio. El valor sigue en la tarjeta de la invitación. */
+    heroPie: 'Sin coste · {m} minutos · Sin compromiso',
+    /* Google, 14-dic-2026: 4,9 con 53 reseñas (la ficha de REVO Studios en Google Maps). Si cambia, se cambia aquí. */
+    heroGoogle: '4,9 en Google · 53 reseñas',
 
     /* 01 · el porcentaje y lo que harías con lo que falta */
     cienRotulo: 'Cómo estás hoy',

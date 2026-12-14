@@ -41,6 +41,11 @@
   var icp = utmContent.match(/icp(\d+)/i);
   var perfil = icp ? 'icp' + parseInt(icp[1], 10) : '';
   var paraAnuncio = (C.PERFILES && C.PERFILES[perfil]) || '';
+  // 14-dic-2026 · Los anuncios se llaman por su guion: «02a_corto», «05b_largo»… (REVO_12_guiones_por_ICP). Los 02 son
+  // los del perfil «profesional con estrés y peor descanso» («El trabajo termina a las siete. A veces, la cabeza sigue
+  // hasta las dos»): a esos la portada de la B les habla del estrés, que también se mide. Del 19-nov al 14-dic, 02b
+  // se llevó el 59 % de las visitas de la B y era el que menos hacía pulsar (3,3 %, frente al 9,9 % de 05b).
+  var estres = perfil === 'icp2' || /^0?2[ab]?[_-]/i.test(utmContent);
   var areaAnuncio = (C.PERFIL_AREA && C.PERFIL_AREA[perfil]) || C.AREA_SIN_PERFIL;
 
   /* ---------- de qué anuncio viene: solo una lista cerrada de parámetros ----------
@@ -744,35 +749,50 @@
     });
     // Las horas libres se piden ya, para que al pulsar salgan al momento.
     if (HORA && window.TuPuntoHora) window.TuPuntoHora.precarga(enlaceReserva());
+    // Abre el selector de día y hora. El «pulso_reservar» sale al pulsar, COMO HASTA AHORA (no al elegir la hora): así
+    // «cuántos pulsan reservar» se sigue pudiendo comparar con lo de antes, y la Platform sigue uniendo la reserva a la
+    // visita por «la cita se creó entre el pulso y la vuelta». Al pasar a los datos de Momence sale «eligio_hora» (el
+    // paso que antes no se veía: de cada 9 que pulsaban, 8 se perdían en Momence). `pre`: una hora ya elegida en la
+    // portada (las «próximas horas»), que el selector abre marcada.
+    function abreSelector(desde, pre) {
+      // La landing de ESTE intento, para que /reserva-hecha diga de cuál vuelve (A o B; antes siempre 'tu-punto').
+      guardar('tp_pagina', PAGINA);
+      evento('pulso_reservar', datosAnuncio({ tema: tema, desde: desde }));
+      window.TuPuntoHora.abrir({
+        enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS, preseleccion: pre || null,
+        alIr: function (url, el) { evento('eligio_hora', eligioHora(tema, desde, el)); },
+        whatsapp: function (el) { return enlaceWhatsAppHora(el); },
+        alWhatsapp: function (el, donde) { evento('pulso_whatsapp', { tema: tema, desde: donde || 'hora' }); }
+      });
+    }
     app.querySelectorAll('[data-reservar]').forEach(function (b) {
       // El evento sale por sendBeacon antes de saltar; Momence se abre en la misma pestaña.
       // Pulsar no es reservar: aquí solo se apunta la intención (y no se manda «Lead» a Meta: data-sin-lead).
       b.addEventListener('click', function (e) {
         var desde = b.getAttribute('data-reservar');
-        function sale() {
-          // La landing de ESTE intento, para que /reserva-hecha diga de cuál vuelve (A o B; antes siempre 'tu-punto').
-          guardar('tp_pagina', PAGINA);
-          evento('pulso_reservar', datosAnuncio({ tema: tema, desde: desde }));
-        }
-        if (HORA && window.TuPuntoHora) {
-          // Primero el día y la hora aquí. El «pulso_reservar» sale al pulsar el botón, COMO HASTA AHORA (no al elegir la
-          // hora): así «cuántos pulsan reservar» se sigue pudiendo comparar con lo de antes, y la Platform sigue uniendo
-          // la reserva a la visita por «la cita se creó entre el pulso y la vuelta». Al pasar a los datos de Momence sale
-          // «eligio_hora» (el paso que antes no se veía: de cada 9 que pulsaban, 8 se perdían en Momence).
-          e.preventDefault();
-          sale();
-          window.TuPuntoHora.abrir({
-            enlace: enlaceReserva(), textos: C.HORA, minutos: C.MINUTOS,
-            alIr: function (url, el) { evento('eligio_hora', eligioHora(tema, desde, el)); },
-            whatsapp: function (el) { return enlaceWhatsAppHora(el); },
-            alWhatsapp: function () { evento('pulso_whatsapp', { tema: tema, desde: 'hora' }); }
-          });
-          return;
-        }
+        if (HORA && window.TuPuntoHora) { e.preventDefault(); abreSelector(desde); return; }
         b.setAttribute('href', enlaceReserva());
-        sale();
+        guardar('tp_pagina', PAGINA);
+        evento('pulso_reservar', datosAnuncio({ tema: tema, desde: desde }));
       });
     });
+    // 14-dic-2026 · Las próximas horas libres, en la portada, bajo el botón («Próximas horas: Hoy · 16:00 · Mañana ·
+    // 9:00»): que se vea que hay sitio ya, y que con un toque se abra el selector con esa hora marcada. Salen de la
+    // misma llamada que el selector (ya pedida al pintar la página); si Momence no contesta, la línea no aparece.
+    var pronto = app.querySelector('[data-pronto]');
+    if (pronto && HORA && window.TuPuntoHora && window.TuPuntoHora.proximas) {
+      window.TuPuntoHora.proximas(enlaceReserva(), 2, C.HORA).then(function (hs) {
+        if (!hs.length || !pronto.isConnected) return;
+        pronto.innerHTML = '<span class="pronto-t">' + C.HORA.pronto + '</span>' + hs.map(function (h, i) {
+          return '<button type="button" class="pronto-h" data-pronto-i="' + i + '">' + h.etiqueta + ' · <b>' + h.hora + '</b></button>';
+        }).join('');
+        pronto.hidden = false;
+        requestAnimationFrame(function () { pronto.classList.add('on'); });
+        pronto.querySelectorAll('[data-pronto-i]').forEach(function (b) {
+          b.addEventListener('click', function () { abreSelector('proxima', hs[+b.getAttribute('data-pronto-i')].valor); });
+        });
+      });
+    }
     app.querySelectorAll('[data-wa]').forEach(function (a) {
       a.addEventListener('click', function () { evento('pulso_whatsapp', { tema: tema, desde: a.getAttribute('data-wa') }); });
     });
@@ -865,13 +885,15 @@
     var hero = '<section class="escena grano primera oferta-hero" style="--f:.6"><div class="sombra"></div><div class="aurora"></div>' + cab() +
       '<div class="w escena-w"><div class="lado-izq"><div class="cuerpo entra">' +
         '<div class="arriba"><p class="ojo">' + O.heroOjo + '</p>' +
-          '<h1 class="t1" data-titulo>' + (perfil === 'icp5' ? O.heroTituloIcp5 : O.heroTitulo) + '</h1>' +
-          '<p class="sub1">' + O.heroSub.replace('{m}', m) + '</p></div>' +
+          '<h1 class="t1" data-titulo>' + (perfil === 'icp5' ? O.heroTituloIcp5 : estres ? O.heroTituloEstres : O.heroTitulo) + '</h1>' +
+          '<p class="sub1">' + (estres ? O.heroSubEstres : O.heroSub).replace('{m}', m) + '</p></div>' +
         '<div class="edades" aria-hidden="true"><p class="edades-cab"><span>' + T.ejeBio + '</span><b>' + T.ejeEstado + '</b></p>' +
           '<div class="eje"><i class="linea"></i><i class="centro"></i><i class="bio"><span>?</span></i></div>' +
           '<p class="eje-pie"><span>' + T.ejeMenos + '</span><span>' + T.ejeTu + '</span><span>' + T.ejeMas + '</span></p></div>' +
         '<div class="abajo">' + botonReservar('cabecera', 'boton--luz') +
-          '<p class="mini hero-pie">' + O.heroPie.replace('{m}', m) + '</p></div>' +
+          '<p class="mini hero-pie">' + O.heroPie.replace('{m}', m) + '</p>' +
+          '<p class="pronto" data-pronto hidden></p>' +
+          '<p class="hero-google"><span aria-hidden="true">★</span> ' + O.heroGoogle + '</p></div>' +
       '</div></div></div></section>';
     // 01 · el porcentaje (la primera pregunta de la A, dicha y no preguntada) y los seis deseos (la tercera).
     var notas = '<section class="sec papel" id="notas"><div class="w pila pila--l">' +

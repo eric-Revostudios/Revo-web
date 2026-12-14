@@ -52,6 +52,7 @@
     { "source": "/partners/en", "destination": "/partners/en/index.html" }
   ],
   "redirects": [
+    { "source": "/tu-punto", "has": [{ "type": "query", "key": "utm_source" }], "destination": "/punto-de-partida", "permanent": false },
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/navidad-borrador", "destination": "/navidad", "permanent": false },
     { "source": "/en/navidad-borrador", "destination": "/en/navidad", "permanent": false },

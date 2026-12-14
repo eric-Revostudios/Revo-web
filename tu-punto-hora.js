@@ -95,6 +95,24 @@
     try { var d = deEnlace(enlace); if (d) carga(d); } catch (e) {}
   }
 
+  /* Las primeras horas libres de los próximos días, para la portada: la primera de cada día con al menos 90 minutos de
+     margen, de los n primeros días con sitio. Solo la primera semana (llega antes). Nunca falla: sin datos, lista vacía. */
+  function proximas(enlace, n, T) {
+    var d = null;
+    try { d = deEnlace(enlace); } catch (e) { d = null; }
+    if (!d) return Promise.resolve([]);
+    return carga(d).semanas[0].then(function (r) {
+      var margen = Date.now() + 90 * 60000, hoy = claveDia(new Date()), manana = claveDia(new Date(Date.now() + 864e5));
+      return ordena(r || []).map(function (dd) {
+        var h = dd.horas.filter(function (x) { return x.fecha.getTime() >= margen; })[0];
+        if (!h) return null;
+        var sem = limpio(fSemana.format(h.fecha));
+        var et = dd.clave === hoy ? T.hoy : dd.clave === manana ? T.mananaDia : sem.charAt(0).toUpperCase() + sem.slice(1) + ' ' + (+dd.clave.slice(8));
+        return { valor: h.valor, hora: h.hora, dia: dd.clave, etiqueta: et };
+      }).filter(Boolean).slice(0, n);
+    }).catch(function () { return []; });
+  }
+
   var abierto = null;
 
   function abrir(op) {
@@ -135,7 +153,7 @@
     var cuerpo = capa.querySelector('.hora-cuerpo'), pie = capa.querySelector('.hora-pie'), marco = capa.querySelector('.hora-marco');
     var tarjeta = capa.querySelector('.hora'), atras = capa.querySelector('[data-atras]'), rotulo = capa.querySelector('[data-rotulo]');
     var rotuloHora = rotulo.textContent;
-    var dias = [], diaSel = 0, elegido = null, eligioDia = false;
+    var dias = [], diaSel = 0, elegido = null, eligioDia = false, pre = op.preseleccion || null;
 
     function cerrar() {
       if (!abierto) return;
@@ -156,6 +174,9 @@
       cuerpo.querySelector('[data-calendario]').addEventListener('click', function () { op.alIr(op.enlace, null); });
     }
 
+    // 14-dic-2026: si no le va ninguna hora, el WhatsApp del equipo (sin hora escrita).
+    var waNinguna = '';
+    try { waNinguna = op.whatsapp ? op.whatsapp(null) : ''; } catch (e) { waNinguna = ''; }
     function pintaDias() {
       // «Hoy» y «Mañana» en vez del día de la semana: es lo primero que busca quien quiere venir pronto.
       var hoy = claveDia(new Date()), manana = claveDia(new Date(Date.now() + 864e5));
@@ -173,10 +194,33 @@
           '</div></div>';
       }
       cuerpo.innerHTML = '<div class="hora-dias" role="tablist">' + tiras + '</div>' +
-        '<p class="hora-hoy">' + esc(fSemanaLarga.format(d.fecha)) + '</p>' + grupo(T.manana, porLaManana) + grupo(T.tarde, tarde);
+        '<p class="hora-hoy">' + esc(fSemanaLarga.format(d.fecha)) + '</p>' + grupo(T.manana, porLaManana) + grupo(T.tarde, tarde) +
+        (waNinguna ? '<p class="hora-ninguna"><a href="' + esc(waNinguna) + '" target="_blank" rel="noopener" data-wa-ninguna>' + esc(T.waNinguna) + '</a></p>' : '');
+    }
+
+    function muestraPie() {
+      cuerpo.querySelectorAll('[data-h]').forEach(function (o) { o.setAttribute('aria-pressed', String(!!elegido && o.getAttribute('data-h') === elegido.valor)); });
+      var f = fSemanaLarga.format(elegido.fecha);
+      pie.querySelector('.hora-elegida').innerHTML = esc(f.charAt(0).toUpperCase() + f.slice(1)) + ' · <b>' + elegido.hora + '</b>';
+      if (pie.hidden) { pie.hidden = false; requestAnimationFrame(function () { pie.classList.add('on'); }); }
+    }
+    // La hora que ya eligió en la portada: en cuanto está en la lista, se marca (y su día) y sale el pie con «Continuar».
+    function aplicaPre() {
+      if (!pre) return;
+      for (var k = 0; k < dias.length; k++) {
+        var hit = dias[k].horas.filter(function (x) { return x.valor === pre; })[0];
+        if (!hit) continue;
+        pre = null; diaSel = k; eligioDia = true;
+        elegido = { valor: hit.valor, fecha: hit.fecha, hora: hit.hora, dia: dias[k].clave, texto: fSemanaLarga.format(hit.fecha).replace(',', '') + ' a las ' + hit.hora };
+        pintaDias(); muestraPie();
+        var sel = cuerpo.querySelector('.hora-dia[aria-selected="true"]');
+        if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+        return;
+      }
     }
 
     cuerpo.addEventListener('click', function (e) {
+      if (e.target.closest('[data-wa-ninguna]')) { try { if (op.alWhatsapp) op.alWhatsapp(null, 'sin-hora'); } catch (x) {} return; }
       var b = e.target.closest('[data-dia]');
       if (b) { var tira = cuerpo.querySelector('.hora-dias'), x = tira ? tira.scrollLeft : 0; diaSel = +b.getAttribute('data-dia'); eligioDia = true; pintaDias(); var t2 = cuerpo.querySelector('.hora-dias'); if (t2) t2.scrollLeft = x; return; }
       var h = e.target.closest('[data-h]');
@@ -184,10 +228,7 @@
       var v = h.getAttribute('data-h');
       eligioDia = true;
       dias[diaSel].horas.forEach(function (x) { if (x.valor === v) elegido = { valor: v, fecha: x.fecha, hora: x.hora, dia: dias[diaSel].clave, texto: fSemanaLarga.format(x.fecha).replace(',', '') + ' a las ' + x.hora }; });
-      cuerpo.querySelectorAll('[data-h]').forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-h') === v)); });
-      var f = fSemanaLarga.format(elegido.fecha);
-      pie.querySelector('.hora-elegida').innerHTML = esc(f.charAt(0).toUpperCase() + f.slice(1)) + ' · <b>' + elegido.hora + '</b>';
-      if (pie.hidden) { pie.hidden = false; requestAnimationFrame(function () { pie.classList.add('on'); }); }
+      muestraPie();
     });
 
     var irBoton = pie.querySelector('[data-ir]'), irTexto = irBoton.querySelector('span');
@@ -313,10 +354,11 @@
           cuerpo.scrollTop = cuerpoY;
           var t2 = cuerpo.querySelector('.hora-dias'); if (t2 && !primera) t2.scrollLeft = tiraX;
         }
+        aplicaPre();
         if (!pendientes && !dias.length) sinHoras(llegadas.every(function (x) { return x === null; }) ? T.error : T.sinHoras);
       });
     });
   }
 
-  window.TuPuntoHora = { abrir: abrir, precarga: precarga };
+  window.TuPuntoHora = { abrir: abrir, precarga: precarga, proximas: proximas };
 })();
