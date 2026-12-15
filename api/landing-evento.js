@@ -6,7 +6,8 @@
 //   - `evento` tiene que estar en la lista y `sesion` ser 8-64 caracteres [a-z0-9]; el resto se descarta en silencio.
 //   - Se reenvía el cuerpo tal cual a LANDING_EVENTOS_URL con la cabecera x-landing-secret: LANDING_EVENTOS_SECRET.
 //   - Siempre 204 y rápido: el reenvío no bloquea ni falla hacia el navegador. Sin las dos variables, 204 y nada más.
-//   - No viaja ni la IP ni el user-agent: solo el JSON que manda la página (sin datos personales).
+//   - No viaja ni la IP ni el user-agent, salvo en `eligio_hora` (15-dic-2026, Platform 0347): ahí van en las cabeceras
+//     x-cliente-ip y x-cliente-ua para que la Platform se lo diga a Meta en ese momento. No se guardan.
 //
 // Variables de entorno (Vercel → proyecto de la web → Settings → Environment Variables), las pone Eric:
 //   LANDING_EVENTOS_URL     Puerta de la Platform que recibe los eventos.
@@ -52,9 +53,16 @@ export default async function handler(request, context) {
     if (!EVENTOS.has(body.evento)) return vacio;
     if (typeof body.sesion !== 'string' || !/^[a-z0-9]{8,64}$/.test(body.sesion)) return vacio;
 
+    const headers = { 'content-type': 'application/json', 'x-landing-secret': secret };
+    if (body.evento === 'eligio_hora') {
+      const ip = (request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || '').split(',')[0].trim();
+      const ua = request.headers.get('user-agent') || '';
+      if (ip && ip.length <= 45) headers['x-cliente-ip'] = ip;
+      if (ua && ua.length <= 500) headers['x-cliente-ua'] = ua;
+    }
     const reenvio = fetch(url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-landing-secret': secret },
+      headers,
       body: raw,
     }).then(() => {}, () => {});
 

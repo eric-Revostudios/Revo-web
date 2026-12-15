@@ -751,12 +751,28 @@
 
   /* Lo que se cuenta al pasar del selector a los datos de Momence: qué día (como fecha y como antelación) y a qué hora.
      Sin datos personales. «hora: calendario» = no había horas o Momence no contestó y se abrió su calendario. */
+  // 15-dic-2026 (Platform 0347): 'si' aceptó el marketing · 'no' eligió y lo dejó apagado · 'sin_elegir' no tocó el aviso
+  function permisoMk() {
+    try {
+      var cs = JSON.parse(localStorage.getItem('revo-consent') || 'null');
+      if (cs && cs.marketing === true) return 'si';
+      if (cs && cs.marketing === false) return 'no';
+    } catch (e) {}
+    return 'sin_elegir';
+  }
   function eligioHora(tema, desde, el) {
-    if (!el) return { tema: tema, desde: desde, hora: 'calendario' };
-    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-    var dia = new Date(el.dia + 'T00:00:00');
-    var dias = Math.max(0, Math.round((dia - hoy) / 864e5));
-    return { tema: tema, desde: desde, dia: el.dia, hora: el.hora, dias: dias };
+    var d;
+    if (!el) d = { tema: tema, desde: desde, hora: 'calendario' };
+    else {
+      var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      var dia = new Date(el.dia + 'T00:00:00');
+      var dias = Math.max(0, Math.round((dia - hoy) / 864e5));
+      d = { tema: tema, desde: desde, dia: el.dia, hora: el.hora, dias: dias };
+    }
+    // Con el permiso y la marca del clic de Meta (salvo a quien rechazó), para que la Platform se lo diga a Meta.
+    d.mk = permisoMk();
+    if (d.mk !== 'no' && ads.fbclid && ads.fbclid.length <= 300) d.fbclid = ads.fbclid;
+    return d;
   }
   /* Para quien prefiere no rellenar el formulario de Momence: el WhatsApp del equipo con su día y su hora ya escritos. */
   // `pide` (14-dic): 'tarde' o 'sabado' cuando no le va ninguna hora y dice qué le iría mejor.
