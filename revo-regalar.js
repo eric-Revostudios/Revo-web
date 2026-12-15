@@ -161,6 +161,15 @@
         if (c.enviarCanal && CANAL_OK.test(c.canal || '')) cuerpo.canal = c.canal;
         // desde qué sitio llegó (revo-procedencia.js); sin dato no se manda nada
         if (window.REVO.procedencia) cuerpo.procedencia = window.REVO.procedencia();
+        /* 15-dic-2026 (Platform 0351): el anuncio por el que llegó, su visita, lo que eligió en el aviso de cookies
+           ('si' aceptó el marketing · 'no' lo rechazó · 'sin_elegir' no tocó el aviso) y la marca del clic de Meta.
+           La Platform decide qué sale hacia Meta: de quien rechazó, nada (y aquí ni se manda la marca del clic). */
+        var mk = 'sin_elegir';
+        try { var cs = JSON.parse(localStorage.getItem('revo-consent') || 'null'); if (cs && cs.marketing === true) mk = 'si'; else if (cs && cs.marketing === false) mk = 'no'; } catch (_e) {}
+        cuerpo.mk = mk;
+        if (c.anuncio) cuerpo.anuncio = String(c.anuncio).slice(0, 120);
+        if (c.sesion) cuerpo.sesion = c.sesion;
+        if (mk !== 'no' && c.fbclid) { cuerpo.fbclid = String(c.fbclid).slice(0, 300); if (c.llegoEn) cuerpo.llegoEn = c.llegoEn; }
         apunte = fetch(API, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) })
           .then(function (r) { return r.json(); })
           .then(function (j) {

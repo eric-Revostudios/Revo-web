@@ -42,6 +42,13 @@
     lset('nv_origen', JSON.stringify(origen));
   }
   if (origen && origen.c && ALIAS[origen.c]) { origen.c = ALIAS[origen.c]; lset('nv_origen', JSON.stringify(origen)); }
+  // la marca del clic de Meta (fbclid) y cuándo llegó, para la compra (Platform 0351). Nunca se inventa: o viene en el enlace, o no hay.
+  var fbclidNuevo = String(qs.get('fbclid') || '');
+  if (/^[A-Za-z0-9_.-]{1,300}$/.test(fbclidNuevo)) {
+    origen = origen || { c: '', u: {}, t: Date.now() };
+    origen.f = fbclidNuevo; origen.ft = Date.now();
+    lset('nv_origen', JSON.stringify(origen));
+  }
   var canal = (origen && origen.c) || '';
   var utm = (origen && origen.u) || {};
   var REF = canal ? ' (ref: ' + canal + ')' : '';   // al final del mensaje de WhatsApp a REVO: de qué canal viene
@@ -56,6 +63,10 @@
     }
   };
 
+  // el anuncio y la marca del clic viajan con el regalo (revo-regalar.js → Platform 0351)
+  window.REVO.regalarConfig.anuncio = String(utm.utm_content || '').slice(0, 120);
+  if (origen && origen.f) { window.REVO.regalarConfig.fbclid = origen.f; window.REVO.regalarConfig.llegoEn = origen.ft || 0; }
+
   /* ---------- eventos ---------- */
   var sesion = sget('nv_sesion');
   if (!sesion || !/^[a-z0-9]{8,64}$/.test(sesion)) {
@@ -64,6 +75,7 @@
     catch (e) { while (sesion.length < 32) sesion += Math.random().toString(36).slice(2); sesion = sesion.slice(0, 32); }
     sset('nv_sesion', sesion);
   }
+  window.REVO.regalarConfig.sesion = sesion;
   function evento(nombre, datos) {
     var d = datos || {}; if (canal) d.canal = canal; if (N.IDIOMA && N.IDIOMA !== 'es') d.idioma = N.IDIOMA;
     var cuerpo = JSON.stringify({ sesion: sesion, evento: nombre, datos: d, v: 'a', utm_content: String(utm.utm_content || '').slice(0, 120), utm_source: String(utm.utm_source || '').slice(0, 60), pagina: 'navidad', ts: new Date().toISOString() });
