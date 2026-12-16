@@ -859,6 +859,24 @@
     }
     canalCampana();
 
+    /* 16-dic-2026 (Platform 0351): lo que eligió en el aviso de cookies ('si' · 'no' · 'sin_elegir'), el anuncio y la
+       marca del clic de Meta, como hace /navidad. Sin esto la Platform no sabe si puede avisar a Meta de la compra y
+       las ventas de esta página no le llegaban nunca. De quien rechazó no se manda la marca del clic. */
+    function permisoMeta(){
+      var x = {}, mk = 'sin_elegir';
+      try { var cs = JSON.parse(localStorage.getItem('revo-consent') || 'null'); if(cs && cs.marketing === true) mk = 'si'; else if(cs && cs.marketing === false) mk = 'no'; } catch(_e){}
+      x.mk = mk;
+      try {
+        var o = JSON.parse(localStorage.getItem('nv_origen') || 'null');
+        if(o && Date.now() - (o.t || 0) > 30 * 864e5) o = null;
+        var ad = o && o.u && o.u.utm_content;
+        if(ad) x.anuncio = String(ad).slice(0, 120);
+        var fb = String(new URLSearchParams(location.search).get('fbclid') || '') || (o && o.f) || '';
+        if(mk !== 'no' && /^[A-Za-z0-9_.-]{1,300}$/.test(fb)){ x.fbclid = fb; if(o && o.ft) x.llegoEn = o.ft; }
+      } catch(_e){}
+      return x;
+    }
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!form.checkValidity()){ form.reportValidity(); return; }
@@ -880,7 +898,7 @@
           var canal = canalCampana();
           apunte = fetch('https://revo-platform.vercel.app/api/regalo', {
             method:'POST', keepalive:true, headers:{ 'Content-Type':'application/json' },
-            body: JSON.stringify(esRegalo ? {
+            body: JSON.stringify(Object.assign(esRegalo ? {
               producto: prod, para: 'regalo',
               nombre: String(fd.get('De parte de') || ''),
               email: String(fd.get('email') || ''),
@@ -900,7 +918,7 @@
               ref: fd.get('botcheck') ? '1' : '',
               canal: canal,
               procedencia: window.REVO && REVO.procedencia && REVO.procedencia()
-            })
+            }, permisoMeta()))
           }).then(function(r){ return r.json(); }).then(function(j){
             /* el código del regalo: con él, al terminar el pago, la web lleva
                a quien compra a su página para que lo recoja y lo envíe él */
