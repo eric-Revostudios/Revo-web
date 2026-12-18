@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" data-rc-corto>
+<html lang="es">
 <head>
 <meta charset="UTF-8" />
+<!-- 18-dic-2026 (Eric): en las landings de los anuncios no se pregunta por las cookies; se mide siempre.
+     El permiso de marketing se da por concedido EN MEMORIA antes de revo-pixel.js (no se guarda en el navegador:
+     el resto de la web sigue preguntando). Con él carga el píxel y la Platform recibe mk 'si'. -->
+<script>window.revoConsent={v:1,necessary:true,analytics:false,marketing:true,sinAviso:true};</script>
 <script src="revo-pixel.js" defer></script>
-<script src="revo-cookies.js" defer></script>
 <script src="revo-procedencia.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#06070f" />
