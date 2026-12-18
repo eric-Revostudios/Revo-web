@@ -165,7 +165,7 @@
            ('si' aceptó el marketing · 'no' lo rechazó · 'sin_elegir' no tocó el aviso) y la marca del clic de Meta.
            La Platform decide qué sale hacia Meta: de quien rechazó, nada (y aquí ni se manda la marca del clic). */
         var mk = 'sin_elegir';
-        try { var cs = JSON.parse(localStorage.getItem('revo-consent') || 'null'); if (cs && cs.marketing === true) mk = 'si'; else if (cs && cs.marketing === false) mk = 'no'; } catch (_e) {}
+        try { var cs = window.revoConsent || JSON.parse(localStorage.getItem('revo-consent') || 'null'); /* 18-dic: la página manda (landings sin aviso) */ if (cs && cs.marketing === true) mk = 'si'; else if (cs && cs.marketing === false) mk = 'no'; } catch (_e) {}
         cuerpo.mk = mk;
         if (c.anuncio) cuerpo.anuncio = String(c.anuncio).slice(0, 120);
         if (c.sesion) cuerpo.sesion = c.sesion;

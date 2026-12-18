@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" data-rc-corto>
+<html lang="es">
 <head>
 <meta charset="UTF-8" />
+<!-- 18-dic-2026 (Eric): en las landings de los anuncios no se pregunta por las cookies; se mide siempre.
+     El permiso de marketing se da por concedido EN MEMORIA antes de revo-pixel.js (no se guarda en el navegador:
+     el resto de la web sigue preguntando). Con él carga el píxel y la Platform recibe mk 'si'. -->
+<script>window.revoConsent={v:1,necessary:true,analytics:false,marketing:true,sinAviso:true};</script>
 <script src="revo-pixel.js" defer></script>
-<script src="revo-cookies.js" defer></script>
 <script src="revo-procedencia.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#06070f" />
@@ -26,7 +29,7 @@
   Convive con /punto-de-partida (la versión sin preguntas de entrada): misma oferta, otra forma de contarla.
   Contenido: tu-punto-contenido.js · lógica: tu-punto.js · estilos: tu-punto.css
   Eventos: api/landing-evento.js (los mismos nombres que /tu-caso, con pagina: 'tu-punto').
-  Como /punto-de-partida, SÍ carga revo-cookies.js y revo-pixel.js: el píxel de Meta solo arranca si la persona acepta.
+  Carga revo-pixel.js SIN el aviso de cookies (18-dic-2026, Eric: medir siempre): el píxel de Meta arranca siempre.
 -->
 <link rel="preload" href="fonts/NeueHaasGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/NotoSerif-Italic-500.woff2" as="font" type="font/woff2" crossorigin />

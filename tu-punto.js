@@ -146,6 +146,7 @@
   var avisoEstado = null;
   function aviso() {
     if (avisoEstado) return avisoEstado;
+    if (window.revoConsent && window.revoConsent.sinAviso) return 'sin_aviso'; // 18-dic: esta página ya no lo pinta
     if (window.revoConsent) return 'antes';
     return document.querySelector('.rc-banner') ? 'abierto' : 'sin_aviso';
   }
@@ -675,7 +676,7 @@
           '<span><a href="' + T.mapa + '" target="_blank" rel="noopener">' + T.direccion + '</a></span>' +
           '<span>' + T.horario + '</span>' +
           '<span>' + T.legal + '</span>' +
-          '<span><a href="privacidad.html">' + T.privacidad + '</a> · <button type="button" data-cookies>' + T.cookies + '</button></span></div></footer>' +
+          '<span><a href="privacidad.html">' + T.privacidad + '</a> · <a href="cookies.html">' + T.cookies + '</a></span></div></footer>' +
     '</div></section>';
   }
 
@@ -754,7 +755,8 @@
   // 15-dic-2026 (Platform 0347): 'si' aceptó el marketing · 'no' eligió y lo dejó apagado · 'sin_elegir' no tocó el aviso
   function permisoMk() {
     try {
-      var cs = JSON.parse(localStorage.getItem('revo-consent') || 'null');
+      // 18-dic-2026: lo que diga la página manda (sin aviso = medir siempre); si no, lo guardado en el navegador
+      var cs = window.revoConsent || JSON.parse(localStorage.getItem('revo-consent') || 'null');
       if (cs && cs.marketing === true) return 'si';
       if (cs && cs.marketing === false) return 'no';
     } catch (e) {}
@@ -868,8 +870,6 @@
     });
     movimiento();
     cargaPlazas();
-    var cookies = app.querySelector('[data-cookies]');
-    if (cookies) cookies.addEventListener('click', function () { if (window.revoCookies && window.revoCookies.open) window.revoCookies.open(); });
 
     // Botón que acompaña: aparece al pasar la primera sección y se esconde si ya hay otro botón de reservar a la vista.
     var caja = document.getElementById('flota'), primera = app.querySelector('.primera');
